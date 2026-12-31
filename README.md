@@ -15,7 +15,7 @@ A retail point-of-sale prototype built from the [Stackra minimal starter](https:
 [Service plan](services/README.md) · [POS implementation](services/pos/README.md)
 
 Run `pnpm install`, `pnpm gen`, `pnpm test` and `pnpm typecheck` with the pinned toolchain.
-The checkout module calculates cash quotes. No sale or payment is persisted yet.
+Start with [staff sign-in and access requirements](services/pos/identity.md). The checkout module calculates cash quotes. No sale or payment is persisted yet.
 
 <!-- Built with Stackra: start. Delete from here to the end marker to drop this block. -->
 

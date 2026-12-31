@@ -261,6 +261,9 @@ catalogs:
     '@stackra/iam':
       specifier: 0.36.1
       version: 0.36.1
+    '@stackra/identity':
+      specifier: 0.36.1
+      version: 0.36.1
     '@stackra/logger':
       specifier: 0.36.1
       version: 0.36.1
@@ -421,6 +424,9 @@ importers:
       '@stackra/iam':
         specifier: catalog:stackra
         version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/identity':
+        specifier: catalog:stackra
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/logger':
         specifier: catalog:stackra
         version: 0.36.1(react@19.3.0)

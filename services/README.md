@@ -6,7 +6,8 @@ Start with **one deployed Stackra service**, [pos](pos/README.md). Dashboard, de
 
 | Stage | Modules in POS | Responsibility |
 | --- | --- | --- |
-| Current | checkout, compliance | Cash quote arithmetic and Stackra privacy drivers. No sale endpoint yet. |
+| Current | identity, checkout, compliance | Web session adapter awaiting provider configuration.  Cash quote arithmetic and Stackra privacy drivers. No sale endpoint yet. |
+| Before the first store | staff | Enforce invitations, revocation, membership and store access. See [identity gates](pos/identity.md). |
 | First store | stores, access, devices, shifts | Resolve the tenant from Stackra, verify branch grants, bind a till, open a shift and record the opening float. |
 | First basket | catalog, pricing, inventory | Resolve barcodes to variants, choose the store price, compute taxes and discounts, receive stock and maintain an append-only movement history. |
 | First sale | checkout, sales, payments, receipts | Reprice at confirmation, take cash, post the stock movement, store immutable terms and receipt, and enqueue an audit event atomically. |

@@ -14,6 +14,11 @@
       "key": "compliance",
       "exports": [],
       "dependsOn": []
+    },
+    {
+      "key": "identity",
+      "exports": [],
+      "dependsOn": []
     }
   ],
   "facets": [
@@ -471,6 +476,399 @@
       "from": "@stackra/data-maintenance"
     },
     {
+      "key": "identity.operator.bootstrap@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "BootstrapOperatorAction",
+      "file": "src/node/actions/bootstrap-operator.action.ts",
+      "permission": "identity.operator.bootstrap",
+      "risk": "L4",
+      "actors": ["service", "user"],
+      "idempotency": "optional",
+      "area": "platform",
+      "endpoint": {
+        "method": "POST",
+        "path": "/platform/operators/bootstrap",
+        "derived": false
+      },
+      "toolOff": "handing out the platform is never an agent's call",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.BootstrapOperatorInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.BootstrapOperatorOutput"
+      },
+      "refusals": ["forbidden"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.account_deletion.cancel@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "CancelAccountDeletionAction",
+      "file": "src/node/actions/cancel-account-deletion.action.ts",
+      "permission": "identity.account_deletion.cancel",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/account-deletions/cancel",
+        "derived": true
+      },
+      "toolOff": "the account owner's own decision, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.AccountDeletionInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.AccountDeletionOutput"
+      },
+      "refusals": ["forbidden"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.passkey.challenge@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "ChallengePasskeyAction",
+      "file": "src/node/actions/challenge-passkey.action.ts",
+      "permission": "identity.passkey.challenge",
+      "risk": "L2",
+      "actors": ["anonymous"],
+      "idempotency": "never",
+      "rateLimit": {
+        "perMinute": 10
+      },
+      "area": "public",
+      "anonymous": true,
+      "endpoint": {
+        "method": "POST",
+        "path": "/public/passkeys/challenge",
+        "derived": true
+      },
+      "toolOff": "signing a person in is the device's, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.ChallengePasskeyInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.ChallengePasskeyOutput"
+      },
+      "refusals": ["rate_limited"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.passkey.confirm@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "ConfirmPasskeyAction",
+      "file": "src/node/actions/confirm-passkey.action.ts",
+      "permission": "identity.passkey.confirm",
+      "risk": "L4",
+      "actors": ["user"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/passkeys/:passkeyId/confirm",
+        "derived": true
+      },
+      "toolOff": "a passkey is created on the person's own device, never by an agent",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.ConfirmPasskeyInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.ConfirmPasskeyOutput"
+      },
+      "refusals": ["unauthenticated"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.account_deletion.request@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "DeleteMyAccountAction",
+      "file": "src/node/actions/delete-my-account.action.ts",
+      "permission": "identity.account_deletion.request",
+      "risk": "L4",
+      "actors": ["user"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/account-deletions/request",
+        "derived": true
+      },
+      "toolOff": "deleting an account is the person's own decision, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.AccountDeletionInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.AccountDeletionOutput"
+      },
+      "refusals": ["forbidden"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.session.end_all@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "EndAllMySessionsAction",
+      "file": "src/node/actions/end-all-my-sessions.action.ts",
+      "permission": "identity.session.end_all",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/sessions/end-all",
+        "derived": true
+      },
+      "toolOff": "the account owner's own security settings, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.SessionsInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.EndedSessionsOutput"
+      },
+      "refusals": ["forbidden", "unauthenticated"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.session.end@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "EndMySessionAction",
+      "file": "src/node/actions/end-my-session.action.ts",
+      "permission": "identity.session.end",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/sessions/:sessionId/end",
+        "derived": true
+      },
+      "toolOff": "the account owner's own security settings, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.EndMySessionInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.EndedSessionsOutput"
+      },
+      "refusals": ["forbidden", "unauthenticated", "not_found"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.session.end_user@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "EndUserSessionsAction",
+      "file": "src/node/actions/end-user-sessions.action.ts",
+      "permission": "identity.session.end_user",
+      "risk": "L3",
+      "actors": ["user", "service"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/sessions/end-user",
+        "derived": true
+      },
+      "toolOff": "signing a person out is an administrator's decision, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.EndUserSessionsInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.EndedSessionsOutput"
+      },
+      "refusals": ["not_found"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.account_deletion.erase@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "EraseDueAccountsAction",
+      "file": "src/node/actions/erase-due-accounts.action.ts",
+      "permission": "identity.account_deletion.erase",
+      "risk": "L4",
+      "actors": ["system"],
+      "area": "app",
+      "job": {
+        "unique": true,
+        "timeout": "10m",
+        "cron": {
+          "schedule": "20 * * * *",
+          "perScope": true
+        }
+      },
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.AccountDeletionInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.EraseDueAccountsOutput"
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.passkey.register@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "RegisterPasskeyAction",
+      "file": "src/node/actions/register-passkey.action.ts",
+      "permission": "identity.passkey.register",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/passkeys/register",
+        "derived": true
+      },
+      "toolOff": "a passkey is created on the person's own device, never by an agent",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.RegisterPasskeyInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.RegisterPasskeyOutput"
+      },
+      "refusals": ["unauthenticated"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.login_policy.set@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "SetLoginPolicyAction",
+      "file": "src/node/actions/set-login-policy.action.ts",
+      "permission": "identity.login_policy.set",
+      "risk": "L3",
+      "actors": ["user", "service"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/login-policies/set",
+        "derived": true
+      },
+      "toolOff": "how a whole tenant signs in is an administrator's decision, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.SetLoginPolicyInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.LoginPolicyOutput"
+      },
+      "refusals": ["not_found", "login_policy_rejected"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.passkey.verify@1",
+      "kind": "action",
+      "module": "identity",
+      "class": "VerifyPasskeyAction",
+      "file": "src/node/actions/verify-passkey.action.ts",
+      "permission": "identity.passkey.verify",
+      "risk": "L4",
+      "actors": ["anonymous"],
+      "idempotency": "never",
+      "rateLimit": {
+        "perMinute": 10
+      },
+      "area": "public",
+      "anonymous": true,
+      "endpoint": {
+        "method": "POST",
+        "path": "/public/passkeys/verify",
+        "derived": true
+      },
+      "toolOff": "signing a person in is the device's, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.VerifyPasskeyInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.VerifyPasskeyOutput"
+      },
+      "refusals": ["rate_limited"],
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.session.list@1",
+      "kind": "query",
+      "module": "identity",
+      "class": "ListMySessionsQuery",
+      "file": "src/node/queries/list-my-sessions.query.ts",
+      "permission": "identity.session.list",
+      "risk": "L1",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/sessions",
+        "derived": true
+      },
+      "toolOff": "the account owner's own security settings, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.SessionsInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.SessionsOutput"
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.account_deletion.read@1",
+      "kind": "query",
+      "module": "identity",
+      "class": "ShowAccountDeletionQuery",
+      "file": "src/node/queries/show-account-deletion.query.ts",
+      "permission": "identity.account_deletion.read",
+      "risk": "L1",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/account-deletions/read",
+        "derived": true
+      },
+      "toolOff": "the account owner's own settings, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.AccountDeletionInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.AccountDeletionOutput"
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.login_policy.read@1",
+      "kind": "query",
+      "module": "identity",
+      "class": "ShowLoginPolicyQuery",
+      "file": "src/node/queries/show-login-policy.query.ts",
+      "permission": "identity.login_policy.read",
+      "risk": "L1",
+      "actors": ["user", "service"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/login-policies/read",
+        "derived": true
+      },
+      "toolOff": "a tenant's sign-in rules are an administrator's security settings, never an agent's",
+      "input": {
+        "$ref": "@stackra/identity#/schemas/identity.ShowLoginPolicyInput"
+      },
+      "output": {
+        "$ref": "@stackra/identity#/schemas/identity.LoginPolicyOutput"
+      },
+      "refusals": ["not_found"],
+      "from": "@stackra/identity"
+    },
+    {
       "key": "privacy.subject.erase@1",
       "kind": "action",
       "module": "privacy",
@@ -738,6 +1136,78 @@
       "from": "@stackra/actions"
     },
     {
+      "name": "identity.account_deletion.cancelled.v1",
+      "module": "identity",
+      "class": "AccountDeletionCancelled",
+      "file": "src/core/events/account-deletion-cancelled.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/identity#/schemas/identity.AccountDeletionCancelled"
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "name": "identity.account_deletion.scheduled.v1",
+      "module": "identity",
+      "class": "AccountDeletionScheduled",
+      "file": "src/core/events/account-deletion-scheduled.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/identity#/schemas/identity.AccountDeletionScheduled"
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "name": "identity.account_deletion.started.v1",
+      "module": "identity",
+      "class": "AccountDeletionStarted",
+      "file": "src/core/events/account-deletion-started.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/identity#/schemas/identity.AccountDeletionStarted"
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "name": "identity.app_approval.approved.v1",
+      "module": "identity",
+      "class": "AppApprovalApproved",
+      "file": "src/core/events/app-approval-approved.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/identity#/schemas/identity.AppApprovalApproved"
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "name": "identity.app_approval.denied.v1",
+      "module": "identity",
+      "class": "AppApprovalDenied",
+      "file": "src/core/events/app-approval-denied.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/identity#/schemas/identity.AppApprovalDenied"
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "name": "identity.app_approval.requested.v1",
+      "module": "identity",
+      "class": "AppApprovalRequested",
+      "file": "src/core/events/app-approval-requested.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/identity#/schemas/identity.AppApprovalRequested"
+      },
+      "from": "@stackra/identity"
+    },
+    {
       "name": "privacy.subject.erased.v1",
       "module": "privacy",
       "class": "SubjectErased",
@@ -917,6 +1387,143 @@
       "file": "src/core/access/timeseries.permissions.ts",
       "system": true,
       "from": "@stackra/data-maintenance"
+    },
+    {
+      "key": "identity.account_deletion.request",
+      "risk": "L4",
+      "class": "AccountDeletionPermissions",
+      "module": "identity",
+      "member": "request",
+      "file": "src/node/access/account-deletion.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.account_deletion.cancel",
+      "risk": "L2",
+      "class": "AccountDeletionPermissions",
+      "module": "identity",
+      "member": "cancel",
+      "file": "src/node/access/account-deletion.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.account_deletion.read",
+      "risk": "L1",
+      "class": "AccountDeletionPermissions",
+      "module": "identity",
+      "member": "read",
+      "file": "src/node/access/account-deletion.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.account_deletion.erase",
+      "risk": "L4",
+      "class": "AccountDeletionPermissions",
+      "module": "identity",
+      "member": "erase",
+      "file": "src/node/access/account-deletion.permissions.ts",
+      "system": true,
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.login_policy.read",
+      "risk": "L1",
+      "class": "LoginPolicyPermissions",
+      "module": "identity",
+      "member": "read",
+      "file": "src/node/access/login-policy.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.login_policy.set",
+      "risk": "L3",
+      "class": "LoginPolicyPermissions",
+      "module": "identity",
+      "member": "set",
+      "file": "src/node/access/login-policy.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.operator.bootstrap",
+      "risk": "L4",
+      "class": "OperatorPermissions",
+      "module": "identity",
+      "member": "bootstrap",
+      "file": "src/node/access/operator.permissions.ts",
+      "system": true,
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.passkey.challenge",
+      "risk": "L2",
+      "class": "PasskeyPermissions",
+      "module": "identity",
+      "member": "challenge",
+      "file": "src/node/access/passkey.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.passkey.verify",
+      "risk": "L4",
+      "class": "PasskeyPermissions",
+      "module": "identity",
+      "member": "verify",
+      "file": "src/node/access/passkey.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.passkey.register",
+      "risk": "L2",
+      "class": "PasskeyPermissions",
+      "module": "identity",
+      "member": "register",
+      "file": "src/node/access/passkey.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.passkey.confirm",
+      "risk": "L4",
+      "class": "PasskeyPermissions",
+      "module": "identity",
+      "member": "confirm",
+      "file": "src/node/access/passkey.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.session.list",
+      "risk": "L1",
+      "class": "SessionPermissions",
+      "module": "identity",
+      "member": "list",
+      "file": "src/node/access/session.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.session.end",
+      "risk": "L2",
+      "class": "SessionPermissions",
+      "module": "identity",
+      "member": "end",
+      "file": "src/node/access/session.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.session.end_all",
+      "risk": "L2",
+      "class": "SessionPermissions",
+      "module": "identity",
+      "member": "endAll",
+      "file": "src/node/access/session.permissions.ts",
+      "from": "@stackra/identity"
+    },
+    {
+      "key": "identity.session.end_user",
+      "risk": "L3",
+      "class": "SessionPermissions",
+      "module": "identity",
+      "member": "endUser",
+      "file": "src/node/access/session.permissions.ts",
+      "from": "@stackra/identity"
     },
     {
       "key": "privacy.hold.place",
@@ -1491,6 +2098,126 @@
       "module": "filesystem",
       "class": "RetentionUnsupportedError",
       "from": "@stackra/filesystem"
+    },
+    {
+      "code": "api_key_rejected",
+      "kind": "unauthenticated",
+      "category": "unauthenticated",
+      "module": "identity",
+      "class": "ApiKeyRejectedError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "app_approval_rate_limited",
+      "kind": "rate_limited",
+      "category": "rate_limited",
+      "module": "identity",
+      "class": "AppApprovalRateLimitedError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "app_approval_rejected",
+      "kind": "unauthenticated",
+      "category": "unauthenticated",
+      "module": "identity",
+      "class": "AppApprovalRejectedError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "guardianship_missing",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "identity",
+      "class": "GuardianshipMissingError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "idp_admin_unavailable",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "identity",
+      "class": "IdpAdminUnavailableError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "idp_user_exists",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "identity",
+      "class": "IdpUserExistsError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "login_policy_rejected",
+      "kind": "validation",
+      "category": "validation",
+      "module": "identity",
+      "class": "LoginPolicyRejectedError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "service_token_refused",
+      "kind": "internal",
+      "category": "internal",
+      "module": "identity",
+      "class": "ServiceTokenRefusedError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "service_token_unavailable",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "identity",
+      "class": "ServiceTokenUnavailableError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "session_revoked",
+      "kind": "unauthenticated",
+      "category": "unauthenticated",
+      "module": "identity",
+      "class": "SessionRevokedError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "sign_in_cancelled",
+      "kind": "unauthenticated",
+      "category": "unauthenticated",
+      "module": "identity",
+      "class": "SignInCancelledError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "staff_pin_locked",
+      "kind": "rate_limited",
+      "category": "rate_limited",
+      "module": "identity",
+      "class": "StaffPinLockedError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "staff_pin_rejected",
+      "kind": "unauthenticated",
+      "category": "unauthenticated",
+      "module": "identity",
+      "class": "StaffPinRejectedError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "step_up_required",
+      "kind": "unauthenticated",
+      "category": "unauthenticated",
+      "module": "identity",
+      "class": "StepUpRequiredError",
+      "from": "@stackra/identity"
+    },
+    {
+      "code": "verification_unavailable",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "identity",
+      "class": "VerificationUnavailableError",
+      "from": "@stackra/identity"
     },
     {
       "code": "job_claim_not_loaded",
@@ -4420,6 +5147,454 @@
       "from": "@stackra/iam"
     },
     {
+      "port": "SessionStore",
+      "key": "identity.SessionStore",
+      "candidates": ["bff", "memory", "pkce"],
+      "classes": {
+        "bff": {
+          "class": "BffSessionStoreDriver",
+          "from": "@stackra/identity",
+          "deps": [
+            {
+              "class": {
+                "name": "IdentityConfig",
+                "from": "@stackra/identity"
+              }
+            },
+            {
+              "class": {
+                "name": "ClientsConfig",
+                "from": "@stackra/clients"
+              }
+            }
+          ]
+        },
+        "memory": {
+          "class": "MemorySessionStoreDriver",
+          "from": "@stackra/identity"
+        },
+        "pkce": {
+          "class": "PkceSessionStoreDriver",
+          "from": "@stackra/identity",
+          "deps": [
+            {
+              "class": {
+                "name": "IdentityConfig",
+                "from": "@stackra/identity"
+              }
+            },
+            {
+              "class": {
+                "name": "Storage",
+                "from": "@stackra/storage/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "SignInBrowser",
+                "from": "@stackra/identity/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "selectedBy": "config:identity.sessionStore",
+      "config": {
+        "class": "IdentityConfig",
+        "from": "@stackra/identity"
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "AccountDeletions",
+      "key": "identity.AccountDeletions",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemoryAccountDeletionsDriver",
+          "from": "@stackra/identity"
+        },
+        "postgres": {
+          "class": "PostgresAccountDeletionsDriver",
+          "from": "@stackra/identity/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "ApiKeyStore",
+      "key": "identity.ApiKeyStore",
+      "candidates": ["memory", "service"],
+      "classes": {
+        "memory": {
+          "class": "MemoryApiKeyStoreDriver",
+          "from": "@stackra/identity"
+        },
+        "service": {
+          "class": "ServiceApiKeyStoreDriver",
+          "from": "@stackra/identity/node",
+          "deps": [
+            {
+              "class": {
+                "name": "ClientTransport",
+                "from": "@stackra/clients/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "IdentityConfig",
+                "from": "@stackra/identity"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "AppApprovalChallenges",
+      "key": "identity.AppApprovalChallenges",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryAppApprovalChallengesDriver",
+          "from": "@stackra/identity"
+        }
+      },
+      "selectedBy": "config:identity.approvalChallenges",
+      "config": {
+        "class": "IdentityConfig",
+        "from": "@stackra/identity"
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "AutomationPrincipals",
+      "key": "identity.AutomationPrincipals",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryAutomationPrincipalsDriver",
+          "from": "@stackra/identity"
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "Guardianship",
+      "key": "identity.Guardianship",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryGuardianshipDriver",
+          "from": "@stackra/identity"
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "IdentityResolver",
+      "key": "contracts.IdentityResolver",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryIdentityResolverDriver",
+          "from": "@stackra/identity"
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "IdpAdmin",
+      "key": "identity.IdpAdmin",
+      "candidates": ["memory", "zitadel"],
+      "classes": {
+        "memory": {
+          "class": "MemoryIdpAdminDriver",
+          "from": "@stackra/identity"
+        },
+        "zitadel": {
+          "class": "ZitadelIdpAdminDriver",
+          "from": "@stackra/identity",
+          "deps": [
+            {
+              "class": {
+                "name": "IdpAdminConfig",
+                "from": "@stackra/identity"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "IdpOrganizations",
+      "key": "identity.IdpOrganizations",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryIdpOrganizationsDriver",
+          "from": "@stackra/identity"
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "LoginDirectoryStore",
+      "key": "identity.LoginDirectoryStore",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryLoginDirectoryStoreDriver",
+          "from": "@stackra/identity"
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "Passkeys",
+      "key": "identity.Passkeys",
+      "candidates": ["memory", "expo"],
+      "classes": {
+        "memory": {
+          "class": "MemoryPasskeysDriver",
+          "from": "@stackra/identity"
+        },
+        "expo": {
+          "class": "ExpoPasskeysDriver",
+          "from": "@stackra/identity/native"
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "ServicePrincipals",
+      "key": "identity.ServicePrincipals",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryServicePrincipalsDriver",
+          "from": "@stackra/identity"
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "ServiceTokens",
+      "key": "identity.ServiceTokens",
+      "candidates": ["memory", "zitadel"],
+      "classes": {
+        "memory": {
+          "class": "MemoryServiceTokensDriver",
+          "from": "@stackra/identity"
+        },
+        "zitadel": {
+          "class": "ZitadelServiceTokensDriver",
+          "from": "@stackra/identity/node",
+          "deps": [
+            {
+              "class": {
+                "name": "ServiceTokensConfig",
+                "from": "@stackra/identity/node"
+              }
+            },
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "StaffPinStore",
+      "key": "identity.StaffPinStore",
+      "candidates": ["memory", "storage"],
+      "classes": {
+        "memory": {
+          "class": "MemoryStaffPinStoreDriver",
+          "from": "@stackra/identity"
+        },
+        "storage": {
+          "class": "StorageStaffPinStoreDriver",
+          "from": "@stackra/identity",
+          "deps": [
+            {
+              "class": {
+                "name": "Storage",
+                "from": "@stackra/storage/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "Verification",
+      "key": "identity.Verification",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryVerificationDriver",
+          "from": "@stackra/identity",
+          "deps": [
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "ClientSession",
+      "key": "clients.ClientSession",
+      "candidates": ["session"],
+      "classes": {
+        "session": {
+          "class": "SessionClientSessionDriver",
+          "from": "@stackra/identity",
+          "deps": [
+            {
+              "class": {
+                "name": "SessionService",
+                "from": "@stackra/identity"
+              }
+            },
+            {
+              "class": {
+                "name": "ActiveScopeService",
+                "from": "@stackra/scope"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "OfflineSession",
+      "key": "query.OfflineSession",
+      "candidates": ["session"],
+      "classes": {
+        "session": {
+          "class": "SessionOfflineSessionDriver",
+          "from": "@stackra/identity",
+          "deps": [
+            {
+              "class": {
+                "name": "SessionService",
+                "from": "@stackra/identity"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "SignInBrowser",
+      "key": "identity.SignInBrowser",
+      "candidates": ["electron", "expo"],
+      "classes": {
+        "electron": {
+          "class": "ElectronSignInBrowserDriver",
+          "from": "@stackra/identity/desktop",
+          "deps": [
+            {
+              "class": {
+                "name": "IdentityConfig",
+                "from": "@stackra/identity"
+              }
+            }
+          ]
+        },
+        "expo": {
+          "class": "ExpoSignInBrowserDriver",
+          "from": "@stackra/identity/native"
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "AppleSignIn",
+      "key": "identity.AppleSignIn",
+      "candidates": ["expo"],
+      "classes": {
+        "expo": {
+          "class": "ExpoAppleSignInDriver",
+          "from": "@stackra/identity/native"
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "StepUpCheck",
+      "key": "actions.StepUpCheck",
+      "candidates": ["identity"],
+      "classes": {
+        "identity": {
+          "class": "IdentityStepUpCheckDriver",
+          "from": "@stackra/identity/node",
+          "deps": [
+            {
+              "class": {
+                "name": "IdentityConfig",
+                "from": "@stackra/identity"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
+      "port": "AccountSecurity",
+      "key": "identity.AccountSecurity",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryAccountSecurityDriver",
+          "from": "@stackra/identity/testing"
+        }
+      },
+      "from": "@stackra/identity"
+    },
+    {
       "port": "Logger",
       "key": "contracts.Logger",
       "candidates": ["channel"],
@@ -5524,6 +6699,56 @@
       "from": "@stackra/cache"
     },
     {
+      "name": "IDENTITY_BFF_CLIENT_SECRET",
+      "kind": "secret",
+      "type": "string",
+      "required": false,
+      "config": "identity.bff",
+      "class": "BffConfig",
+      "field": "clientSecret",
+      "from": "@stackra/identity"
+    },
+    {
+      "name": "IDENTITY_BFF_COOKIE_KEY",
+      "kind": "secret",
+      "type": "string",
+      "required": false,
+      "config": "identity.bff",
+      "class": "BffConfig",
+      "field": "cookieKey",
+      "from": "@stackra/identity"
+    },
+    {
+      "name": "IDENTITY_IDP_ADMIN_TOKEN",
+      "kind": "secret",
+      "type": "string",
+      "required": false,
+      "config": "identity.idp_admin",
+      "class": "IdpAdminConfig",
+      "field": "token",
+      "from": "@stackra/identity"
+    },
+    {
+      "name": "IDENTITY_IDP_EVENTS_SIGNING_KEY",
+      "kind": "secret",
+      "type": "string",
+      "required": false,
+      "config": "identity.idp_admin",
+      "class": "IdpAdminConfig",
+      "field": "eventsSigningKey",
+      "from": "@stackra/identity"
+    },
+    {
+      "name": "IDENTITY_LOGIN_DIRECTORY_KEY",
+      "kind": "secret",
+      "type": "string",
+      "required": false,
+      "config": "identity.login_directory",
+      "class": "LoginDirectoryConfig",
+      "field": "secret",
+      "from": "@stackra/identity"
+    },
+    {
       "name": "OTEL_EXPORTER_OTLP_ENDPOINT",
       "kind": "public",
       "type": "string",
@@ -5833,6 +7058,42 @@
       },
       {
         "kind": "topic",
+        "subject": "identity.account_deletion.cancelled.v1",
+        "name": "pos-event-identity-account-deletion-cancelled-v1",
+        "class": "AccountDeletionCancelled"
+      },
+      {
+        "kind": "topic",
+        "subject": "identity.account_deletion.scheduled.v1",
+        "name": "pos-event-identity-account-deletion-scheduled-v1",
+        "class": "AccountDeletionScheduled"
+      },
+      {
+        "kind": "topic",
+        "subject": "identity.account_deletion.started.v1",
+        "name": "pos-event-identity-account-deletion-started-v1",
+        "class": "AccountDeletionStarted"
+      },
+      {
+        "kind": "topic",
+        "subject": "identity.app_approval.approved.v1",
+        "name": "pos-event-identity-app-approval-approved-v1",
+        "class": "AppApprovalApproved"
+      },
+      {
+        "kind": "topic",
+        "subject": "identity.app_approval.denied.v1",
+        "name": "pos-event-identity-app-approval-denied-v1",
+        "class": "AppApprovalDenied"
+      },
+      {
+        "kind": "topic",
+        "subject": "identity.app_approval.requested.v1",
+        "name": "pos-event-identity-app-approval-requested-v1",
+        "class": "AppApprovalRequested"
+      },
+      {
+        "kind": "topic",
         "subject": "privacy.subject.erased.v1",
         "name": "pos-event-privacy-subject-erased-v1",
         "class": "SubjectErased"
@@ -5890,6 +7151,12 @@
         "subject": "data_maintenance.timeseries.rollup@1",
         "name": "pos-data-maintenance-timeseries-rollup-1",
         "class": "RollUpTimeSeriesAction"
+      },
+      {
+        "kind": "cron",
+        "subject": "identity.account_deletion.erase@1",
+        "name": "pos-identity-account-deletion-erase-1",
+        "class": "EraseDueAccountsAction"
       },
       {
         "kind": "cron",
@@ -6023,6 +7290,10 @@
     {
       "id": "data_maintenance.0001_create_synonyms",
       "sha256": "1a468f1ae0ed80c0387ad5af339789bc8826745b3ccbf124e8a0b3255efb4817"
+    },
+    {
+      "id": "identity.0001_create_account_deletions",
+      "sha256": "66a1e9617e2ac23042d9fa36efe0e645b852701026c2c76a276f5c72acfee64d"
     }
   ]
 }
