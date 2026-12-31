@@ -10,6 +10,9 @@ Governing contract: Stackra ADR 0294 (as amended by programming model v3.1)
 
 # retail-os
 
+Read [HANDOVER.md](HANDOVER.md) for the current architecture, verification record and next
+milestone.
+
 A [Stackra](https://docs.stackra.figentra.com) app: two services, and no web console yet (Stackra
 will serve the console from a published shell in a later version). It is yours: rename, replace or
 delete anything here.

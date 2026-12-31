@@ -8,6 +8,8 @@ Governing contract: Stackra ADR 0515 (the starter's minimal profile)
 
 # Retail OS
 
+[Project handover and current priorities](HANDOVER.md)
+
 A retail point-of-sale prototype built from the
 [Stackra minimal starter](https://github.com/stackra-inc/stackra-template/tree/b8275c6).
 

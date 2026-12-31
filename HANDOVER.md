@@ -1,0 +1,182 @@
+# Retail OS handover
+
+**Repository** [stackra-usr/retail-os](https://github.com/stackra-usr/retail-os) · **Branch** `main`
+· **Reviewed code**
+[f914d65](https://github.com/stackra-usr/retail-os/commit/f914d65dcb6981ae22a5bb2d9efb0fbb651d51de)
+
+**Start here.** Retail OS has two Stackra backend services and 38 modules. It is a tested scaffold.
+No merchant can yet sign in against a verified live provider, run a real sale or install an app
+through this product. The next milestone is an invited staff member signing in to one authorized
+store, losing that grant and being denied on the next request.
+
+## Product direction and decisions
+
+Build commercial retail software on Stackra. Start with the web dashboard and a working cashier
+flow, then prove desktop hardware and mobile usage. Keep the shared business logic on the server.
+Use Framework Brain for architectural research. Aether and Oxblood remain independent experiments.
+Their compiler tests do not establish Retail OS readiness.
+
+| Decision                            | Reason and consequence                                                                                                                                                                                                                                                                                                             |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stackra TypeScript monorepo         | Use its contracts, generated wiring, actions, IAM, tenancy and Runway. Avoid a second backend framework. The project originated from [Stackra minimal](https://github.com/stackra-inc/stackra-template/tree/b8275c6).                                                                                                              |
+| Two deployment boundaries           | POS owns the cash transaction. Integrations owns external connections and delivery. A vendor outage must not roll back a completed cash sale. Use published events and generated clients across this boundary.                                                                                                                     |
+| Hosted ZITADEL via Stackra Identity | Invite-only staff, individual accounts on shared tills and quick switching after enrollment. [ADR 0206](https://github.com/stackra-inc/stackra/blob/ad1a2b8a/apps/docs/src/docs/adr/0206-zitadel-is-the-identity-provider-and-stackra-identity-is-provider-neutral.mdx) superseded the older Better Auth choice.                   |
+| Cloudflare-first target             | Both packages currently declare Node. Validate Workers compatibility, bindings and driver support per service before changing runtime. PostgreSQL through Hyperdrive is the proposed central store. Consider Queues for delivery, R2 for files and Durable Objects for coordination only where needed. No deployment was verified. |
+| Web first                           | Proposed clients are React dashboard, Tauri desktop and Expo mobile. No client apps have been implemented. Arabic, RTL, keyboard operation, screen readers and real store devices belong in acceptance testing.                                                                                                                    |
+| Offline behavior                    | The confirmed baseline is offline drafts with online confirmation. Offline cash sales are a proposed retail extension requiring explicit policy and reconciliation. Keep cards online unless a certified provider supports the relevant offline flow.                                                                              |
+
+## What is in the repository
+
+Read [workspace guidance](AGENTS.md), [service map](services/README.md),
+[POS rules](services/pos/AGENTS.md) and [integrations rules](services/integrations/AGENTS.md) before
+editing. The [root Runway file](runway.yaml) owns product and environment defaults. Each member has
+its own Runway file, package declaration, generated manifest and OpenAPI projection.
+
+### POS · 29 modules
+
+| Modules                                                    | Current evidence                                                                                                                                                         | Missing for production                                                                                       |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| identity, compliance                                       | [Browser controller](services/pos/src/modules/identity/raw/auth.controller.ts), session tests with synthetic issuer, privacy and hold drivers                            | Hosted configuration, real invitations, session revocation, tenant isolation and retention checks            |
+| organizations, stores, staff, access, audit                | Active membership, store status, invitation eligibility, grant checks and independent approval rules                                                                     | Persistent organizations, invitations and grants, verified IAM decisions and durable audit trail             |
+| devices, shifts, reconciliation                            | Enrolled-device checks, cashier and drawer matching, variance classification                                                                                             | Hardware binding, PIN enrollment and lockout, float, cash movements, closing and independent sign-off        |
+| catalog, pricing, promotions, tax, checkout                | Barcode resolution, fixed discounts, eligibility windows, inclusive tax arithmetic and [cash quotes](services/pos/src/modules/checkout/functions/quote-cash.function.ts) | Trusted catalog and pricing data, location-specific tax policy and one authoritative quote pipeline          |
+| inventory, transfers, stocktakes                           | Version checks, negative-stock rejection, dual-store access and stale counts                                                                                             | Locked database rows, movement history, receiving and transfers                                              |
+| sales, payments, receipts, returns, finance                | Replay classification, uncertain tender handling, receipt numbering, refund limits and journal balance rules                                                             | Persistent transactions, payment provider, fiscal receipts, reversals, reconciliation and accounting exports |
+| sync, reporting, customers, loyalty, suppliers, purchasing | Device sequence checks, net sales, marketing consent, redemption, supplier and delivery rules                                                                            | Durable sync, conflict handling, reports, customer records and purchasing workflows                          |
+
+The temporary root register prototype and template notes were deliberately removed in
+[d564a4c](https://github.com/stackra-usr/retail-os/commit/d564a4c). No live SQLite register remains.
+Keep business logic in the service. Add device storage only with a defined sync contract.
+
+### Integrations · 9 modules
+
+[Marketplace design](services/integrations/README.md) covers publishers, marketplace, consent,
+installations, oauth, connections, subscriptions, deliveries and extensions. The
+[policy tests](services/integrations/src/__tests__/domain.test.ts) exercise listing visibility,
+redirect matching, approval, revocation, scoped access, delivery and sandbox eligibility. These
+methods consume trusted facts. They do not verify live OAuth tokens, persist installations, execute
+vendor calls or create a sandbox.
+
+First partner scenario: a reviewed bookkeeping app requests read-only sales for one authorized
+store. An owner approves it. One committed sale generates a minimal signed event. Retry the same
+event ID on timeout. Revoke the app before a retry and prove delivery stops. A new scope or major
+release requires fresh consent.
+
+- Merchant admin approves exact scopes and stores. Verify current publisher, installation, grant,
+  tenant, store and IAM access on every call and retry.
+- Store only credential references. Bind the hosted connection store and vault, use Stackra Webhooks
+  and bound retries, and audit rotation and revocation.
+- Keep partner code outside backend processes. Third-party apps run externally. UI extensions need a
+  real isolated renderer. No partner portal or marketplace UI exists yet.
+
+## Next implementation sequence
+
+### 1. Staff access and tenancy
+
+Read [identity setup and release checks](services/pos/identity.md). The raw controller handles GET
+login, callback and session, plus POST logout under `/api/auth/`. It requires a membership for the
+session response. A cookie's membership list is a display snapshot. A live grant check must protect
+every business operation.
+
+1. Provision separate staging and production provider projects. Obtain the public issuer, client ID
+   and approved origins. Set callback and logout URLs, disable self-registration and require MFA for
+   privileged staff. Keep secrets in the deployment secret store. Never request credentials in chat.
+2. Bootstrap the first owner through an audited process. Persist organizations, stores and
+   single-use expiring invitations tied to verified recipients. Add owner, store manager, cashier
+   and read-only auditor roles with store-scoped grants.
+3. Resolve the actor and tenant from verified context. Bind real tenancy placement and check
+   drivers. Use Stackra tenant models and database row policies. Exercise the non-owner database
+   role without RLS bypass. Never trust a client-supplied tenant ID or a role in a request.
+4. Deliver an authenticated store list and store selection. Test no membership, two tenants, revoked
+   access mid-session, wrong store, expired invite, repeated acceptance, disabled staff and provider
+   outage. Prevent access when authorization cannot be established.
+5. Enroll a shared till only after individual sign-in. Use device secret storage, StaffPinService,
+   idle lock and explicit switching. Clear previous staff context. Record both identities for a
+   manager override. Prove that a revoked device cannot resume.
+
+### 2. First end-to-end transaction
+
+Open a shift with a float, scan a product, calculate the authoritative price and tax, accept cash,
+issue a receipt and close the shift. Start with one store and currency. Prices and tax rates come
+from configuration or trusted data. Use integer minor units and specify rounding per jurisdiction.
+
+Commit the sale, line snapshots, tender, stock movements, drawer movement, receipt identity, audit
+and outbox atomically. Lock affected rows consistently. Persist the request fingerprint and replay
+the original result for an authorized identical retry. Reject changed payloads and duplicate
+finalization under different keys. Print after commit. Reprinting preserves the issued number.
+
+Test the last unit contested by two tills, lost response after commit, printer failure, rollback
+mid-sale, refund beyond original tender and a discrepancy requiring a second approver. Persist
+external payment attempts before contacting providers. Resolve unknown outcomes before another
+charge. Track money refunded separately from units restocked. Never store card data.
+
+### 3. Marketplace, clients and operations
+
+Implement listing review, store-level consent, durable app installations and live revocation before
+onboarding external developers. Build the web portal, then a desktop proof with actual printer,
+scanner, drawer and terminal hardware. Validate mobile secure storage and app switching. Add device
+sync only after duplicate, stale stock and disconnected-device tests have passing recovery paths.
+
+Before a pilot decide the launch jurisdiction, fiscal and tax rules, currency, payment provider,
+supported devices and offline policy. Rehearse backup restoration, schema migration, secret
+rotation, staged deployment and rollback. Monitor identity failures, payment uncertainty,
+reconciliation discrepancies, inventory conflicts, outbox age and webhook dead letters. Keep
+credentials and customer data out of logs.
+
+## Developer runbook
+
+Use Node 24, pnpm 12.16.1 and Stackra 0.36.1 as pinned in [package.json](package.json) and
+[the workspace catalog](pnpm-workspace.yaml). Keep the project's registry mapping and lockfile.
+Supply-chain checks can require online package metadata even with a populated package cache.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm gen
+pnpm gen:check
+pnpm typecheck
+pnpm test
+```
+
+Use `pnpm --filter @retail-os/service-pos test` or
+`pnpm --filter @retail-os/service-integrations test` for a single member. Use `pnpm dev` for local
+development. The dev token is local only. Use `pnpm test:int` with Docker and PostgreSQL for
+integration cases and `pnpm verify` for the full workspace gate. Inspect generated changes before
+committing.
+
+- Put one Stackra kind per file under the owning module. Service classes extend Service. Use queries
+  for reads and actions for authorized writes. Require idempotency on creation. Generated files in
+  .stackra are disposable. Commit member manifests and OpenAPI projections after generation.
+- Never import another member's internals. Never edit generated runtime code to hide missing
+  imports. Add the required dependency from the catalog and regenerate. The integrations generator
+  needed scope, scheduler and entitlements in addition to integrations and webhooks.
+- Inspect [POS tests](services/pos/src/__tests__/domain.test.ts),
+  [identity tests](services/pos/src/modules/identity/raw/__tests__/auth.controller.test.ts) and
+  [checkout tests](services/pos/src/modules/checkout/functions/__tests__/quote-cash.function.test.ts).
+  Generated routes alone are not proof of correct authorization or working business APIs.
+
+## Evidence and history
+
+At f914d65, Stackra generation checks passed for both members, type checking passed and **33 unit
+tests passed** (26 POS, 7 integrations). Source lint was clean in the targeted run. No full
+production build, PostgreSQL isolation suite, live provider authentication, Cloudflare deployment,
+device tests or real payments were verified in that pass.
+
+The owner identified
+[Academorix Legacy](https://github.com/academorix/academorix-legacy/tree/c0e828e) as the production
+reference. We inventoried 54 services and inspected selected source paths.
+[Production lessons](services/production-reference.md) cover payment and receipt recovery, duplicate
+requests, cash control, stock and refunds. The reviewed revision was not matched to a live
+deployment. The sale-to-stock linkage described by comments remains unverified. Prove it
+independently in Retail OS.
+
+| Revision | Change                                              |
+| -------- | --------------------------------------------------- |
+| 8410e1a  | Official Stackra minimal starter                    |
+| daef0e5  | Historical local register experiment                |
+| d564a4c  | POS service replaces example and temporary register |
+| 2d55bcd  | Academorix workflow analysis                        |
+| 273d051  | Stackra browser identity boundary                   |
+| f914d65  | Two services, 38 modules and marketplace rules      |
+
+Update this handover after each milestone with the reviewed commit, tests actually run, remaining
+risks and the next observable outcome. Keep plans separate from shipped capabilities.
