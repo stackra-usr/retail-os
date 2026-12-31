@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the SubscriptionService declaration in this file. */
 export class SubscriptionService extends Service {
+  /** Documents the SubscriptionService deliver declaration in this file. */
   deliver(
     event: "sale.completed" | "inventory.changed" | "refund.posted",
     subscriptions: readonly string[],

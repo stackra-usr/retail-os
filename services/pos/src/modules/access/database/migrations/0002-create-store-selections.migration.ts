@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates store selections. */
 export class CreateStoreSelectionsMigration extends Migration {
+  /** Documents the CreateStoreSelectionsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("store_selections", (t: Blueprint) => {
       t.hasPublicId("sel");

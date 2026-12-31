@@ -8,7 +8,7 @@
 import { Module } from "@stackra/container";
 import { ReconciliationService } from "#modules/reconciliation/services/reconciliation.service";
 
-/** Reconciliation module. */
+/** Documents the ReconciliationModule declaration in this file. */
 export class ReconciliationModule extends Module({
   exports: [ReconciliationService],
 }) {}

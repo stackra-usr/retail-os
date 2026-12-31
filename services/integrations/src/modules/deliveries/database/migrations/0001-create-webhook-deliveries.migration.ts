@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates webhook deliveries. */
 export class CreateWebhookDeliveriesMigration extends Migration {
+  /** Documents the CreateWebhookDeliveriesMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("webhook_deliveries", (t: Blueprint) => {
       t.hasPublicId("dlv");

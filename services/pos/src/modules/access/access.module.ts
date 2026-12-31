@@ -10,7 +10,7 @@ import { StaffAccessService } from "#modules/access/services/staff-access.servic
 import { StoreGrantRecordService } from "#modules/access/services/store-grant-record.service";
 import { StoreSelectionRecordService } from "#modules/access/services/store-selection-record.service";
 
-/** Access module. */
+/** Documents the AccessModule declaration in this file. */
 export class AccessModule extends Module({
   exports: [StaffAccessService, StoreGrantRecordService, StoreSelectionRecordService],
 }) {}

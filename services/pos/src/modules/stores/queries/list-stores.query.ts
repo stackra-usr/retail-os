@@ -25,6 +25,7 @@ export class ListStoresQuery extends Query({
     super();
   }
 
+  /** Documents the ListStoresQuery handle declaration in this file. */
   async handle(_input: ListStoresInput, ctx: QueryContext): Promise<ListStoresOutput> {
     const allowed = await this.access.listStores(ctx.actor);
     const ids = new Set(allowed.map((store) => store.id));

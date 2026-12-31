@@ -30,6 +30,20 @@
       "entry": [".stackra/entry/*.ts", ".stackra/gen/*.ts", "stackra.config.ts", "src/*.module.ts"],
       // `.mail.tsx` bodies sit beside their notifications in resources/<model>/.
       "project": ["src/**/*.{ts,tsx}"]
+    },
+    "apps/*": {
+      "entry": [
+        ".stackra/entry/*.ts",
+        ".stackra/gen/*.ts",
+        "stackra.config.ts",
+        "src/*.module.ts",
+        "src/main.ts",
+        "src/main.tsx",
+        "vite.config.ts",
+        "vitest.config.ts",
+        "tsdown.config.ts"
+      ],
+      "project": ["src/**/*.{ts,tsx}"]
     }
   },
   "ignore": ["**/__tests__/fixtures/**"],

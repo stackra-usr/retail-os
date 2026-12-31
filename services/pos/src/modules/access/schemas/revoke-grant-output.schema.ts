@@ -7,9 +7,11 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Revoked grant. */
+/** Documents the RevokeGrantOutput declaration in this file. */
 export class RevokeGrantOutput extends Schema {
+  /** Documents the RevokeGrantOutput grantId declaration in this file. */
   grantId!: string;
 
+  /** Documents the RevokeGrantOutput active declaration in this file. */
   active!: boolean;
 }

@@ -9,6 +9,7 @@ import { Int, Schema, Str } from "@stackra/validation";
 
 /** Invite one verified recipient. */
 export class InviteStaffInput extends Schema {
+  /** Documents the InviteStaffInput recipient declaration in this file. */
   @Str({ max: 200 })
   recipient!: string;
 
@@ -19,7 +20,9 @@ export class InviteStaffInput extends Schema {
   })
   expiresInHours!: number;
 
+  /** Documents the InviteStaffInput role declaration in this file. */
   role!: string;
 
+  /** Documents the InviteStaffInput storeIds declaration in this file. */
   storeIds!: string[];
 }

@@ -7,6 +7,43 @@
     "x-stackra-member": "integrations"
   },
   "paths": {
+    "/app/connections/bind": {
+      "post": {
+        "operationId": "connections_connection_bind",
+        "summary": "BindConnectionAction",
+        "tags": ["connections"],
+        "x-stackra-action": "connections.connection.bind@1",
+        "x-stackra-permission": "connections.connection.bind",
+        "x-stackra-risk": "L3",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["connection_rejected"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connections.BindConnectionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/connections.BindConnectionOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/consents/grant": {
       "post": {
         "operationId": "consent_consent_grant",
@@ -248,6 +285,31 @@
         }
       }
     },
+    "/app/installations": {
+      "get": {
+        "operationId": "installations_installation_list",
+        "summary": "ListInstallationsQuery",
+        "tags": ["installations"],
+        "x-stackra-action": "installations.installation.list@1",
+        "x-stackra-permission": "installations.installation.list",
+        "x-stackra-risk": "L0",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/installations.ListInstallationsOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/listings/{listingId}/review": {
       "put": {
         "operationId": "marketplace_listing_review",
@@ -436,6 +498,63 @@
   },
   "components": {
     "schemas": {
+      "connections.VendorConnection": {
+        "type": "object",
+        "required": ["credentialRef", "installationId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "credentialRef": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "installationId": {
+            "type": "string",
+            "pattern": "^ins_[0-9A-Za-z]{26}$"
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^vcn_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "connections.BindConnectionInput": {
+        "type": "object",
+        "required": ["credentialRef", "installationId"],
+        "properties": {
+          "credentialRef": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "installationId": {
+            "type": "string",
+            "pattern": "^ins_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "connections.BindConnectionOutput": {
+        "type": "object",
+        "required": ["connectionId"],
+        "properties": {
+          "connectionId": {
+            "type": "string"
+          }
+        }
+      },
       "consent.ConsentGrant": {
         "type": "object",
         "required": ["appKey", "scopes", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
@@ -715,6 +834,43 @@
           }
         }
       },
+      "installations.InstallationView": {
+        "type": "object",
+        "required": ["installationId", "appKey", "storeId", "scopes", "state"],
+        "properties": {
+          "installationId": {
+            "type": "string"
+          },
+          "appKey": {
+            "type": "string"
+          },
+          "storeId": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "installations.ListInstallationsInput": {
+        "type": "object",
+        "properties": {}
+      },
+      "installations.ListInstallationsOutput": {
+        "type": "object",
+        "required": ["installations"],
+        "properties": {
+          "installations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/installations.InstallationView"
+            }
+          }
+        }
+      },
       "installations.RevokeInstallationInput": {
         "type": "object",
         "required": ["installationId"],
@@ -930,6 +1086,40 @@
           "verified": {
             "type": "boolean",
             "default": false
+          }
+        }
+      },
+      "subscriptions.EventSubscription": {
+        "type": "object",
+        "required": ["eventName", "installationId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "eventName": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "installationId": {
+            "type": "string",
+            "pattern": "^ins_[0-9A-Za-z]{26}$"
+          },
+          "active": {
+            "type": "boolean",
+            "default": true
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^sub_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
           }
         }
       }

@@ -10,5 +10,6 @@ import { Schema } from "@stackra/validation";
 
 /** Approve a reviewed shift. */
 export class ApproveVarianceInput extends Schema {
+  /** Documents the ApproveVarianceInput shiftId declaration in this file. */
   shiftId!: PublicId<"shf">;
 }

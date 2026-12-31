@@ -32,6 +32,7 @@ export class CloseShiftAction extends Action({
     super();
   }
 
+  /** Documents the CloseShiftAction handle declaration in this file. */
   async handle(input: CloseShiftInput, ctx: ActionContext): Promise<CloseShiftOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw ShiftRejectedError.create();
     const shift = await this.shifts.lockShift(input.shiftId);

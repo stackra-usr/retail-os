@@ -1,0 +1,16 @@
+---
+title: "Point of sale"
+description: "Staff access, cash checkout, stock and reporting."
+icon: "store"
+---
+
+The POS service owns stores, tills, catalog, stock, shifts, cash sales, receipts and refunds.
+
+<Steps>
+  <Step title="Start the API">```bash pnpm dev ```</Step>
+  <Step title="Open the dashboard">```bash pnpm --filter @retail-os/dashboard dev ```</Step>
+  <Step title="Open the till">```bash pnpm --filter @retail-os/till dev ```</Step>
+</Steps>
+
+Cash checkout locks the shift and stock rows, writes the sale, tender, receipt and outbox together,
+and reprints the issued receipt number.

@@ -32,6 +32,7 @@ export class EnrollDeviceAction extends Action({
     super();
   }
 
+  /** Documents the EnrollDeviceAction handle declaration in this file. */
   async handle(input: EnrollDeviceInput, ctx: ActionContext): Promise<EnrollDeviceOutput> {
     const decision = await this.access.decide(ctx.actor, input.storeId);
     if (

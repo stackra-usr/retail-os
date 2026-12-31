@@ -13,7 +13,7 @@ import { Int, Str } from "@stackra/validation";
 /** On-hand stock for one store SKU. */
 @Index(["storeId", "sku"], { unique: true })
 export class StockLevel extends Model.with(HasPublicId("stk"), BelongsToTenant, Timestamps) {
-  /** Catalog SKU. */
+  /** Documents the StockLevel sku declaration in this file. */
   @Str({ max: 64 })
   sku!: string;
 

@@ -61,6 +61,7 @@ export class FinalizeCashSaleAction extends Action({
     super();
   }
 
+  /** Documents the FinalizeCashSaleAction handle declaration in this file. */
   async handle(input: FinalizeCashSaleInput, ctx: ActionContext): Promise<FinalizeCashSaleOutput> {
     if (ctx.actor.kind !== ActorKind.User || !ctx.idempotencyKey) throw SaleRejectedError.create();
     await this.access.requireStore(ctx.actor, input.storeId);

@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the ReceiptService declaration in this file. */
 export class ReceiptService extends Service {
+  /** Documents the ReceiptService number declaration in this file. */
   number(prefix: string, sequence: number, issued?: string): string {
     if (issued) return issued;
     if (!prefix.trim() || !Number.isSafeInteger(sequence) || sequence < 1)

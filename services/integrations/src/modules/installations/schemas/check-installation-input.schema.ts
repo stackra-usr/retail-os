@@ -10,8 +10,10 @@ import { Schema, Str } from "@stackra/validation";
 
 /** Check one installation. */
 export class CheckInstallationInput extends Schema {
+  /** Documents the CheckInstallationInput scope declaration in this file. */
   @Str({ max: 64 })
   scope!: string;
 
+  /** Documents the CheckInstallationInput installationId declaration in this file. */
   installationId!: PublicId<"ins">;
 }

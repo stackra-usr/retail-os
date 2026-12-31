@@ -9,7 +9,9 @@ import { Permission, Permissions } from "@stackra/iam";
 
 /** Who may invite and accept staff. */
 export class InvitationPermissions extends Permissions {
+  /** Documents the InvitationPermissions create declaration in this file. */
   static readonly create = Permission.L2;
 
+  /** Documents the InvitationPermissions accept declaration in this file. */
   static readonly accept = Permission.L2;
 }

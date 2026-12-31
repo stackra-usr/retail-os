@@ -10,7 +10,7 @@ import { DrawerMovementRecordService } from "#modules/shifts/services/drawer-mov
 import { ShiftRecordService } from "#modules/shifts/services/shift-record.service";
 import { ShiftService } from "#modules/shifts/services/shift.service";
 
-/** Shifts module. */
+/** Documents the ShiftsModule declaration in this file. */
 export class ShiftsModule extends Module({
   exports: [ShiftService, ShiftRecordService, DrawerMovementRecordService],
 }) {}

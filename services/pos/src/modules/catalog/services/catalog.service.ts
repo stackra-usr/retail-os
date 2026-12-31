@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the CatalogService declaration in this file. */
 export class CatalogService extends Service {
+  /** Documents the CatalogService resolve declaration in this file. */
   resolve(
     barcode: string,
     products: readonly { sku: string; barcode: string; active: boolean }[],

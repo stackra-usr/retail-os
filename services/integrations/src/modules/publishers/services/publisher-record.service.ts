@@ -8,5 +8,5 @@
 import { CrudService } from "@stackra/database";
 import type { Publisher } from "#modules/publishers/models/publisher.model";
 
-/** Publisher rows. */
+/** Documents the PublisherRecordService declaration in this file. */
 export class PublisherRecordService extends CrudService<Publisher> {}

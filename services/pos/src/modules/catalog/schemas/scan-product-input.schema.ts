@@ -10,7 +10,7 @@ import { Schema, Str } from "@stackra/validation";
 
 /** Scan one barcode. */
 export class ScanProductInput extends Schema {
-  /** Exact barcode. */
+  /** Documents the ScanProductInput barcode declaration in this file. */
   @Str({ max: 64 })
   barcode!: string;
 

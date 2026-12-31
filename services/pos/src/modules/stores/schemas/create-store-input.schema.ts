@@ -9,7 +9,7 @@ import { Schema, Str } from "@stackra/validation";
 
 /** Create one store in the current tenant. */
 export class CreateStoreInput extends Schema {
-  /** Display name. */
+  /** Documents the CreateStoreInput name declaration in this file. */
   @Str({ max: 120 })
   name!: string;
 }

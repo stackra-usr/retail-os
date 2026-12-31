@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates payment attempts. */
 export class CreatePaymentAttemptsMigration extends Migration {
+  /** Documents the CreatePaymentAttemptsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("payment_attempts", (t: Blueprint) => {
       t.hasPublicId("pat");

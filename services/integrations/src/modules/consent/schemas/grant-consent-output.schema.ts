@@ -7,7 +7,8 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Granted consent. */
+/** Documents the GrantConsentOutput declaration in this file. */
 export class GrantConsentOutput extends Schema {
+  /** Documents the GrantConsentOutput consentId declaration in this file. */
   consentId!: string;
 }

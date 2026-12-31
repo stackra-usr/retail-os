@@ -9,7 +9,7 @@ import { Module } from "@stackra/container";
 import { StaffAccessLoaderService } from "#modules/stores/services/staff-access-loader.service";
 import { StoreRecordService } from "#modules/stores/services/store-record.service";
 
-/** Stores module. */
+/** Documents the StoresModule declaration in this file. */
 export class StoresModule extends Module({
   exports: [StoreRecordService, StaffAccessLoaderService],
 }) {}

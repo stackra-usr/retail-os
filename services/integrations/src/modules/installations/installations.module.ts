@@ -9,7 +9,7 @@ import { Module } from "@stackra/container";
 import { InstallationRecordService } from "#modules/installations/services/installation-record.service";
 import { InstallationService } from "#modules/installations/services/installation.service";
 
-/** Installations module. */
+/** Documents the InstallationsModule declaration in this file. */
 export class InstallationsModule extends Module({
   exports: [InstallationService, InstallationRecordService],
 }) {}

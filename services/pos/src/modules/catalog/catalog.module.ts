@@ -9,7 +9,7 @@ import { Module } from "@stackra/container";
 import { CatalogService } from "#modules/catalog/services/catalog.service";
 import { ProductRecordService } from "#modules/catalog/services/product-record.service";
 
-/** Catalog module. */
+/** Documents the CatalogModule declaration in this file. */
 export class CatalogModule extends Module({
   exports: [CatalogService, ProductRecordService],
 }) {}

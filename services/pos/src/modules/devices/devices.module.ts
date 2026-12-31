@@ -7,10 +7,16 @@
  */
 import { Module } from "@stackra/container";
 import { DeviceRecordService } from "#modules/devices/services/device-record.service";
+import { StaffPinRecordService } from "#modules/devices/services/staff-pin-record.service";
 import { TillAccessService } from "#modules/devices/services/till-access.service";
 import { TillSessionRecordService } from "#modules/devices/services/till-session-record.service";
 
-/** Devices module. */
+/** Documents the DevicesModule declaration in this file. */
 export class DevicesModule extends Module({
-  exports: [DeviceRecordService, TillSessionRecordService, TillAccessService],
+  exports: [
+    DeviceRecordService,
+    TillSessionRecordService,
+    TillAccessService,
+    StaffPinRecordService,
+  ],
 }) {}

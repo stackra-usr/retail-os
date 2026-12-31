@@ -8,7 +8,7 @@
 import { Module } from "@stackra/container";
 import { TaxService } from "#modules/tax/services/tax.service";
 
-/** Tax module. */
+/** Documents the TaxModule declaration in this file. */
 export class TaxModule extends Module({
   exports: [TaxService],
 }) {}

@@ -1,0 +1,18 @@
+environment: production
+issuer: https://zitadel.example.invalid
+clientId: REPLACE_WITH_PRODUCTION_CLIENT_ID
+idpAdminUrl: https://zitadel.example.invalid
+appOrigin: https://pos.example.invalid
+redirectUri: https://pos.example.invalid/api/auth/callback
+postLogoutUri: https://pos.example.invalid/
+returnOrigins:
+  - https://pos.example.invalid
+selfRegistration: false
+invitationsRequired: true
+mfaRequiredForPrivilegedStaff: true
+confidentialClient: true
+pkce: true
+secretNames:
+  - IDENTITY_BFF_CLIENT_SECRET
+  - IDENTITY_BFF_COOKIE_KEY
+  - IDENTITY_IDP_ADMIN_TOKEN

@@ -27,6 +27,7 @@ export class RevokeInstallationAction extends Action({
     super();
   }
 
+  /** Documents the RevokeInstallationAction handle declaration in this file. */
   async handle(input: RevokeInstallationInput, ctx: ActionContext): Promise<InstallAppOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw InstallationRejectedError.create();
     const installation = await this.installations.lock({ id: input.installationId });

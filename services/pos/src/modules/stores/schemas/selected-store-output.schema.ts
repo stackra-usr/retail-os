@@ -10,5 +10,6 @@ import type { StoreView } from "#modules/stores/schemas/store-view.schema";
 
 /** The caller's selected store, if the live grant still allows it. */
 export class SelectedStoreOutput extends Schema {
+  /** Documents the SelectedStoreOutput store declaration in this file. */
   store!: StoreView | null;
 }

@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the StocktakeService declaration in this file. */
 export class StocktakeService extends Service {
+  /** Documents the StocktakeService decision declaration in this file. */
   decision(
     counted: number | null,
     capturedVersion: number,

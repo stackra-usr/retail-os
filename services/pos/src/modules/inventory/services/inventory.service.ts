@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the InventoryService declaration in this file. */
 export class InventoryService extends Service {
+  /** Documents the InventoryService apply declaration in this file. */
   apply(stock: number, delta: number, version: number, expected: number): number {
     if (!Number.isSafeInteger(version) || version < 0 || version !== expected)
       throw new RangeError("stale_stock");

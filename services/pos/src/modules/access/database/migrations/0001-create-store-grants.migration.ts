@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates store grants. */
 export class CreateStoreGrantsMigration extends Migration {
+  /** Documents the CreateStoreGrantsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("store_grants", (t: Blueprint) => {
       t.hasPublicId("grn");

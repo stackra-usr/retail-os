@@ -9,7 +9,9 @@ import { Schema } from "@stackra/validation";
 
 /** Closed or reviewed shift. */
 export class CloseShiftOutput extends Schema {
+  /** Documents the CloseShiftOutput shiftId declaration in this file. */
   shiftId!: string;
 
+  /** Documents the CloseShiftOutput state declaration in this file. */
   state!: string;
 }

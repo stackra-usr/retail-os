@@ -13,6 +13,7 @@
 packages:
   - packages/*/*
   - services/*
+  - apps/*
 
 # `strict`: `pnpm add` only accepts a version that already exists in a catalog. A new dependency is
 # added here first, then referenced by the member.
@@ -41,6 +42,42 @@ trustPolicyExclude:
   # provenanced 7.x line; published by npm CLI maintainer lukekarrys (CVE-2022-25883 fix), gitHead b717044 =
   # "chore: release 6.3.1", diff vs 6.3.0 is tooling metadata plus the regex fix (checked 2026-10-29).
   - "semver@6.3.1"
+  # Expo SDK 57 packages the staff app pins were published by a maintainer before the 58 line
+  # moved to GitHub Actions trusted publishing. gitHead values match the expo/expo tags.
+  - "expo@57.0.31"
+  - "expo-build-properties@57.0.22"
+  - "expo-constants@57.0.22"
+  - "expo-dev-client@57.0.20"
+  - "expo-linking@57.0.13"
+  - "expo-splash-screen@57.0.10"
+  - "expo-status-bar@57.0.1"
+  - "expo-system-ui@57.0.4"
+  - "babel-preset-expo@57.0.17"
+  - "react-native-safe-area-context@5.7.0"
+  - "react-native-svg@15.15.4"
+  - "@expo/cli@57.0.35"
+  - "@expo/config@57.0.12"
+  - "@expo/config-plugins@57.0.13"
+  - "@expo/fingerprint@0.20.17"
+  - "@expo/local-build-cache-provider@57.0.10"
+  - "@expo/metro-config@57.0.14"
+  - "expo-asset@57.0.22"
+  - "expo-modules-autolinking@57.0.18"
+  - "expo-modules-core@57.0.26"
+  - "expo-dev-launcher@57.0.23"
+  - "expo-dev-menu@57.0.22"
+  - "@expo/image-utils@0.11.7"
+  - "@expo/env@2.4.4"
+  - "@expo/inline-modules@0.1.10"
+  - "@expo/log-box@57.0.5"
+  - "@expo/metro-file-map@57.0.5"
+  - "@expo/plist@0.8.2"
+  - "@expo/prebuild-config@57.0.21"
+  - "@expo/require-utils@57.0.7"
+  - "@expo/router-server@57.0.16"
+  - "@expo/schema-utils@57.0.3"
+  - "expo-constants@57.0.25"
+  - "expo-modules-jsi@57.1.3"
 
 catalogs:
   # Stackra framework packages, one version line for the whole framework. Bumped together. Lists
@@ -174,6 +211,11 @@ catalogs:
   # Web and PWA build-time styling and the service-worker runtime (Workbox).
   frontend:
     tailwindcss: 4.3.3
+    "@tailwindcss/vite": 4.3.3
+    "@vitejs/plugin-react": 6.1.1
+    "@heroui/react": 3.2.6
+    "@testing-library/react": 16.3.3
+    "@testing-library/dom": 10.4.2
     workbox-expiration: 7.3.0
     workbox-navigation-preload: 7.3.0
     workbox-precaching: 7.3.0
@@ -186,6 +228,9 @@ catalogs:
   # tailwind-merge, tailwind-variants) are pinned beside it.
   mobile:
     expo: 57.0.31
+    expo-build-properties: 57.0.22
+    expo-system-ui: 57.0.4
+    babel-preset-expo: 57.0.17
     react-native: 0.86.3
     # jsdom tests of React Native components (a package's src/native) render through it.
     react-native-web: 0.21.2
@@ -257,6 +302,12 @@ catalogs:
   # The EAS CLI mise.toml pins for the mobile app's builds; repo-checks/tool-pins wants each mise npm pin in a catalog.
   deploy:
     eas-cli: 25.3.0
+  # Electron packaging for the desktop till.
+  desktop:
+    electron-builder: 26.16.1
+  # Mintlify CLI for the product handbook.
+  docs:
+    mint: 4.2.985
 
 # @react-router/dev 7.18.5 declares `typescript: ^5.1.0 || ^6.0.0` as a peer, while the workspace
 # compiles with TypeScript 7 (catalog `build`). The plugin only reads tsconfig paths and runs typegen,
@@ -337,3 +388,9 @@ allowBuilds:
   cpu-features: false
   # Pulled in by @testcontainers/postgresql too: protobufjs wants a postinstall only for its CLI.
   protobufjs: false
+  # Telemetry of @scarf/scarf, pulled in by heroui-native. Not needed to build or test.
+  "@scarf/scarf": false
+  # Windows installer helper of electron-builder. Linux CI and this workspace do not package NSIS here.
+  electron-winstaller: false
+  # Optional native credential store of electron-builder. Signing stays in the release pipeline.
+  keytar: false

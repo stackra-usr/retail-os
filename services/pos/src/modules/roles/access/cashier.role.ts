@@ -8,14 +8,16 @@
 import { Role } from "@stackra/iam";
 import { ProductPermissions } from "#modules/catalog/access/product.permissions";
 import { DevicePermissions } from "#modules/devices/access/device.permissions";
+import { StockPermissions } from "#modules/inventory/access/stock.permissions";
 import { PaymentPermissions } from "#modules/payments/access/payment.permissions";
 import { ReceiptPermissions } from "#modules/receipts/access/receipt.permissions";
 import { SalePermissions } from "#modules/sales/access/sale.permissions";
 import { ShiftPermissions } from "#modules/shifts/access/shift.permissions";
 import { InvitationPermissions } from "#modules/staff/access/invitation.permissions";
 import { StorePermissions } from "#modules/stores/access/store.permissions";
+import { SyncPermissions } from "#modules/sync/access/sync.permissions";
 
-/** Cashier. */
+/** Documents the CashierRole declaration in this file. */
 export class CashierRole extends Role({
   grants: [
     StorePermissions.read,
@@ -27,9 +29,14 @@ export class CashierRole extends Role({
     DevicePermissions.switch,
     DevicePermissions.lock,
     ProductPermissions.scan,
+    ProductPermissions.list,
+    StockPermissions.list,
     ShiftPermissions.open,
     ShiftPermissions.close,
+    ShiftPermissions.list,
     SalePermissions.finalize,
+    SalePermissions.list,
+    SyncPermissions.apply,
     ReceiptPermissions.reprint,
     PaymentPermissions.record,
     PaymentPermissions.resolve,

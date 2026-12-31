@@ -7,11 +7,14 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Created store. */
+/** Documents the CreateStoreOutput declaration in this file. */
 export class CreateStoreOutput extends Schema {
+  /** Documents the CreateStoreOutput id declaration in this file. */
   id!: string;
 
+  /** Documents the CreateStoreOutput name declaration in this file. */
   name!: string;
 
+  /** Documents the CreateStoreOutput status declaration in this file. */
   status!: string;
 }

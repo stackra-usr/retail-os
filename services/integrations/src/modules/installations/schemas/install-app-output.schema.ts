@@ -7,9 +7,11 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Installed app. */
+/** Documents the InstallAppOutput declaration in this file. */
 export class InstallAppOutput extends Schema {
+  /** Documents the InstallAppOutput installationId declaration in this file. */
   installationId!: string;
 
+  /** Documents the InstallAppOutput state declaration in this file. */
   state!: string;
 }

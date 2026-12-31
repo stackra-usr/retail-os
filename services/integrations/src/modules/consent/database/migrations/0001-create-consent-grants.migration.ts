@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates consent grants. */
 export class CreateConsentGrantsMigration extends Migration {
+  /** Documents the CreateConsentGrantsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("consent_grants", (t: Blueprint) => {
       t.hasPublicId("cns");

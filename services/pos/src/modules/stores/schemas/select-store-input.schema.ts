@@ -10,5 +10,6 @@ import { Schema } from "@stackra/validation";
 
 /** Select one authorized store. */
 export class SelectStoreInput extends Schema {
+  /** Documents the SelectStoreInput storeId declaration in this file. */
   storeId!: PublicId<"sto">;
 }

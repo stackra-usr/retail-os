@@ -7,10 +7,12 @@
  */
 import { Schema, ShownOnce } from "@stackra/validation";
 
-/** Enrolled till. */
+/** Documents the EnrollDeviceOutput declaration in this file. */
 export class EnrollDeviceOutput extends Schema {
+  /** Documents the EnrollDeviceOutput secret declaration in this file. */
   @ShownOnce
   secret!: string;
 
+  /** Documents the EnrollDeviceOutput deviceId declaration in this file. */
   deviceId!: string;
 }

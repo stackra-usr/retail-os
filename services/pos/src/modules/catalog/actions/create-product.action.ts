@@ -32,6 +32,7 @@ export class CreateProductAction extends Action({
     super();
   }
 
+  /** Documents the CreateProductAction handle declaration in this file. */
   async handle(input: CreateProductInput, ctx: ActionContext): Promise<CreateProductOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw AccessDeniedError.create();
     await this.access.requireStore(ctx.actor, input.storeId);

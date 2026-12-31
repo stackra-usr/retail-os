@@ -27,6 +27,7 @@ export class SelectStoreAction extends Action({
     super();
   }
 
+  /** Documents the SelectStoreAction handle declaration in this file. */
   async handle(input: SelectStoreInput, ctx: ActionContext): Promise<StoreView> {
     await this.access.requireStore(ctx.actor, input.storeId);
     if (ctx.actor.kind !== ActorKind.User) throw new Error("unauthenticated");

@@ -7,9 +7,11 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Installation check. */
+/** Documents the CheckInstallationOutput declaration in this file. */
 export class CheckInstallationOutput extends Schema {
+  /** Documents the CheckInstallationOutput state declaration in this file. */
   state!: string;
 
+  /** Documents the CheckInstallationOutput allowed declaration in this file. */
   allowed = false;
 }

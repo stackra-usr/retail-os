@@ -8,7 +8,8 @@
 import type { PublicId } from "@stackra/contracts";
 import { Schema } from "@stackra/validation";
 
-/** One device. */
+/** Documents the DeviceIdInput declaration in this file. */
 export class DeviceIdInput extends Schema {
+  /** Documents the DeviceIdInput deviceId declaration in this file. */
   deviceId!: PublicId<"dev">;
 }

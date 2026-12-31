@@ -9,5 +9,6 @@ import { Permission, Permissions } from "@stackra/iam";
 
 /** Who may grant store consent. */
 export class ConsentPermissions extends Permissions {
+  /** Documents the ConsentPermissions grant declaration in this file. */
   static readonly grant = Permission.L3;
 }

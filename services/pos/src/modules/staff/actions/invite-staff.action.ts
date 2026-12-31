@@ -28,6 +28,7 @@ export class InviteStaffAction extends Action({
     super();
   }
 
+  /** Documents the InviteStaffAction handle declaration in this file. */
   async handle(input: InviteStaffInput, ctx: ActionContext): Promise<InviteStaffOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw AccessDeniedError.create();
     const member = await this.staff.byUser(ctx.actor.id);

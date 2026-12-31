@@ -7,8 +7,9 @@
  */
 import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database";
 
-/** Creates organizations. */
+/** Documents the CreateOrganizationsMigration declaration in this file. */
 export class CreateOrganizationsMigration extends Migration {
+  /** Documents the CreateOrganizationsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("organizations", (t: Blueprint) => {
       t.hasPublicId("org");

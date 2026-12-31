@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates receipt counters. */
 export class CreateReceiptCountersMigration extends Migration {
+  /** Documents the CreateReceiptCountersMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("receipt_counters", (t: Blueprint) => {
       t.hasPublicId("rct");

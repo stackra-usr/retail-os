@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the PurchasingService declaration in this file. */
 export class PurchasingService extends Service {
+  /** Documents the PurchasingService remaining declaration in this file. */
   remaining(ordered: number, received: number, delivery: number): number {
     if (
       ![ordered, received, delivery].every(Number.isSafeInteger) ||

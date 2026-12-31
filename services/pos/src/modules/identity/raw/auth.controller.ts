@@ -17,6 +17,7 @@ export class AuthController extends Controller({ path: "/api/auth/*" }) {
     this.bff = bff;
   }
 
+  /** Documents the AuthController handle declaration in this file. */
   async handle(request: Request): Promise<Response> {
     const url = new URL(request.url);
     if (!/^\/api\/auth\/(login|callback|session|logout)$/.test(url.pathname)) {

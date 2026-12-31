@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the ListingService declaration in this file. */
 export class ListingService extends Service {
+  /** Documents the ListingService visible declaration in this file. */
   visible<
     T extends {
       shelf: "connector" | "app" | "extension";

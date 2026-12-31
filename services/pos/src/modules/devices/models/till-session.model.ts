@@ -12,7 +12,7 @@ import { BelongsToTenant } from "@stackra/tenancy/node";
 /** Who is working a till, and whether the till is locked. */
 @Index(["deviceId"], { unique: true })
 export class TillSession extends Model.with(HasPublicId("tls"), BelongsToTenant, Timestamps) {
-  /** Enrolled device. */
+  /** Documents the TillSession deviceId declaration in this file. */
   deviceId!: PublicId<"dev">;
 
   /** Staff member currently working the till; empty when locked or cleared. */

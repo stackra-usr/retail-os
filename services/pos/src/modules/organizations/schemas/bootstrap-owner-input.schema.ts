@@ -9,9 +9,11 @@ import { Schema, Str } from "@stackra/validation";
 
 /** Bootstrap the first owner of the current tenant. */
 export class BootstrapOwnerInput extends Schema {
+  /** Documents the BootstrapOwnerInput organizationName declaration in this file. */
   @Str({ max: 120 })
   organizationName!: string;
 
+  /** Documents the BootstrapOwnerInput storeName declaration in this file. */
   @Str({ max: 120 })
   storeName!: string;
 

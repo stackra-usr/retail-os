@@ -17,8 +17,8 @@ authorized organizations.
 
 ## Provisioning files
 
-Public settings live in [`identity/staging.settings.json`](identity/staging.settings.json) and
-[`identity/production.settings.json`](identity/production.settings.json). They name secret keys and
+Public settings live in [`identity/staging.settings.yaml`](identity/staging.settings.yaml) and
+[`identity/production.settings.yaml`](identity/production.settings.yaml). They name secret keys and
 never hold secret values. Validate them with:
 
 ```sh

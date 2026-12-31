@@ -27,7 +27,7 @@ export class Product extends Model.with(
   @Str({ max: 64 })
   barcode!: string;
 
-  /** Display name. */
+  /** Documents the Product name declaration in this file. */
   @Str({ max: 120 })
   name!: string;
 

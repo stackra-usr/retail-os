@@ -25,6 +25,7 @@ export class CheckInstallationQuery extends Query({
     super();
   }
 
+  /** Documents the CheckInstallationQuery handle declaration in this file. */
   async handle(input: CheckInstallationInput, ctx: QueryContext): Promise<CheckInstallationOutput> {
     if (ctx.actor.kind !== ActorKind.User || !ctx.actor.scopeId) {
       return CheckInstallationOutput.create({ allowed: false, state: "revoked" });

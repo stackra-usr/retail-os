@@ -7,9 +7,11 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Opened shift. */
+/** Documents the OpenShiftOutput declaration in this file. */
 export class OpenShiftOutput extends Schema {
+  /** Documents the OpenShiftOutput shiftId declaration in this file. */
   shiftId!: string;
 
+  /** Documents the OpenShiftOutput state declaration in this file. */
   state!: string;
 }

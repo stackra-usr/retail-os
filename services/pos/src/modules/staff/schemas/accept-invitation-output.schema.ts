@@ -7,9 +7,11 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Accepted invitation. */
+/** Documents the AcceptInvitationOutput declaration in this file. */
 export class AcceptInvitationOutput extends Schema {
+  /** Documents the AcceptInvitationOutput staffId declaration in this file. */
   staffId!: string;
 
+  /** Documents the AcceptInvitationOutput role declaration in this file. */
   role!: string;
 }

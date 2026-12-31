@@ -9,6 +9,7 @@ import { Schema, Str } from "@stackra/validation";
 
 /** List published listings. */
 export class ListListingsInput extends Schema {
+  /** Documents the ListListingsInput shelf declaration in this file. */
   @Str({ max: 16 })
   shelf = "app";
 }

@@ -45,6 +45,7 @@ export class RefundSaleAction extends Action({
     super();
   }
 
+  /** Documents the RefundSaleAction handle declaration in this file. */
   async handle(input: RefundSaleInput, ctx: ActionContext): Promise<RefundSaleOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw AccessDeniedError.create();
     const member = await this.staff.byUser(ctx.actor.id);

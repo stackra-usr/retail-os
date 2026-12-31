@@ -11,7 +11,7 @@ import { InvitationRecordService } from "#modules/staff/services/invitation-reco
 import { InvitationService } from "#modules/staff/services/invitation.service";
 import { StaffMemberRecordService } from "#modules/staff/services/staff-member-record.service";
 
-/** Staff module. */
+/** Documents the StaffModule declaration in this file. */
 export class StaffModule extends Module({
   exports: [
     StaffMemberRecordService,

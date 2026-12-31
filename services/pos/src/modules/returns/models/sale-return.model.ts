@@ -13,7 +13,7 @@ import { Int } from "@stackra/validation";
 /** One sale return. */
 @Index(["saleId"])
 export class SaleReturn extends Model.with(HasPublicId("rtn"), BelongsToTenant, Timestamps) {
-  /** Units restocked. */
+  /** Documents the SaleReturn unitsRestocked declaration in this file. */
   @Int({ min: 0 })
   unitsRestocked = 0;
 
@@ -21,6 +21,6 @@ export class SaleReturn extends Model.with(HasPublicId("rtn"), BelongsToTenant, 
   @Int({ min: 0 })
   refundMinor = 0;
 
-  /** Original sale. */
+  /** Documents the SaleReturn saleId declaration in this file. */
   saleId!: PublicId<"sal">;
 }

@@ -27,6 +27,7 @@ export class ReviewListingAction extends Action({
     super();
   }
 
+  /** Documents the ReviewListingAction handle declaration in this file. */
   async handle(input: ReviewListingInput, ctx: ActionContext): Promise<SubmitListingOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw ListingRejectedError.create();
     if (input.status !== "published" && input.status !== "suspended") {

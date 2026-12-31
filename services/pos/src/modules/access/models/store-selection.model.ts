@@ -15,6 +15,6 @@ export class StoreSelection extends Model.with(HasPublicId("sel"), BelongsToTena
   /** Staff user id. */
   userId!: PublicId<"usr">;
 
-  /** Selected store. */
+  /** Documents the StoreSelection storeId declaration in this file. */
   storeId!: PublicId<"sto">;
 }

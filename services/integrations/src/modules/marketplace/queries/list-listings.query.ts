@@ -27,6 +27,7 @@ export class ListListingsQuery extends Query({
     super();
   }
 
+  /** Documents the ListListingsQuery handle declaration in this file. */
   async handle(input: ListListingsInput, ctx: QueryContext): Promise<ListListingsOutput> {
     if (ctx.actor.kind !== ActorKind.User) return ListListingsOutput.create({ listings: [] });
     const shelf = input.shelf === "connector" || input.shelf === "extension" ? input.shelf : "app";

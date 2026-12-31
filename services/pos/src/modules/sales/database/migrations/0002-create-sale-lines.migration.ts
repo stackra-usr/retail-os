@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates sale lines. */
 export class CreateSaleLinesMigration extends Migration {
+  /** Documents the CreateSaleLinesMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("sale_lines", (t: Blueprint) => {
       t.hasPublicId("sln");

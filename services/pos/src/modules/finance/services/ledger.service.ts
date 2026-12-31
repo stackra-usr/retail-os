@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the LedgerService declaration in this file. */
 export class LedgerService extends Service {
+  /** Documents the LedgerService balanced declaration in this file. */
   balanced(currency: string, lines: readonly { currency: string; signedMinor: number }[]): boolean {
     return (
       !!currency &&

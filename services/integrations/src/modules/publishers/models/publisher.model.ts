@@ -11,7 +11,7 @@ import { Str } from "@stackra/validation";
 /** One marketplace publisher. */
 @Index(["ownerUserId"])
 export class Publisher extends Model.global(HasPublicId("pub"), Timestamps) {
-  /** Display name. */
+  /** Documents the Publisher name declaration in this file. */
   @Str({ max: 120 })
   name!: string;
 

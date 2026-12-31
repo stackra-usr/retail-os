@@ -33,6 +33,7 @@ export class InstallAppAction extends Action({
     super();
   }
 
+  /** Documents the InstallAppAction handle declaration in this file. */
   async handle(input: InstallAppInput, ctx: ActionContext): Promise<InstallAppOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw InstallationRejectedError.create();
     const listing = await this.listings.byApp(input.appKey, input.major);

@@ -7,8 +7,9 @@
  */
 import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database";
 
-/** Creates shifts. */
+/** Documents the CreateShiftsMigration declaration in this file. */
 export class CreateShiftsMigration extends Migration {
+  /** Documents the CreateShiftsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("shifts", (t: Blueprint) => {
       t.hasPublicId("shf");

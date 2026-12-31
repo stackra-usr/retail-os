@@ -10,7 +10,7 @@ import { ReceiptCounterRecordService } from "#modules/receipts/services/receipt-
 import { ReceiptRecordService } from "#modules/receipts/services/receipt-record.service";
 import { ReceiptService } from "#modules/receipts/services/receipt.service";
 
-/** Receipts module. */
+/** Documents the ReceiptsModule declaration in this file. */
 export class ReceiptsModule extends Module({
   exports: [ReceiptService, ReceiptRecordService, ReceiptCounterRecordService],
 }) {}

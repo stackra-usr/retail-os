@@ -18,7 +18,7 @@ export class RetailStore extends Model.with(
   Timestamps,
   Retention({ keep: Duration.days(3650), basis: "createdAt", policy: "hard" }),
 ) {
-  /** Display name. */
+  /** Documents the RetailStore name declaration in this file. */
   @Str({ max: 120 })
   name!: string;
 

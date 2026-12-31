@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates till sessions. */
 export class CreateTillSessionsMigration extends Migration {
+  /** Documents the CreateTillSessionsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("till_sessions", (t: Blueprint) => {
       t.hasPublicId("tls");

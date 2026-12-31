@@ -31,6 +31,7 @@ export class ApproveVarianceAction extends Action({
     super();
   }
 
+  /** Documents the ApproveVarianceAction handle declaration in this file. */
   async handle(input: ApproveVarianceInput, ctx: ActionContext): Promise<CloseShiftOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw ShiftRejectedError.create();
     const shift = await this.shifts.lockShift(input.shiftId);

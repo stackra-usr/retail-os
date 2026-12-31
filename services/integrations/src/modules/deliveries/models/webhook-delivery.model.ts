@@ -13,7 +13,7 @@ import { Int, Str } from "@stackra/validation";
 @Index(["eventId"], { unique: true })
 @Index(["installationId", "state"])
 export class WebhookDelivery extends Model.with(HasPublicId("dlv"), BelongsToTenant, Timestamps) {
-  /** Attempt count. */
+  /** Documents the WebhookDelivery attempts declaration in this file. */
   @Int({ min: 0 })
   attempts = 0;
 
@@ -21,7 +21,7 @@ export class WebhookDelivery extends Model.with(HasPublicId("dlv"), BelongsToTen
   @Str({ max: 80 })
   eventId!: string;
 
-  /** Event name. */
+  /** Documents the WebhookDelivery eventName declaration in this file. */
   @Str({ max: 64 })
   eventName = "sale.completed";
 

@@ -19,7 +19,7 @@ export class StockMovement extends Model.with(
   Timestamps,
   AppendOnly,
 ) {
-  /** Catalog SKU. */
+  /** Documents the StockMovement sku declaration in this file. */
   @Str({ max: 64 })
   sku!: string;
 

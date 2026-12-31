@@ -10,8 +10,35 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const requireComplete = process.argv.includes("--require-complete");
 
+function coerce(value) {
+  if (value === "true") return true;
+  if (value === "false") return false;
+  return value;
+}
+
 function load(name) {
-  return JSON.parse(readFileSync(join(root, "services/pos/identity", name), "utf8"));
+  const text = readFileSync(join(root, "services/pos/identity", name), "utf8");
+  const result = {};
+  let listKey;
+  for (const raw of text.split("\n")) {
+    const line = raw.trimEnd();
+    if (line.length === 0) continue;
+    const item = /^\s+-\s+(.*)$/.exec(line);
+    if (item && listKey) {
+      result[listKey].push(item[1]);
+      continue;
+    }
+    const pair = /^([A-Za-z][A-Za-z0-9]*):\s*(.*)$/.exec(line);
+    if (!pair) throw new Error(`identity settings line is not a mapping: ${name}`);
+    if (pair[2].length === 0) {
+      listKey = pair[1];
+      result[listKey] = [];
+      continue;
+    }
+    listKey = undefined;
+    result[pair[1]] = coerce(pair[2]);
+  }
+  return result;
 }
 
 function https(value) {
@@ -97,8 +124,8 @@ function validate(settings, label) {
   return errors;
 }
 
-const staging = load("staging.settings.json");
-const production = load("production.settings.json");
+const staging = load("staging.settings.yaml");
+const production = load("production.settings.yaml");
 const errors = [...validate(staging, "staging"), ...validate(production, "production")];
 if (staging.environment !== "staging") errors.push("staging file must declare environment staging");
 if (production.environment !== "production") {

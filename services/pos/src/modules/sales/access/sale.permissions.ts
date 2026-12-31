@@ -9,5 +9,9 @@ import { Permission, Permissions } from "@stackra/iam";
 
 /** Who may finalize a cash sale. */
 export class SalePermissions extends Permissions {
+  /** Documents the SalePermissions finalize declaration in this file. */
   static readonly finalize = Permission.L2;
+
+  /** Documents the SalePermissions list declaration in this file. */
+  static readonly list = Permission.L0;
 }

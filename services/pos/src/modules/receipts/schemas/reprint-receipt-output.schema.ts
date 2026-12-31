@@ -7,7 +7,8 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Reprinted receipt. */
+/** Documents the ReprintReceiptOutput declaration in this file. */
 export class ReprintReceiptOutput extends Schema {
+  /** Documents the ReprintReceiptOutput receiptNumber declaration in this file. */
   receiptNumber!: string;
 }

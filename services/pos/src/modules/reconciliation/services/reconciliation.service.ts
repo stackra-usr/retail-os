@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the ReconciliationService declaration in this file. */
 export class ReconciliationService extends Service {
+  /** Documents the ReconciliationService close declaration in this file. */
   close(
     expected: number,
     counted: number,

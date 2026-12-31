@@ -7,9 +7,11 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Created product. */
+/** Documents the CreateProductOutput declaration in this file. */
 export class CreateProductOutput extends Schema {
+  /** Documents the CreateProductOutput productId declaration in this file. */
   productId!: string;
 
+  /** Documents the CreateProductOutput sku declaration in this file. */
   sku!: string;
 }

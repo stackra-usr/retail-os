@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the DeliveryService declaration in this file. */
 export class DeliveryService extends Service {
+  /** Documents the DeliveryService outcome declaration in this file. */
   outcome(
     status: number,
     attempt: number,

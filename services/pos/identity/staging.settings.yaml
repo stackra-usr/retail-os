@@ -1,0 +1,18 @@
+environment: staging
+issuer: https://zitadel-staging.example.invalid
+clientId: REPLACE_WITH_STAGING_CLIENT_ID
+idpAdminUrl: https://zitadel-staging.example.invalid
+appOrigin: https://pos-staging.example.invalid
+redirectUri: https://pos-staging.example.invalid/api/auth/callback
+postLogoutUri: https://pos-staging.example.invalid/
+returnOrigins:
+  - https://pos-staging.example.invalid
+selfRegistration: false
+invitationsRequired: true
+mfaRequiredForPrivilegedStaff: true
+confidentialClient: true
+pkce: true
+secretNames:
+  - IDENTITY_BFF_CLIENT_SECRET
+  - IDENTITY_BFF_COOKIE_KEY
+  - IDENTITY_IDP_ADMIN_TOKEN

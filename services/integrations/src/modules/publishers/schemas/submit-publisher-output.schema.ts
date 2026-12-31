@@ -7,9 +7,11 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Submitted publisher. */
+/** Documents the SubmitPublisherOutput declaration in this file. */
 export class SubmitPublisherOutput extends Schema {
+  /** Documents the SubmitPublisherOutput publisherId declaration in this file. */
   publisherId!: string;
 
+  /** Documents the SubmitPublisherOutput verified declaration in this file. */
   verified = false;
 }

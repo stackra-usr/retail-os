@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the StoreAccessService declaration in this file. */
 export class StoreAccessService extends Service {
+  /** Documents the StoreAccessService allows declaration in this file. */
   allows(
     actor: { user: string; organization: string },
     store: string,

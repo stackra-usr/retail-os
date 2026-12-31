@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the StoreService declaration in this file. */
 export class StoreService extends Service {
+  /** Documents the StoreService isOpen declaration in this file. */
   isOpen(
     organization: string,
     store: { organization: string; status: "open" | "closed" | "suspended" },

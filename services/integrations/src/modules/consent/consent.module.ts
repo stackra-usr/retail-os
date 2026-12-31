@@ -9,7 +9,7 @@ import { Module } from "@stackra/container";
 import { ConsentGrantRecordService } from "#modules/consent/services/consent-grant-record.service";
 import { ConsentService } from "#modules/consent/services/consent.service";
 
-/** Consent module. */
+/** Documents the ConsentModule declaration in this file. */
 export class ConsentModule extends Module({
   exports: [ConsentService, ConsentGrantRecordService],
 }) {}

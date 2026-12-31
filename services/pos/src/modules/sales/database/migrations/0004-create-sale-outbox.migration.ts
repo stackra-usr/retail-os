@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates sale outbox rows. */
 export class CreateSaleOutboxMigration extends Migration {
+  /** Documents the CreateSaleOutboxMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("sale_outbox", (t: Blueprint) => {
       t.hasPublicId("sox");

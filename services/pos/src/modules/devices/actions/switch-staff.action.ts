@@ -33,6 +33,7 @@ export class SwitchStaffAction extends Action({
     super();
   }
 
+  /** Documents the SwitchStaffAction handle declaration in this file. */
   async handle(input: SwitchStaffInput, ctx: ActionContext): Promise<SwitchStaffOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw DeviceRejectedError.create();
     const device = await this.devices.findOneOrFail({ id: input.deviceId });

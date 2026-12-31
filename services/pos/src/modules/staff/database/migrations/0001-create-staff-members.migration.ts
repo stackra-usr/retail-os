@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates staff members. */
 export class CreateStaffMembersMigration extends Migration {
+  /** Documents the CreateStaffMembersMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("staff_members", (t: Blueprint) => {
       t.hasPublicId("stf");

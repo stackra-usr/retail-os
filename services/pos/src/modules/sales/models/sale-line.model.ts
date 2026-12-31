@@ -13,11 +13,11 @@ import { Int, Str } from "@stackra/validation";
 /** One sale line snapshot. */
 @Index(["saleId"])
 export class SaleLine extends Model.with(HasPublicId("sln"), BelongsToTenant, Timestamps) {
-  /** Catalog SKU. */
+  /** Documents the SaleLine sku declaration in this file. */
   @Str({ max: 64 })
   sku!: string;
 
-  /** Units sold. */
+  /** Documents the SaleLine quantity declaration in this file. */
   @Int({ min: 1 })
   quantity!: number;
 
@@ -33,6 +33,6 @@ export class SaleLine extends Model.with(HasPublicId("sln"), BelongsToTenant, Ti
   @Int({ min: 0 })
   taxMinor!: number;
 
-  /** Parent sale. */
+  /** Documents the SaleLine saleId declaration in this file. */
   saleId!: PublicId<"sal">;
 }

@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the ExtensionService declaration in this file. */
 export class ExtensionService extends Service {
+  /** Documents the ExtensionService canMount declaration in this file. */
   canMount(
     slot: string,
     approvedSlots: readonly string[],

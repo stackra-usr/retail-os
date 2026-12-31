@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the SaleService declaration in this file. */
 export class SaleService extends Service {
+  /** Documents the SaleService onRetry declaration in this file. */
   onRetry(
     fingerprint: string,
     previous?: { fingerprint: string; receiptId: string },

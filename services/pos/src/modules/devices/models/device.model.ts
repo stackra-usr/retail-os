@@ -20,7 +20,7 @@ export class Device extends Model.with(
   Timestamps,
   Retention({ keep: Duration.days(3650), basis: "createdAt", policy: "hard" }),
 ) {
-  /** Display name. */
+  /** Documents the Device name declaration in this file. */
   @Str({ max: 80 })
   name!: string;
 

@@ -1,0 +1,39 @@
+{
+  "name": "@retail-os/handbook",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Retail OS product handbook.",
+  "keywords": [
+    "stackra"
+  ],
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "stackra dev",
+    "build": "stackra build",
+    "lint": "stackra lint",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "clean": "rm -rf .stackra .turbo"
+  },
+  "devDependencies": {
+    "@stackra/cli": "catalog:stackra",
+    "@stackra/contracts": "catalog:stackra",
+    "@stackra/gen": "catalog:stackra",
+    "@stackra/typescript-config": "catalog:stackra",
+    "@types/node": "catalog:",
+    "mint": "catalog:docs",
+    "oxfmt": "catalog:quality"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "stackra": {
+    "kind": "package",
+    "tier": "app",
+    "runtimes": [
+      "browser"
+    ],
+    "summary": "Use it for Retail OS product documentation."
+  }
+}
