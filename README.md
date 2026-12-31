@@ -10,18 +10,12 @@ Governing contract: Stackra ADR 0515 (the starter's minimal profile)
 
 A retail point-of-sale prototype built from the [Stackra minimal starter](https://github.com/stackra-inc/stackra-template/tree/b8275c6).
 
-## Run a local cash sale
+## Point of sale
 
-Use Node 24. The demo uses an in-memory register with sample prices in minor units.
+[Service plan](services/README.md) · [POS implementation](services/pos/README.md)
 
-```sh
-node register/demo.mjs
-node --test --test-isolation=none register/register.test.mjs
-```
-
-Two teas and a loaf total 1,000. Cash of 1,200 returns 200 change. The checkout module prices items from the local catalog. The SQLite adapter stores a receipt and updates stock in one transaction. Reuse the same sale ID and identical payload after interruption. A conflicting retry fails. The tests reopen a real SQLite file to check persistence.
-
-The register assumes one store, one currency and tax-inclusive prices per database. This is a local prototype without payment processing, tax reporting or cloud sync. The starter's notes and compliance modules remain as examples. Before deployment add an authenticated Stackra sale action, tenant isolation tests, server-side reconciliation and a Workers environment.
+Run `pnpm install`, `pnpm gen`, `pnpm test` and `pnpm typecheck` with the pinned toolchain.
+The checkout module calculates cash quotes. No sale or payment is persisted yet.
 
 <!-- Built with Stackra: start. Delete from here to the end marker to drop this block. -->
 
@@ -74,13 +68,13 @@ the dependencies, the git hooks and `.mcp.json`.
 This app has no web console yet: Stackra will serve the console from a published shell in a later
 version. Until then `pnpm dev` serves the API: every service behind <http://localhost:4000>
 (`runway.yaml`, `environments.dev.infra.gateway`), and it signs you in on this machine with a local
-token: `services/example/README.md` shows a call to the `notes` routes.
+token.
 
 ## What is here
 
 | Path                       | What it is                                                             |
 | -------------------------- | ---------------------------------------------------------------------- |
-| `services/example`         | the example service; its `notes` module is the pattern to copy         |
+| `services/pos`         | POS checkout and compliance drivers         |
 | `runway.yaml`              | the app's name, product key, dev ports and how it ships, with defaults |
 | `pnpm-workspace.yaml`      | the members and the catalogs: every version is pinned there            |
 | `mise.toml`                | the toolchain: node, pnpm and the tools the hooks and the gate run     |
@@ -108,7 +102,7 @@ Every script in `package.json`, by what it is for. Run each from the repository 
 | `pnpm gen:check`                          | fails when the generated files are stale, writing nothing; CI runs it           |
 | `pnpm structure`                          | prints where each kind of file goes; read it before you add a folder            |
 
-`@<scope>` is the scope of this app's package names (see `services/example/package.json`). Without
+`@<scope>` is the scope of this app's package names (see `services/pos/package.json`). Without
 `--scope`, `stackra new` names the member after the product key in `runway.yaml`, in another scope.
 
 ### Quality

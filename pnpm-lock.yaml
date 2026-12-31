@@ -374,7 +374,7 @@ importers:
         specifier: catalog:build
         version: 7.0.2
 
-  services/example:
+  services/pos:
     dependencies:
       '@stackra/access-log':
         specifier: catalog:stackra

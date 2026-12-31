@@ -48,6 +48,6 @@
     ".mcp.json",
     // the example service's files as `stackra new` writes them; `stackra create` renames text
     // without reformatting, so a table in them can be misaligned after a rename; never formatted
-    "services/example/{package.json,tsconfig.json,turbo.jsonc,README.md,AGENTS.md}"
+    "services/pos/{package.json,tsconfig.json,turbo.jsonc,README.md,AGENTS.md}"
   ]
 }

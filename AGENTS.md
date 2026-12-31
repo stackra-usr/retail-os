@@ -18,7 +18,7 @@ replace or delete anything here.
 
 | Path                       | What it is                                                               |
 | -------------------------- | ------------------------------------------------------------------------ |
-| `services/example`         | the example service; its `notes` module is the pattern to copy           |
+| `services/pos`         | POS checkout and compliance drivers           |
 | `runway.yaml`              | the app's name, product key, dev ports and how it ships, with defaults   |
 | `pnpm-workspace.yaml`      | the members and the catalogs: every version is pinned there              |
 | `mise.toml`                | the toolchain: node, pnpm and the tools the hooks and the gate run       |
@@ -34,7 +34,7 @@ identity. You write one class per file in the folder of its kind (an action in `
 in `models/`, a migration in `database/migrations/`), and `stackra gen` derives the rest: the
 wiring, the HTTP and MCP endpoints, the typed clients and the tool configs.
 
-- Copy the pattern from `services/example`: its README names what each file shows, and its own
+- Copy the pattern from `services/pos`: its README names what each file shows, and its own
   `AGENTS.md` lists the rules that fail the build.
 - Ask the Stackra MCP server in `.mcp.yaml` what exists here (kinds, routes, the manifest) instead
   of guessing.
@@ -53,15 +53,14 @@ wiring, the HTTP and MCP endpoints, the typed clients and the tool configs.
 | `pnpm db:diff`                            | writes the next migration from the models                                   |
 | `pnpm run doctor`                         | checks this machine (`run`, because `pnpm doctor` is pnpm's own)            |
 
-`@<scope>` is the scope of this app's package names (see `services/example/package.json`). Without
+`@<scope>` is the scope of this app's package names (see `services/pos/package.json`). Without
 `--scope`, `stackra new` names the member after the product key in `runway.yaml`, in another scope.
 
 An agent starts the app with `pnpm dev` and calls the API at <http://localhost:4000> (`runway.yaml`,
 `environments.dev.infra.gateway.port`). `.claude/launch.json` lists no dev server yet: `stackra gen`
 writes it from the runways and, at the pinned CLI, leaves services out of it. A call to a protected
 route sends `authorization: Bearer $(pnpm exec stackra dev token)`: the seeded dev user's token,
-which only `pnpm dev` accepts and no deployed service does; the user holds owner there
-(`services/example/README.md` shows a call).
+which only `pnpm dev` accepts and no deployed service does; the user holds owner there.
 
 ## Rules
 
