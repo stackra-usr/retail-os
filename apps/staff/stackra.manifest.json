@@ -189,6 +189,11 @@
   "blocks": [],
   "routes": [
     {
+      "key": "customers",
+      "class": "CustomersRoute",
+      "file": "src/routes/customers/customers.route.ts"
+    },
+    {
       "key": "home",
       "class": "HomeRoute",
       "file": "src/routes/home/home.route.ts"
@@ -199,9 +204,29 @@
       "file": "src/routes/item/item.route.ts"
     },
     {
+      "key": "receive",
+      "class": "ReceiveRoute",
+      "file": "src/routes/receive/receive.route.ts"
+    },
+    {
+      "key": "sales",
+      "class": "SalesRoute",
+      "file": "src/routes/sales/sales.route.ts"
+    },
+    {
+      "key": "scan",
+      "class": "ScanRoute",
+      "file": "src/routes/scan/scan.route.ts"
+    },
+    {
       "key": "settings",
       "class": "SettingsRoute",
       "file": "src/routes/settings/settings.route.ts"
+    },
+    {
+      "key": "stock",
+      "class": "StockRoute",
+      "file": "src/routes/stock/stock.route.ts"
     }
   ],
   "schemas": {}

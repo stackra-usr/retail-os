@@ -6,21 +6,30 @@
  * Governing contract: ADR 0294 (decision 14, rule R7).
  */
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { Card } from "heroui-native";
+import { Card, Spinner } from "heroui-native";
 import { useEffect, useState } from "react";
 
 import { Screen } from "#src/components/screen";
 import { apiGet } from "#src/functions/api-get.function";
-import type { RootStackParamList } from "#src/navigation/root-stack-param-list";
+import type { HomeStackParamList } from "#src/navigation/home-stack-param-list";
 
-type StockList = { levels: { sku: string; onHand: number }[] };
-type SaleList = { sales: { saleId: string; totalMinor: number }[] };
+type StockList = { levels: { sku: string; onHand: number; version: number }[] };
+type SaleList = {
+  sales: {
+    saleId: string;
+    receiptId: string;
+    totalMinor: number;
+    taxMinor: number;
+    state: string;
+  }[];
+};
 
 /** The store page, titled with its `id` param. */
-export function Item({ route }: NativeStackScreenProps<RootStackParamList, "Item">) {
+export function Item({ route }: NativeStackScreenProps<HomeStackParamList, "Item">) {
   const [stock, setStock] = useState<StockList["levels"]>([]);
   const [sales, setSales] = useState<SaleList["sales"]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const storeId = encodeURIComponent(route.params.id);
@@ -31,8 +40,10 @@ export function Item({ route }: NativeStackScreenProps<RootStackParamList, "Item
       .then(([stockBody, salesBody]) => {
         setStock(stockBody.levels);
         setSales(salesBody.sales);
+        setError(null);
       })
-      .catch(() => setError("Stock and sales could not be loaded."));
+      .catch(() => setError("Stock and sales could not be loaded."))
+      .finally(() => setLoading(false));
   }, [route.params.id]);
 
   return (
@@ -45,10 +56,20 @@ export function Item({ route }: NativeStackScreenProps<RootStackParamList, "Item
           </Card.Description>
         </Card.Body>
       </Card>
+      {loading ? <Spinner /> : null}
       {error ? (
         <Card>
           <Card.Body>
+            <Card.Title>{"Store detail unavailable"}</Card.Title>
             <Card.Description>{error}</Card.Description>
+          </Card.Body>
+        </Card>
+      ) : null}
+      {!loading && !error && stock.length === 0 ? (
+        <Card>
+          <Card.Body>
+            <Card.Title>{"No stock rows"}</Card.Title>
+            <Card.Description>{"This store has no stock levels listed."}</Card.Description>
           </Card.Body>
         </Card>
       ) : null}
@@ -56,15 +77,25 @@ export function Item({ route }: NativeStackScreenProps<RootStackParamList, "Item
         <Card key={level.sku}>
           <Card.Body>
             <Card.Title>{level.sku}</Card.Title>
-            <Card.Description>{`${level.onHand} on hand`}</Card.Description>
+            <Card.Description>{`${level.onHand} on hand · version ${level.version}`}</Card.Description>
           </Card.Body>
         </Card>
       ))}
+      {!loading && !error && sales.length === 0 ? (
+        <Card>
+          <Card.Body>
+            <Card.Title>{"No sales"}</Card.Title>
+            <Card.Description>{"This store has no finalized sales listed."}</Card.Description>
+          </Card.Body>
+        </Card>
+      ) : null}
       {sales.map((sale) => (
         <Card key={sale.saleId}>
           <Card.Body>
             <Card.Title>{sale.saleId}</Card.Title>
-            <Card.Description>{`${sale.totalMinor} minor units`}</Card.Description>
+            <Card.Description>
+              {`${sale.totalMinor} minor units · tax ${sale.taxMinor} · ${sale.state}`}
+            </Card.Description>
           </Card.Body>
         </Card>
       ))}

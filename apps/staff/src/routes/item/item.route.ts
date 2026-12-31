@@ -8,7 +8,7 @@
  */
 import { Route } from "@stackra/navigation";
 
-/** One item, pushed over the tabs. */
+/** One store, pushed on the Home stack. */
 export class ItemRoute extends Route({
   path: "/items/:id",
   auth: false,

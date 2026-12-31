@@ -13,6 +13,6 @@ import { SETTINGS_ICON } from "./settings-icon.constant";
 /** The Settings tab's root. */
 export class SettingsRoute extends Route({
   path: "/settings",
-  tab: { order: 2, icon: SETTINGS_ICON.icon },
+  tab: { order: 6, icon: SETTINGS_ICON.icon },
   auth: false,
 }) {}

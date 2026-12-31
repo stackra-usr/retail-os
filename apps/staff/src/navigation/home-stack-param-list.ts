@@ -10,4 +10,6 @@
 export type HomeStackParamList = {
   /** The Home screen; takes no params. */
   Home: undefined;
+  /** Store detail, opened with the store id. Deep link `staff://items/<id>`. */
+  Item: { id: string };
 };

@@ -9,10 +9,8 @@ import type { NavigatorScreenParams } from "@react-navigation/native";
 
 import type { TabParamList } from "./tab-param-list";
 
-/** The root stack: the tab shell and the item detail screen. */
+/** The root stack: the tab shell. Store detail lives on the Home stack. */
 export type RootStackParamList = {
   /** The tab shell, whose params are the tab routes'. */
   Tabs: NavigatorScreenParams<TabParamList>;
-  /** Dynamic route: deep link `staff://items/<id>`. */
-  Item: { id: string };
 };

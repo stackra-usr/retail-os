@@ -6,9 +6,8 @@
  * Governing contract: ADR 0294 (decision 14, rule R7).
  */
 import Constants from "expo-constants";
-import { Button, Card } from "heroui-native";
+import { Button, Card, Input, Label, TextField } from "heroui-native";
 import { useEffect, useState } from "react";
-import { TextInput } from "react-native";
 
 import { Screen } from "#src/components/screen";
 import { apiGet } from "#src/functions/api-get.function";
@@ -21,6 +20,7 @@ type MockIdentity = { mocked: boolean; tokenHint: string };
 export function Settings() {
   const [token, setToken] = useState(sessionToken());
   const [mock, setMock] = useState<string>("Checking the local identity stand-in.");
+  const [saved, setSaved] = useState<string | null>(null);
 
   useEffect(() => {
     void apiGet<MockIdentity>("/api/auth/mock")
@@ -44,22 +44,27 @@ export function Settings() {
         <Card.Body className="gap-3">
           <Card.Title>{"Local session"}</Card.Title>
           <Card.Description>{mock}</Card.Description>
-          <TextInput
-            accessibilityLabel="Local development token"
-            autoCapitalize="none"
-            autoCorrect={false}
-            onChangeText={setToken}
-            placeholder="Paste the stackra dev token"
-            value={token}
-          />
+          <TextField>
+            <Label>{"Local development token"}</Label>
+            <Input
+              accessibilityLabel="Local development token"
+              autoCapitalize="none"
+              autoCorrect={false}
+              onChangeText={setToken}
+              placeholder="Paste the stackra dev token"
+              value={token}
+            />
+          </TextField>
           <Button
             variant="secondary"
             onPress={() => {
               setSessionToken(token);
+              setSaved(token.trim() ? "Local token stored in memory." : "Local token cleared.");
             }}
           >
             {"Store token"}
           </Button>
+          {saved ? <Card.Description>{saved}</Card.Description> : null}
         </Card.Body>
       </Card>
     </Screen>

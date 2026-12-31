@@ -18,11 +18,14 @@ export const linking: LinkingOptions<RootStackParamList> = {
     screens: {
       Tabs: {
         screens: {
-          HomeTab: { screens: { Home: "/" } },
+          HomeTab: { screens: { Home: "/", Item: "/items/:id" } },
+          StockTab: { screens: { Stock: "/stock", Receive: "/stock/receive" } },
+          SalesTab: { screens: { Sales: "/sales" } },
+          ScanTab: { screens: { Scan: "/scan" } },
+          CustomersTab: { screens: { Customers: "/customers" } },
           SettingsTab: { screens: { Settings: "/settings" } },
         },
       },
-      Item: "/items/:id",
     },
   },
 };
