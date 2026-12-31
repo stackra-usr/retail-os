@@ -360,6 +360,8 @@ overrides:
   vite@<8.3.7: 8.3.7
   # GHSA-v775-f652-7rv6: engine.io 6 below 6.6.13 (socket.io).
   engine.io@>=6 <6.6.13: 6.6.13
+  # css-select 5 pulls css-what 6 and domutils 3, which OSV still flags. css-select 7 uses the fixed majors.
+  css-select@<7.0.0: 7.0.0
   parse5@<8.1.1: 8.1.1
   semver@>=7 <7.8.6: 7.8.6
   minimatch@<11.0.27: 11.0.27

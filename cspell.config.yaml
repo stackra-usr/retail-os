@@ -117,6 +117,7 @@ words:
   - cyclonedx
   - deployable
   - docblocks
+  - domutils
   - encoredev
   - esac
   - esbuild
@@ -164,6 +165,8 @@ words:
   - pnpmfile
   - posthog
   - precaching
+  - prerender
+  - prerendered
   - procinfo
   - protobufjs
   - provenanced
@@ -180,6 +183,7 @@ words:
   - sentryclirc
   - smol
   - startswith
+  - skus
   - stocktakes
   - stmts
   - stylesheet
