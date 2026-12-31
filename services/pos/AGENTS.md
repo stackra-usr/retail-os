@@ -1,6 +1,6 @@
 # POS service
 
-Checkout and compliance in `@retail-os/service-pos`.
+Store access, retail operations, checkout and compliance in `@retail-os/service-pos`.
 
 ## Rules that fail the build
 

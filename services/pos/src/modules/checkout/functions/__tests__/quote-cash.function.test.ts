@@ -8,9 +8,10 @@
 import { describe, expect, it } from "@stackra/testing";
 import { quoteCash } from "#modules/checkout/functions/quote-cash.function";
 
+const lookup = (sku: string) => (sku === "tea" ? { price: 375, stock: 2 } : undefined);
+
 describe("cash quote", () => {
   const tea = { sku: "tea", quantity: 1 };
-  const lookup = (sku: string) => (sku === "tea" ? { price: 375, stock: 2 } : undefined);
   it("combines scans and uses catalog prices", () => {
     const forged = { ...tea, price: 0 };
     expect(quoteCash([tea, forged], 1000, lookup)).toEqual({

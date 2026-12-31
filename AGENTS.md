@@ -10,15 +10,16 @@ Governing contract: Stackra ADR 0294 (as amended by programming model v3.1)
 
 # retail-os
 
-A [Stackra](https://docs.stackra.figentra.com) app: one service with two modules, and no web console
-yet (Stackra will serve the console from a published shell in a later version). It is yours: rename,
-replace or delete anything here.
+A [Stackra](https://docs.stackra.figentra.com) app: two services, and no web console yet (Stackra
+will serve the console from a published shell in a later version). It is yours: rename, replace or
+delete anything here.
 
 ## Where things are
 
 | Path                       | What it is                                                               |
 | -------------------------- | ------------------------------------------------------------------------ |
-| `services/pos`         | POS checkout and compliance drivers           |
+| `services/pos`             | Retail operations and staff access                                       |
+| `services/integrations`    | Marketplace, consent, connections and webhook delivery                   |
 | `runway.yaml`              | the app's name, product key, dev ports and how it ships, with defaults   |
 | `pnpm-workspace.yaml`      | the members and the catalogs: every version is pinned there              |
 | `mise.toml`                | the toolchain: node, pnpm and the tools the hooks and the gate run       |

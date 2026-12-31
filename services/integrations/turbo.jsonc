@@ -1,0 +1,7 @@
+// Turborepo package configuration: extends the root turbo.jsonc and declares this member's tags.
+// Secrets: forbidden
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tags": ["tier:service", "runtime:node"]
+}

@@ -6,6 +6,21 @@
   "area": "app",
   "modules": [
     {
+      "key": "access",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "audit",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "catalog",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
       "key": "checkout",
       "exports": [],
       "dependsOn": []
@@ -16,7 +31,122 @@
       "dependsOn": []
     },
     {
+      "key": "customers",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "devices",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "finance",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
       "key": "identity",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "inventory",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "loyalty",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "organizations",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "payments",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "pricing",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "promotions",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "purchasing",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "receipts",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "reconciliation",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "reporting",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "returns",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "sales",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "shifts",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "staff",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "stocktakes",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "stores",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "suppliers",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "sync",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "tax",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
+      "key": "transfers",
       "exports": [],
       "dependsOn": []
     }

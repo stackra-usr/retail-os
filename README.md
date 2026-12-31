@@ -8,14 +8,17 @@ Governing contract: Stackra ADR 0515 (the starter's minimal profile)
 
 # Retail OS
 
-A retail point-of-sale prototype built from the [Stackra minimal starter](https://github.com/stackra-inc/stackra-template/tree/b8275c6).
+A retail point-of-sale prototype built from the
+[Stackra minimal starter](https://github.com/stackra-inc/stackra-template/tree/b8275c6).
 
-## Point of sale
+## Point of sale and app marketplace
 
-[Service plan](services/README.md) · [POS implementation](services/pos/README.md)
+[Service plan](services/README.md) · [POS implementation](services/pos/README.md) ·
+[App marketplace](services/integrations/README.md)
 
-Run `pnpm install`, `pnpm gen`, `pnpm test` and `pnpm typecheck` with the pinned toolchain.
-Start with [staff sign-in and access requirements](services/pos/identity.md). The checkout module calculates cash quotes. No sale or payment is persisted yet.
+Run `pnpm install`, `pnpm gen`, `pnpm test` and `pnpm typecheck` with the pinned toolchain. Start
+with [staff sign-in and access requirements](services/pos/identity.md). The checkout module
+calculates cash quotes. No sale or payment is persisted yet.
 
 <!-- Built with Stackra: start. Delete from here to the end marker to drop this block. -->
 
@@ -74,7 +77,8 @@ token.
 
 | Path                       | What it is                                                             |
 | -------------------------- | ---------------------------------------------------------------------- |
-| `services/pos`         | POS checkout and compliance drivers         |
+| `services/pos`             | Staff, stores, inventory, checkout and financial operations            |
+| `services/integrations`    | App marketplace, merchant consent and connections                      |
 | `runway.yaml`              | the app's name, product key, dev ports and how it ships, with defaults |
 | `pnpm-workspace.yaml`      | the members and the catalogs: every version is pinned there            |
 | `mise.toml`                | the toolchain: node, pnpm and the tools the hooks and the gate run     |

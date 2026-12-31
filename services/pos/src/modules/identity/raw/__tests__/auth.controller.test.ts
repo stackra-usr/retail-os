@@ -35,6 +35,8 @@ function setup() {
 }
 
 afterEach(() => vi.unstubAllGlobals());
+const part = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
+
 describe("staff browser sessions", () => {
   it("requires a session", async () =>
     expect((await setup().handle(new Request(api + "session"))).status).toBe(401));
@@ -85,7 +87,6 @@ describe("staff browser sessions", () => {
                 ]
               : [],
           };
-          const part = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
           return Response.json({
             id_token: [part({ alg: "RS256" }), part(claims), "fixture"].join("."),
           });

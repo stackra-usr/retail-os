@@ -9,7 +9,12 @@ export function quoteCash(
   lines: readonly { sku: string; quantity: number }[],
   tender: number,
   lookup: (sku: string) => { price: number; stock: number } | undefined,
-) {
+): {
+  items: { sku: string; quantity: number; price: number; amount: number }[];
+  total: number;
+  tender: number;
+  change: number;
+} {
   if (!Array.isArray(lines) || !lines.length) throw new Error("empty_cart");
   const counts = new Map<string, number>();
   for (const { sku, quantity } of lines) {

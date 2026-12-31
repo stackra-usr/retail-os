@@ -1,0 +1,20 @@
+/**
+ * Stackra file contract:
+ * Purpose: Require both store grants for a stock transfer within an organization.
+ * Boundary: deterministic domain rules on trusted server facts. No persistence or transport.
+ * Runtime: isomorphic
+ * Governing contract: ADR 0294
+ */
+import { Service } from "@stackra/container";
+
+export class TransferService extends Service {
+  canMove(from: string, to: string, authorizedStores: readonly string[]): boolean {
+    return (
+      !!from &&
+      !!to &&
+      from !== to &&
+      authorizedStores.includes(from) &&
+      authorizedStores.includes(to)
+    );
+  }
+}
