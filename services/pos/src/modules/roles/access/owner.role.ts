@@ -7,8 +7,14 @@
  */
 import { Role } from "@stackra/iam";
 import { GrantPermissions } from "#modules/access/access/grant.permissions";
+import { ProductPermissions } from "#modules/catalog/access/product.permissions";
 import { DevicePermissions } from "#modules/devices/access/device.permissions";
 import { OrganizationPermissions } from "#modules/organizations/access/organization.permissions";
+import { PaymentPermissions } from "#modules/payments/access/payment.permissions";
+import { ReceiptPermissions } from "#modules/receipts/access/receipt.permissions";
+import { SaleReturnPermissions } from "#modules/returns/access/sale-return.permissions";
+import { SalePermissions } from "#modules/sales/access/sale.permissions";
+import { ShiftPermissions } from "#modules/shifts/access/shift.permissions";
 import { InvitationPermissions } from "#modules/staff/access/invitation.permissions";
 import { StorePermissions } from "#modules/stores/access/store.permissions";
 
@@ -29,5 +35,15 @@ export class OwnerRole extends Role({
     DevicePermissions.switch,
     DevicePermissions.lock,
     DevicePermissions.revoke,
+    ProductPermissions.scan,
+    ProductPermissions.create,
+    ShiftPermissions.open,
+    ShiftPermissions.close,
+    ShiftPermissions.approve,
+    SalePermissions.finalize,
+    ReceiptPermissions.reprint,
+    SaleReturnPermissions.refund,
+    PaymentPermissions.record,
+    PaymentPermissions.resolve,
   ],
 }) {}

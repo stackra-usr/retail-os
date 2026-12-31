@@ -55,6 +55,89 @@
         }
       }
     },
+    "/app/products": {
+      "post": {
+        "operationId": "catalog_product_create",
+        "summary": "CreateProductAction",
+        "tags": ["catalog"],
+        "x-stackra-action": "catalog.product.create@1",
+        "x-stackra-permission": "catalog.product.create",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["access_denied"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/catalog.CreateProductInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/catalog.CreateProductOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/products/scan": {
+      "get": {
+        "operationId": "catalog_product_scan",
+        "summary": "ScanProductQuery",
+        "tags": ["catalog"],
+        "x-stackra-action": "catalog.product.scan@1",
+        "x-stackra-permission": "catalog.product.scan",
+        "x-stackra-risk": "L0",
+        "x-stackra-refusals": ["product_rejected"],
+        "parameters": [
+          {
+            "name": "barcode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "storeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sto_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/catalog.ScanProductOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/devices/enroll": {
       "post": {
         "operationId": "devices_device_enroll",
@@ -311,6 +394,324 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/organizations.BootstrapOwnerOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/payments/record": {
+      "post": {
+        "operationId": "payments_payment_record",
+        "summary": "RecordPaymentAttemptAction",
+        "tags": ["payments"],
+        "x-stackra-action": "payments.payment.record@1",
+        "x-stackra-permission": "payments.payment.record",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["payment_unresolved"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/payments.RecordPaymentAttemptInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/payments.RecordPaymentAttemptOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/payments/resolve": {
+      "post": {
+        "operationId": "payments_payment_resolve",
+        "summary": "ResolvePaymentAttemptAction",
+        "tags": ["payments"],
+        "x-stackra-action": "payments.payment.resolve@1",
+        "x-stackra-permission": "payments.payment.resolve",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["payment_unresolved"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/payments.ResolvePaymentAttemptInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/payments.ResolvePaymentAttemptOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/receipts/reprint": {
+      "post": {
+        "operationId": "receipts_receipt_reprint",
+        "summary": "ReprintReceiptAction",
+        "tags": ["receipts"],
+        "x-stackra-action": "receipts.receipt.reprint@1",
+        "x-stackra-permission": "receipts.receipt.reprint",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["receipt_rejected"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/receipts.ReprintReceiptInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/receipts.ReprintReceiptOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/sale-returns/refund": {
+      "post": {
+        "operationId": "returns_sale_return_refund",
+        "summary": "RefundSaleAction",
+        "tags": ["returns"],
+        "x-stackra-action": "returns.sale_return.refund@1",
+        "x-stackra-permission": "returns.sale_return.refund",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["access_denied", "return_rejected"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/returns.RefundSaleInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/returns.RefundSaleOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/sales/finalize": {
+      "post": {
+        "operationId": "sales_sale_finalize",
+        "summary": "FinalizeCashSaleAction",
+        "tags": ["sales"],
+        "x-stackra-action": "sales.sale.finalize@1",
+        "x-stackra-permission": "sales.sale.finalize",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["sale_rejected", "sale_conflict"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/sales.FinalizeCashSaleInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sales.FinalizeCashSaleOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/shifts/{shiftId}/approve": {
+      "put": {
+        "operationId": "shifts_shift_approve",
+        "summary": "ApproveVarianceAction",
+        "tags": ["shifts"],
+        "x-stackra-action": "shifts.shift.approve@1",
+        "x-stackra-permission": "shifts.shift.approve",
+        "x-stackra-risk": "L3",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["shift_rejected"],
+        "parameters": [
+          {
+            "name": "shiftId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^shf_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/shifts.ApproveVarianceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/shifts.CloseShiftOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/shifts/{shiftId}/close": {
+      "put": {
+        "operationId": "shifts_shift_close",
+        "summary": "CloseShiftAction",
+        "tags": ["shifts"],
+        "x-stackra-action": "shifts.shift.close@1",
+        "x-stackra-permission": "shifts.shift.close",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["shift_rejected"],
+        "parameters": [
+          {
+            "name": "shiftId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^shf_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/shifts.CloseShiftInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/shifts.CloseShiftOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/shifts/open": {
+      "post": {
+        "operationId": "shifts_shift_open",
+        "summary": "OpenShiftAction",
+        "tags": ["shifts"],
+        "x-stackra-action": "shifts.shift.open@1",
+        "x-stackra-permission": "shifts.shift.open",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["shift_rejected"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/shifts.OpenShiftInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/shifts.OpenShiftOutput"
                 }
               }
             }
@@ -1540,6 +1941,148 @@
           }
         }
       },
+      "catalog.Product": {
+        "type": "object",
+        "required": [
+          "sku",
+          "barcode",
+          "name",
+          "priceMinor",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "barcode": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "priceMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "taxBps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 500
+          },
+          "active": {
+            "type": "boolean",
+            "default": true
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^prd_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "catalog.CreateProductInput": {
+        "type": "object",
+        "required": ["priceMinor", "taxBps", "onHand", "sku", "barcode", "name", "storeId"],
+        "properties": {
+          "priceMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "taxBps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "onHand": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sku": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "barcode": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "catalog.CreateProductOutput": {
+        "type": "object",
+        "required": ["productId", "sku"],
+        "properties": {
+          "productId": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          }
+        }
+      },
+      "catalog.ScanProductInput": {
+        "type": "object",
+        "required": ["barcode", "storeId"],
+        "properties": {
+          "barcode": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "catalog.ScanProductOutput": {
+        "type": "object",
+        "required": ["priceMinor", "taxMinor", "onHand", "sku", "name"],
+        "properties": {
+          "priceMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "taxMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "onHand": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sku": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "devices.Device": {
         "type": "object",
         "required": ["name", "secretHash", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
@@ -1730,6 +2273,96 @@
           }
         }
       },
+      "inventory.StockLevel": {
+        "type": "object",
+        "required": ["sku", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "onHand": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^stk_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "inventory.StockMovement": {
+        "type": "object",
+        "required": [
+          "sku",
+          "delta",
+          "reason",
+          "storeId",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "delta": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "saleId": {
+            "type": "string",
+            "default": ""
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^smv_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
       "organizations.Organization": {
         "type": "object",
         "required": ["name", "id", "createdAt", "updatedAt", "tenantId"],
@@ -1797,6 +2430,748 @@
             "type": "string"
           },
           "staffId": {
+            "type": "string"
+          }
+        }
+      },
+      "payments.PaymentAttempt": {
+        "type": "object",
+        "required": [
+          "providerAttemptId",
+          "amountMinor",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "providerAttemptId": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "saleId": {
+            "type": "string",
+            "default": ""
+          },
+          "state": {
+            "type": "string",
+            "default": "pending"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^pat_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "payments.Tender": {
+        "type": "object",
+        "required": ["amountMinor", "saleId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "method": {
+            "type": "string",
+            "maxLength": 16,
+            "default": "cash"
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "changeMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "saleId": {
+            "type": "string",
+            "pattern": "^sal_[0-9A-Za-z]{26}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^tnd_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "payments.RecordPaymentAttemptInput": {
+        "type": "object",
+        "required": ["amountMinor", "providerAttemptId"],
+        "properties": {
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "providerAttemptId": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "saleId": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "payments.RecordPaymentAttemptOutput": {
+        "type": "object",
+        "required": ["attemptId", "state"],
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "payments.ResolvePaymentAttemptInput": {
+        "type": "object",
+        "required": ["state", "attemptId"],
+        "properties": {
+          "state": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "attemptId": {
+            "type": "string",
+            "pattern": "^pat_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "payments.ResolvePaymentAttemptOutput": {
+        "type": "object",
+        "required": ["attemptId", "state"],
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "receipts.ReceiptCounter": {
+        "type": "object",
+        "required": ["id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "lastSequence": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^rct_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "receipts.Receipt": {
+        "type": "object",
+        "required": ["number", "saleId", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "number": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "saleId": {
+            "type": "string",
+            "pattern": "^sal_[0-9A-Za-z]{26}$"
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "printFailed": {
+            "type": "boolean",
+            "default": false
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^rcp_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "receipts.ReprintReceiptInput": {
+        "type": "object",
+        "required": ["saleId"],
+        "properties": {
+          "saleId": {
+            "type": "string",
+            "pattern": "^sal_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "receipts.ReprintReceiptOutput": {
+        "type": "object",
+        "required": ["receiptNumber"],
+        "properties": {
+          "receiptNumber": {
+            "type": "string"
+          }
+        }
+      },
+      "returns.SaleReturn": {
+        "type": "object",
+        "required": ["saleId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "unitsRestocked": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "refundMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "saleId": {
+            "type": "string",
+            "pattern": "^sal_[0-9A-Za-z]{26}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^rtn_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "returns.RefundSaleInput": {
+        "type": "object",
+        "required": ["unitsRestocked", "refundMinor", "saleId"],
+        "properties": {
+          "unitsRestocked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refundMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "saleId": {
+            "type": "string",
+            "pattern": "^sal_[0-9A-Za-z]{26}$"
+          },
+          "sku": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "returns.RefundSaleOutput": {
+        "type": "object",
+        "required": ["returnId"],
+        "properties": {
+          "returnId": {
+            "type": "string"
+          }
+        }
+      },
+      "sales.SaleAudit": {
+        "type": "object",
+        "required": [
+          "actionKey",
+          "saleId",
+          "actorUserId",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "actionKey": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "saleId": {
+            "type": "string",
+            "pattern": "^sal_[0-9A-Za-z]{26}$"
+          },
+          "actorUserId": {
+            "type": "string",
+            "pattern": "^usr_[0-9A-Za-z]{26}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^sau_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "sales.SaleLine": {
+        "type": "object",
+        "required": [
+          "sku",
+          "quantity",
+          "priceMinor",
+          "amountMinor",
+          "taxMinor",
+          "saleId",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "priceMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "taxMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "saleId": {
+            "type": "string",
+            "pattern": "^sal_[0-9A-Za-z]{26}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^sln_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "sales.SaleOutbox": {
+        "type": "object",
+        "required": ["saleId", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "eventName": {
+            "type": "string",
+            "maxLength": 64,
+            "default": "sale.completed"
+          },
+          "saleId": {
+            "type": "string",
+            "pattern": "^sal_[0-9A-Za-z]{26}$"
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^sox_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "sales.Sale": {
+        "type": "object",
+        "required": [
+          "requestKey",
+          "fingerprint",
+          "storeId",
+          "shiftId",
+          "deviceId",
+          "cashierUserId",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "requestKey": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "fingerprint": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "totalMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "taxMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "shiftId": {
+            "type": "string",
+            "pattern": "^shf_[0-9A-Za-z]{26}$"
+          },
+          "deviceId": {
+            "type": "string",
+            "pattern": "^dev_[0-9A-Za-z]{26}$"
+          },
+          "cashierUserId": {
+            "type": "string",
+            "pattern": "^usr_[0-9A-Za-z]{26}$"
+          },
+          "receiptId": {
+            "type": "string",
+            "default": ""
+          },
+          "state": {
+            "type": "string",
+            "default": "finalized"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^sal_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "sales.CashSaleLineInput": {
+        "type": "object",
+        "required": ["sku", "quantity"],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "sales.FinalizeCashSaleInput": {
+        "type": "object",
+        "required": ["tenderMinor", "lines", "storeId", "shiftId", "deviceId"],
+        "properties": {
+          "tenderMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/sales.CashSaleLineInput"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "shiftId": {
+            "type": "string",
+            "pattern": "^shf_[0-9A-Za-z]{26}$"
+          },
+          "deviceId": {
+            "type": "string",
+            "pattern": "^dev_[0-9A-Za-z]{26}$"
+          },
+          "printerOk": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "sales.FinalizeCashSaleOutput": {
+        "type": "object",
+        "required": ["totalMinor", "changeMinor", "saleId", "receiptNumber"],
+        "properties": {
+          "totalMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "changeMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "saleId": {
+            "type": "string"
+          },
+          "receiptNumber": {
+            "type": "string"
+          },
+          "replayed": {
+            "type": "boolean",
+            "default": false
+          },
+          "reprint": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "shifts.DrawerMovement": {
+        "type": "object",
+        "required": ["kind", "amountMinor", "shiftId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "amountMinor": {
+            "type": "integer"
+          },
+          "shiftId": {
+            "type": "string",
+            "pattern": "^shf_[0-9A-Za-z]{26}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^drm_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "shifts.Shift": {
+        "type": "object",
+        "required": [
+          "storeId",
+          "deviceId",
+          "cashierUserId",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "floatMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "expectedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "countedMinor": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "default": null
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "deviceId": {
+            "type": "string",
+            "pattern": "^dev_[0-9A-Za-z]{26}$"
+          },
+          "cashierUserId": {
+            "type": "string",
+            "pattern": "^usr_[0-9A-Za-z]{26}$"
+          },
+          "state": {
+            "type": "string",
+            "default": "open"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^shf_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "shifts.ApproveVarianceInput": {
+        "type": "object",
+        "required": ["shiftId"],
+        "properties": {
+          "shiftId": {
+            "type": "string",
+            "pattern": "^shf_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "shifts.CloseShiftInput": {
+        "type": "object",
+        "required": ["countedMinor", "shiftId"],
+        "properties": {
+          "countedMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "default": ""
+          },
+          "shiftId": {
+            "type": "string",
+            "pattern": "^shf_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "shifts.CloseShiftOutput": {
+        "type": "object",
+        "required": ["shiftId", "state"],
+        "properties": {
+          "shiftId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "shifts.OpenShiftInput": {
+        "type": "object",
+        "required": ["floatMinor", "storeId", "deviceId"],
+        "properties": {
+          "floatMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "deviceId": {
+            "type": "string",
+            "pattern": "^dev_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "shifts.OpenShiftOutput": {
+        "type": "object",
+        "required": ["shiftId", "state"],
+        "properties": {
+          "shiftId": {
+            "type": "string"
+          },
+          "state": {
             "type": "string"
           }
         }
