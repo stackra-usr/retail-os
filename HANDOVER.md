@@ -260,7 +260,10 @@ POS, 10 integrations, 3 dashboard, 1 till). `node scripts/validate-identity-sett
 the placeholder YAML settings. `pnpm test:int` was not run: this environment has no working
 container runtime. No live ZITADEL, payment provider, printer or till hardware was contacted.
 `pnpm validate` now also requires the identity settings as YAML, a POS `CHANGELOG.md`, and purpose
-sentences of three or more words.
+sentences of three or more words. After the client apps landed,
+`osv-scanner scan source --lockfile=pnpm-lock.yaml` reported 145 advisories from Electron, Mintlify
+and Expo transitives. The lockfile now resolves Electron 42.11.16 and the patched overrides in
+`pnpm-workspace.yaml`, and the same OSV scan reports no issues.
 
 The owner identified
 [Academorix Legacy](https://github.com/academorix/academorix-legacy/tree/c0e828e) as the production

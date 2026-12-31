@@ -70,11 +70,13 @@ words:
   - gitleaks
   - heroui
   - idempotency
+  - katex
   - knip
   - lefthook
   - maestro
   - mikro
   - mikroorm
+  - modelcontextprotocol
   - mise
   - monorepo
   - oxc
