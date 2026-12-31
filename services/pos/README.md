@@ -7,10 +7,11 @@ sign-in is still unverified.
 
 Cash checkout persists products, stock, shifts, sales, receipts, refunds and payment attempts.
 A cash sale can apply an active promotion, attach a customer and earn loyalty points from the
-checkout setting `loyaltyMinorPerPoint`. Catalog list, stock receive, customers, marketing consent,
-promotions, loyalty, suppliers, purchase orders, transfers, stocktakes, drawer cash, net sales,
-ledger journals and device sequence recovery are persisted actions and queries. Prices and tax stay
-on trusted catalog rows.
+checkout setting `loyaltyMinorPerPoint`. Catalog list, demo catalog seed, stock receive, customers,
+marketing consent, promotions, loyalty, suppliers, purchase orders, transfers, stocktakes, drawer
+cash, sale outbox, net sales, ledger journals and device sequence recovery are persisted actions
+and queries. Prices and tax stay on trusted catalog rows. Hosted ZITADEL stays deferred: while the
+staging issuer ends in `.invalid`, `GET /api/auth/mock` describes the local development token.
 
 Run `pnpm --filter @retail-os/service-pos test` after generation. The compliance module provides
 legal hold and privacy drivers required by the starter.

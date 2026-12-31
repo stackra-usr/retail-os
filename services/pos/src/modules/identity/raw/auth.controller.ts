@@ -7,8 +7,9 @@
  */
 import { Controller } from "@stackra/app/server";
 import type { BffService } from "@stackra/identity/node";
+import { identityMocked } from "#modules/identity/functions/identity-mocked.function";
 
-/** Serve only the four browser session endpoints. */
+/** Serve the browser session endpoints and the local identity stand-in. */
 export class AuthController extends Controller({ path: "/api/auth/*" }) {
   private readonly bff: BffService;
 
@@ -20,6 +21,22 @@ export class AuthController extends Controller({ path: "/api/auth/*" }) {
   /** Documents the AuthController handle declaration in this file. */
   async handle(request: Request): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/api/auth/mock") {
+      const headers = { "cache-control": "private, no-store" };
+      if (request.method !== "GET") return new Response(null, { status: 405, headers });
+      if (!identityMocked()) return new Response(null, { status: 404, headers });
+      return Response.json(
+        {
+          mocked: true,
+          provider: "local",
+          issuer: "https://zitadel-staging.example.invalid",
+          loginPath: "/api/auth/login",
+          sessionPath: "/api/auth/session",
+          tokenHint: "authorization Bearer from stackra dev token",
+        },
+        { headers },
+      );
+    }
     if (!/^\/api\/auth\/(login|callback|session|logout)$/.test(url.pathname)) {
       return new Response(null, { status: 404 });
     }

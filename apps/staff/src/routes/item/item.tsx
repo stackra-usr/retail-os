@@ -10,6 +10,7 @@ import { Card } from "heroui-native";
 import { useEffect, useState } from "react";
 
 import { Screen } from "#src/components/screen";
+import { apiGet } from "#src/functions/api-get.function";
 import type { RootStackParamList } from "#src/navigation/root-stack-param-list";
 
 type StockList = { levels: { sku: string; onHand: number }[] };
@@ -24,17 +25,10 @@ export function Item({ route }: NativeStackScreenProps<RootStackParamList, "Item
   useEffect(() => {
     const storeId = encodeURIComponent(route.params.id);
     void Promise.all([
-      fetch(`http://localhost:4000/app/stocks?storeId=${storeId}`, {
-        headers: { accept: "application/json" },
-      }),
-      fetch(`http://localhost:4000/app/sales?storeId=${storeId}`, {
-        headers: { accept: "application/json" },
-      }),
+      apiGet<StockList>(`/app/stocks?storeId=${storeId}`),
+      apiGet<SaleList>(`/app/sales?storeId=${storeId}`),
     ])
-      .then(async ([stockResponse, salesResponse]) => {
-        if (!stockResponse.ok || !salesResponse.ok) throw new Error("store");
-        const stockBody = (await stockResponse.json()) as StockList;
-        const salesBody = (await salesResponse.json()) as SaleList;
+      .then(([stockBody, salesBody]) => {
         setStock(stockBody.levels);
         setSales(salesBody.sales);
       })

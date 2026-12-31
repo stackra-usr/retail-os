@@ -17,4 +17,7 @@ export class ProductPermissions extends Permissions {
 
   /** Documents the ProductPermissions create declaration in this file. */
   static readonly create = Permission.L2;
+
+  /** Documents the ProductPermissions seed declaration in this file. */
+  static readonly seed = Permission.L2;
 }

@@ -339,6 +339,40 @@
       "refusals": ["access_denied"]
     },
     {
+      "key": "catalog.product.seed@1",
+      "kind": "action",
+      "module": "catalog",
+      "class": "SeedDemoCatalogAction",
+      "file": "src/modules/catalog/actions/seed-demo-catalog.action.ts",
+      "permission": "catalog.product.seed",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/products/seed",
+        "derived": true
+      },
+      "tool": {
+        "name": "catalog_product_seed",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/catalog.SeedDemoCatalogInput"
+      },
+      "output": {
+        "$ref": "#/schemas/catalog.SeedDemoCatalogOutput"
+      },
+      "refusals": ["access_denied"]
+    },
+    {
       "key": "catalog.product.list@1",
       "kind": "query",
       "module": "catalog",
@@ -1262,6 +1296,39 @@
         "$ref": "#/schemas/sales.FinalizeCashSaleOutput"
       },
       "refusals": ["sale_rejected", "sale_conflict"]
+    },
+    {
+      "key": "sales.sale.outbox@1",
+      "kind": "query",
+      "module": "sales",
+      "class": "ListSaleOutboxQuery",
+      "file": "src/modules/sales/queries/list-sale-outbox.query.ts",
+      "permission": "sales.sale.outbox",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/sales/outbox",
+        "derived": true
+      },
+      "tool": {
+        "name": "sales_sale_outbox",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/sales.ListSaleOutboxInput"
+      },
+      "output": {
+        "$ref": "#/schemas/sales.ListSaleOutboxOutput"
+      },
+      "refusals": ["sale_rejected"]
     },
     {
       "key": "sales.sale.list@1",
@@ -3209,6 +3276,14 @@
       "file": "src/modules/catalog/access/product.permissions.ts"
     },
     {
+      "key": "catalog.product.seed",
+      "risk": "L2",
+      "class": "ProductPermissions",
+      "module": "catalog",
+      "member": "seed",
+      "file": "src/modules/catalog/access/product.permissions.ts"
+    },
+    {
       "key": "customers.customer.list",
       "risk": "L0",
       "class": "CustomerPermissions",
@@ -3422,6 +3497,14 @@
       "class": "SalePermissions",
       "module": "sales",
       "member": "list",
+      "file": "src/modules/sales/access/sale.permissions.ts"
+    },
+    {
+      "key": "sales.sale.outbox",
+      "risk": "L0",
+      "class": "SalePermissions",
+      "module": "sales",
+      "member": "outbox",
       "file": "src/modules/sales/access/sale.permissions.ts"
     },
     {
@@ -13046,6 +13129,28 @@
         }
       }
     },
+    "catalog.SeedDemoCatalogInput": {
+      "type": "object",
+      "required": ["storeId"],
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "pattern": "^sto_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "catalog.SeedDemoCatalogOutput": {
+      "type": "object",
+      "required": ["skus"],
+      "properties": {
+        "skus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "customers.Customer": {
       "type": "object",
       "required": ["name", "email", "id", "createdAt", "updatedAt", "tenantId"],
@@ -14690,6 +14795,28 @@
         }
       }
     },
+    "sales.ListSaleOutboxInput": {
+      "type": "object",
+      "required": ["storeId"],
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "pattern": "^sto_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "sales.ListSaleOutboxOutput": {
+      "type": "object",
+      "required": ["events"],
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/schemas/sales.SaleOutboxView"
+          }
+        }
+      }
+    },
     "sales.ListSalesInput": {
       "type": "object",
       "required": ["storeId"],
@@ -14709,6 +14836,24 @@
           "items": {
             "$ref": "#/schemas/sales.SaleView"
           }
+        }
+      }
+    },
+    "sales.SaleOutboxView": {
+      "type": "object",
+      "required": ["eventId", "eventName", "saleId", "storeId"],
+      "properties": {
+        "eventId": {
+          "type": "string"
+        },
+        "eventName": {
+          "type": "string"
+        },
+        "saleId": {
+          "type": "string"
+        },
+        "storeId": {
+          "type": "string"
         }
       }
     },

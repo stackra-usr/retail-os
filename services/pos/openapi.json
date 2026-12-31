@@ -127,6 +127,43 @@
         }
       }
     },
+    "/app/products/seed": {
+      "post": {
+        "operationId": "catalog_product_seed",
+        "summary": "SeedDemoCatalogAction",
+        "tags": ["catalog"],
+        "x-stackra-action": "catalog.product.seed@1",
+        "x-stackra-permission": "catalog.product.seed",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["access_denied"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/catalog.SeedDemoCatalogInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/catalog.SeedDemoCatalogOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/products/scan": {
       "get": {
         "operationId": "catalog_product_scan",
@@ -1151,6 +1188,43 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/sales.FinalizeCashSaleOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/sales/outbox": {
+      "get": {
+        "operationId": "sales_sale_outbox",
+        "summary": "ListSaleOutboxQuery",
+        "tags": ["sales"],
+        "x-stackra-action": "sales.sale.outbox@1",
+        "x-stackra-permission": "sales.sale.outbox",
+        "x-stackra-risk": "L0",
+        "x-stackra-refusals": ["sale_rejected"],
+        "parameters": [
+          {
+            "name": "storeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sto_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sales.ListSaleOutboxOutput"
                 }
               }
             }
@@ -3229,6 +3303,28 @@
           }
         }
       },
+      "catalog.SeedDemoCatalogInput": {
+        "type": "object",
+        "required": ["storeId"],
+        "properties": {
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "catalog.SeedDemoCatalogOutput": {
+        "type": "object",
+        "required": ["skus"],
+        "properties": {
+          "skus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "customers.Customer": {
         "type": "object",
         "required": ["name", "email", "id", "createdAt", "updatedAt", "tenantId"],
@@ -4889,6 +4985,28 @@
           }
         }
       },
+      "sales.ListSaleOutboxInput": {
+        "type": "object",
+        "required": ["storeId"],
+        "properties": {
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "sales.ListSaleOutboxOutput": {
+        "type": "object",
+        "required": ["events"],
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/sales.SaleOutboxView"
+            }
+          }
+        }
+      },
       "sales.ListSalesInput": {
         "type": "object",
         "required": ["storeId"],
@@ -4908,6 +5026,24 @@
             "items": {
               "$ref": "#/components/schemas/sales.SaleView"
             }
+          }
+        }
+      },
+      "sales.SaleOutboxView": {
+        "type": "object",
+        "required": ["eventId", "eventName", "saleId", "storeId"],
+        "properties": {
+          "eventId": {
+            "type": "string"
+          },
+          "eventName": {
+            "type": "string"
+          },
+          "saleId": {
+            "type": "string"
+          },
+          "storeId": {
+            "type": "string"
           }
         }
       },

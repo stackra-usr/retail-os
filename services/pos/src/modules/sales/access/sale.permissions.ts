@@ -14,4 +14,7 @@ export class SalePermissions extends Permissions {
 
   /** Documents the SalePermissions list declaration in this file. */
   static readonly list = Permission.L0;
+
+  /** Documents the SalePermissions outbox declaration in this file. */
+  static readonly outbox = Permission.L0;
 }

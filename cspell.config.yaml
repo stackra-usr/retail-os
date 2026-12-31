@@ -123,6 +123,7 @@ words:
   - fflate
   - figentra
   - frontmatter
+  - fumadocs
   - gearshape
   - getenv
   - gorhom
@@ -142,7 +143,6 @@ words:
   - mediaday
   - metatags
   - minimatch
-  - mintlify
   - mmkv
   - modeline
   - netrc

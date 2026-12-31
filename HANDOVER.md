@@ -5,11 +5,11 @@
 [3159f77](https://github.com/stackra-usr/retail-os/commit/3159f77) plus this branch
 
 **Start here.** Retail OS has two Stackra backend services and four client members: dashboard, till,
-staff and handbook. Staff access, cash checkout, marketplace consent and the remaining store
-operations now have persisted actions and queries. Client pages read those APIs. No merchant can yet
-sign in against a verified live provider. The next observable outcome is an owner signing in on a
-live ZITADEL project, opening the dashboard against a seeded store, and completing one cash sale on
-the till.
+staff and a Fumadocs handbook. Staff access, cash checkout, marketplace consent and the remaining
+store operations have persisted actions and queries. Client pages read and write those APIs. Hosted
+ZITADEL stays deferred behind the local identity stand-in and the development token. The next
+observable outcome is an owner using that local token, opening the dashboard against a seeded store,
+and completing one cash sale on the till.
 
 ## Product direction and decisions
 
@@ -24,7 +24,7 @@ Their compiler tests do not establish Retail OS readiness.
 | Two deployment boundaries           | POS owns the cash transaction. Integrations owns external connections and delivery. A vendor outage must not roll back a completed cash sale. Use published events and generated clients across this boundary.                                                                                                                     |
 | Hosted ZITADEL via Stackra Identity | Invite-only staff, individual accounts on shared tills and quick switching after enrollment. [ADR 0206](https://github.com/stackra-inc/stackra/blob/ad1a2b8a/apps/docs/src/docs/adr/0206-zitadel-is-the-identity-provider-and-stackra-identity-is-provider-neutral.mdx) superseded the older Better Auth choice.                   |
 | Cloudflare-first target             | Both packages currently declare Node. Validate Workers compatibility, bindings and driver support per service before changing runtime. PostgreSQL through Hyperdrive is the proposed central store. Consider Queues for delivery, R2 for files and Durable Objects for coordination only where needed. No deployment was verified. |
-| Web first                           | Clients are a React dashboard, an Electron till, an Expo staff app and a Mintlify handbook. Arabic, RTL, keyboard operation, screen readers and real store devices belong in acceptance testing.                                                                                                                                   |
+| Web first                           | Clients are a React dashboard, an Electron till, an Expo staff app and a Fumadocs handbook. Arabic, RTL, keyboard operation, screen readers and real store devices belong in acceptance testing.                                                                                                                                   |
 | Offline behavior                    | The confirmed baseline is offline drafts with online confirmation. Offline cash sales are a proposed retail extension requiring explicit policy and reconciliation. Keep cards online unless a certified provider supports the relevant offline flow.                                                                              |
 
 ## What is in the repository
@@ -61,12 +61,12 @@ sandbox remain unbound.
 
 ### Clients
 
-| Member                      | Current evidence                                                                                                                                                                | Missing for production                                         |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| [dashboard](apps/dashboard) | Panel shell and resource pages for overview, stores, catalog, stock, sales, customers, promotions, suppliers, purchases, transfers, stocktakes, shifts, reports and marketplace | Live session sign-in, generated API client and panel resources |
-| [till](apps/till)           | Sandboxed Electron window, shift open, barcode scan, basket, promotion, customer, drawer cash and cash finalize against the local POS API                                       | Printer, scanner, drawer hardware and a packaged installer     |
-| [staff](apps/staff)         | Expo store list, store detail with stock and sales, and settings screens                                                                                                        | Secure storage, live sign-in and device builds                 |
-| [handbook](apps/handbook)   | Quickstart, POS and marketplace pages                                                                                                                                           | Published docs site                                            |
+| Member                      | Current evidence                                                                                                                                     | Missing for production                                     |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [dashboard](apps/dashboard) | Panel shell, local token bootstrap, store selection, catalog seed and write forms for every store resource, plus sale outbox handoff to integrations | Hosted ZITADEL session and generated API client            |
+| [till](apps/till)           | Sandboxed Electron window with token, enroll, PIN, switch, lock, shift, scan, cash sale, drawer, close, reprint and refund against the local POS API | Printer, scanner, drawer hardware and a packaged installer |
+| [staff](apps/staff)         | Expo store list, store selection, stock and sales, and a settings screen that stores the local development token                                     | Secure storage, hosted sign-in and device builds           |
+| [handbook](apps/handbook)   | Fumadocs Quickstart, POS and marketplace pages                                                                                                       | Published docs site                                        |
 
 First partner scenario: a reviewed bookkeeping app requests read-only sales for one authorized
 store. An owner approves it. One committed sale generates a minimal signed event. Retry the same
@@ -261,9 +261,9 @@ the placeholder YAML settings. `pnpm test:int` was not run: this environment has
 container runtime. No live ZITADEL, payment provider, printer or till hardware was contacted.
 `pnpm validate` now also requires the identity settings as YAML, a POS `CHANGELOG.md`, and purpose
 sentences of three or more words. After the client apps landed,
-`osv-scanner scan source --lockfile=pnpm-lock.yaml` reported 145 advisories from Electron, Mintlify
-and Expo transitives. The lockfile now resolves Electron 42.11.16 and the patched overrides in
-`pnpm-workspace.yaml`, and the same OSV scan reports no issues.
+`osv-scanner scan source --lockfile=pnpm-lock.yaml` reported 145 advisories from Electron, docs
+tooling and Expo transitives. The lockfile now resolves Electron 42.11.16 and the patched overrides
+in `pnpm-workspace.yaml`, and the same OSV scan reports no issues.
 
 The owner identified
 [Academorix Legacy](https://github.com/academorix/academorix-legacy/tree/c0e828e) as the production

@@ -10,6 +10,8 @@ import { Button, Card } from "heroui-native";
 import { useEffect, useState } from "react";
 
 import { Screen } from "#src/components/screen";
+import { apiGet } from "#src/functions/api-get.function";
+import { apiSend } from "#src/functions/api-send.function";
 
 type StoreList = { stores: { id: string; name: string; status: string }[] };
 
@@ -20,13 +22,9 @@ export function Home() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    void fetch("http://localhost:4000/app/stores", { headers: { accept: "application/json" } })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("stores");
-        const body = (await response.json()) as StoreList;
-        setStores(body.stores);
-      })
-      .catch(() => setError("Stores could not be loaded."));
+    void apiGet<StoreList>("/app/stores")
+      .then((body) => setStores(body.stores))
+      .catch(() => setError("Stores could not be loaded. Store the local token in Settings."));
   }, []);
 
   return (
@@ -51,7 +49,15 @@ export function Home() {
             <Card.Description>{store.status}</Card.Description>
             <Button
               variant="secondary"
-              onPress={() => navigation.navigate("Item", { id: store.id })}
+              onPress={() => {
+                void apiSend(
+                  `/app/stores/${encodeURIComponent(store.id)}/select`,
+                  {
+                    storeId: store.id,
+                  },
+                  "PUT",
+                ).finally(() => navigation.navigate("Item", { id: store.id }));
+              }}
             >
               {"Open store"}
             </Button>

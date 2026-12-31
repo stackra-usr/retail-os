@@ -7,7 +7,13 @@
  */
 import { apiOrigin } from "./api-origin.function";
 
-/** Read JSON from a protected or public API path. */
+/**
+ * Read JSON from a protected or public API path.
+ *
+ * The local development token is attached when the operator stored one. Cookies
+ * stay included so a future hosted session can replace the token without a
+ * second client.
+ */
 export async function apiGet<T>(path: string): Promise<T> {
   const token = sessionStorage.getItem("retail-os.dev-token");
   const headers: Record<string, string> = { accept: "application/json" };

@@ -305,9 +305,11 @@ catalogs:
   # Electron packaging for the desktop till.
   desktop:
     electron-builder: 26.16.1
-  # Mintlify CLI for the product handbook.
+  # Fumadocs for the product handbook. Pins stay one day behind latest for minimumReleaseAge.
   docs:
-    mint: 4.2.985
+    fumadocs-ui: 17.0.8
+    fumadocs-core: 17.0.8
+    fumadocs-mdx: 16.1.7
 
 # @react-router/dev 7.18.5 declares `typescript: ^5.1.0 || ^6.0.0` as a peer, while the workspace
 # compiles with TypeScript 7 (catalog `build`). The plugin only reads tsconfig paths and runs typegen,
@@ -358,10 +360,6 @@ overrides:
   vite@<8.3.7: 8.3.7
   # GHSA-v775-f652-7rv6: engine.io 6 below 6.6.13 (socket.io).
   engine.io@>=6 <6.6.13: 6.6.13
-  # Handbook Mintlify tools pull these advisories; overrides stay on the fixed release.
-  "@modelcontextprotocol/sdk@<1.32.0": 1.32.0
-  css-select@<7.0.0: 7.0.0
-  katex@<0.18.2: 0.18.2
   parse5@<8.1.1: 8.1.1
   semver@>=7 <7.8.6: 7.8.6
   minimatch@<11.0.27: 11.0.27

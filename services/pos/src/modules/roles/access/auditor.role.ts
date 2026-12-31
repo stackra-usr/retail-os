@@ -30,6 +30,7 @@ export class AuditorRole extends Role({
     ProductPermissions.list,
     StockPermissions.list,
     SalePermissions.list,
+    SalePermissions.outbox,
     ShiftPermissions.list,
     CustomerPermissions.list,
     PromotionPermissions.list,
