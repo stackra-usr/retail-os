@@ -6,6 +6,11 @@
   "area": "app",
   "modules": [
     {
+      "key": "checkout",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
       "key": "compliance",
       "exports": [],
       "dependsOn": []
@@ -804,6 +809,40 @@
         "$ref": "@stackra/tenancy#/schemas/tenancy.PruneApprovalBindingsOutput"
       },
       "from": "@stackra/tenancy"
+    },
+    {
+      "key": "tenancy.custom_hostname.poll@1",
+      "kind": "query",
+      "module": "tenancy",
+      "class": "PollCustomHostnameQuery",
+      "file": "src/node/queries/poll-custom-hostname.query.ts",
+      "permission": "tenancy.custom_hostname.poll",
+      "risk": "L0",
+      "actors": ["user", "agent", "service", "job"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/custom-hostnames/poll",
+        "derived": true
+      },
+      "tool": {
+        "name": "tenancy_custom_hostname_poll",
+        "default": false,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "@stackra/tenancy#/schemas/tenancy.PollCustomHostnameInput"
+      },
+      "output": {
+        "$ref": "@stackra/tenancy#/schemas/tenancy.PollCustomHostnameOutput"
+      },
+      "refusals": ["not_found"],
+      "from": "@stackra/tenancy"
     }
   ],
   "events": [
@@ -1179,6 +1218,15 @@
       "file": "src/node/access/approval-binding.permissions.ts",
       "system": true,
       "from": "@stackra/tenancy"
+    },
+    {
+      "key": "tenancy.custom_hostname.poll",
+      "risk": "L0",
+      "class": "CustomHostnamePermissions",
+      "module": "tenancy",
+      "member": "poll",
+      "file": "src/node/access/custom-hostname.permissions.ts",
+      "from": "@stackra/tenancy"
     }
   ],
   "errors": [
@@ -1371,6 +1419,14 @@
       "category": "unavailable",
       "module": "app",
       "class": "AppDrainingError",
+      "from": "@stackra/app"
+    },
+    {
+      "code": "app_overloaded",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "app",
+      "class": "AppOverloadedError",
       "from": "@stackra/app"
     },
     {
@@ -1710,6 +1766,14 @@
       "from": "@stackra/queue"
     },
     {
+      "code": "job_settled",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "queue",
+      "class": "JobSettledError",
+      "from": "@stackra/queue"
+    },
+    {
       "code": "job_timed_out",
       "kind": "unavailable",
       "category": "unavailable",
@@ -1766,6 +1830,22 @@
       "from": "@stackra/scheduler"
     },
     {
+      "code": "cron_trigger_task_missing",
+      "kind": "internal",
+      "category": "internal",
+      "module": "scheduler",
+      "class": "CronTriggerTaskMissingError",
+      "from": "@stackra/scheduler"
+    },
+    {
+      "code": "cron_trigger_unplanned",
+      "kind": "internal",
+      "category": "internal",
+      "module": "scheduler",
+      "class": "CronTriggerUnplannedError",
+      "from": "@stackra/scheduler"
+    },
+    {
       "code": "scope_label_invalid",
       "kind": "validation",
       "category": "validation",
@@ -1796,6 +1876,30 @@
       "module": "scope",
       "class": "ScopeUnresolvedError",
       "from": "@stackra/scope"
+    },
+    {
+      "code": "custom_hostname_invalid",
+      "kind": "validation",
+      "category": "validation",
+      "module": "tenancy",
+      "class": "CustomHostnameInvalidError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "custom_hostname_taken",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "tenancy",
+      "class": "CustomHostnameTakenError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "custom_hostnames_unavailable",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "tenancy",
+      "class": "CustomHostnamesUnavailableError",
+      "from": "@stackra/tenancy"
     },
     {
       "code": "external_role_not_allowed",
@@ -2982,7 +3086,8 @@
       "classes": {
         "async": {
           "class": "AsyncContextStorageDriver",
-          "from": "@stackra/actions/node"
+          "from": "@stackra/actions/node",
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/actions"
@@ -3062,11 +3167,13 @@
                 "from": "@stackra/cache/contracts"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         },
         "memory": {
           "class": "MemoryEdgeNonceStoreDriver",
-          "from": "@stackra/app/server"
+          "from": "@stackra/app/server",
+          "runtimes": ["node", "worker"]
         }
       },
       "selectedBy": "config:app.edge.nonces",
@@ -3091,11 +3198,13 @@
                 "from": "@stackra/app/server"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         },
         "memory": {
           "class": "MemoryEdgeSigningKeysDriver",
-          "from": "@stackra/app/server"
+          "from": "@stackra/app/server",
+          "runtimes": ["node", "worker"]
         },
         "secrets": {
           "class": "SecretsEdgeSigningKeysDriver",
@@ -3113,7 +3222,8 @@
                 "from": "@stackra/app/server"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "selectedBy": "config:app.edge.keys",
@@ -3130,7 +3240,8 @@
       "classes": {
         "memory": {
           "class": "MemoryJsonWebKeysDriver",
-          "from": "@stackra/app/server"
+          "from": "@stackra/app/server",
+          "runtimes": ["node", "worker"]
         },
         "oidc": {
           "class": "OidcJsonWebKeysDriver",
@@ -3142,7 +3253,8 @@
                 "from": "@stackra/app/server"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/app"
@@ -3168,7 +3280,8 @@
                 "from": "@stackra/clients"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/app"
@@ -3252,7 +3365,15 @@
     {
       "port": "Cache",
       "key": "cache.Cache",
-      "candidates": ["memory", "storage", "encore", "postgres", "valkey", "workers"],
+      "candidates": [
+        "memory",
+        "storage",
+        "encore",
+        "postgres",
+        "valkey",
+        "durable_object",
+        "workers"
+      ],
       "classes": {
         "memory": {
           "class": "MemoryCacheDriver",
@@ -3428,6 +3549,42 @@
             }
           ]
         },
+        "durable_object": {
+          "class": "DurableObjectCacheDriver",
+          "from": "@stackra/cache/worker",
+          "deps": [
+            {
+              "class": {
+                "name": "CacheConfig",
+                "from": "@stackra/cache"
+              }
+            },
+            {
+              "class": {
+                "name": "CacheNamespace",
+                "from": "@stackra/cache/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "CacheLock",
+                "from": "@stackra/cache/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "CacheMetrics",
+                "from": "@stackra/cache/contracts"
+              }
+            }
+          ]
+        },
         "workers": {
           "class": "WorkersCacheDriver",
           "from": "@stackra/cache/worker",
@@ -3492,7 +3649,7 @@
     {
       "port": "SecretStore",
       "key": "config.SecretStore",
-      "candidates": ["encore", "memory", "aws_secrets_manager"],
+      "candidates": ["encore", "memory", "aws_secrets_manager", "file", "gcp_secret_manager"],
       "classes": {
         "encore": {
           "class": "EncoreSecretStoreDriver",
@@ -3513,6 +3670,30 @@
               }
             }
           ]
+        },
+        "file": {
+          "class": "FileSecretStoreDriver",
+          "from": "@stackra/config/node",
+          "deps": [
+            {
+              "class": {
+                "name": "SecretFilesConfig",
+                "from": "@stackra/config"
+              }
+            }
+          ]
+        },
+        "gcp_secret_manager": {
+          "class": "GcpSecretManagerSecretStoreDriver",
+          "from": "@stackra/config/node",
+          "deps": [
+            {
+              "class": {
+                "name": "GcpSecretManagerConfig",
+                "from": "@stackra/config"
+              }
+            }
+          ]
         }
       },
       "selectedBy": "config:config.secrets.store",
@@ -3525,7 +3706,7 @@
     {
       "port": "Signer",
       "key": "contracts.Signer",
-      "candidates": ["ephemeral", "kms"],
+      "candidates": ["ephemeral", "kms", "secret"],
       "classes": {
         "ephemeral": {
           "class": "EphemeralSignerDriver",
@@ -3552,6 +3733,24 @@
             {
               "class": {
                 "name": "KmsClient",
+                "from": "@stackra/config/contracts"
+              }
+            }
+          ]
+        },
+        "secret": {
+          "class": "SecretSignerDriver",
+          "from": "@stackra/config",
+          "deps": [
+            {
+              "class": {
+                "name": "SignerConfig",
+                "from": "@stackra/config"
+              }
+            },
+            {
+              "class": {
+                "name": "SecretStore",
                 "from": "@stackra/config/contracts"
               }
             }
@@ -3748,7 +3947,8 @@
                 "from": "@stackra/database"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/database"
@@ -3774,7 +3974,8 @@
                 "from": "@stackra/contracts"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/database"
@@ -3794,7 +3995,8 @@
                 "from": "@stackra/database"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/database"
@@ -3806,7 +4008,8 @@
       "classes": {
         "database": {
           "class": "DatabaseUnitOfWorkDriver",
-          "from": "@stackra/database/node"
+          "from": "@stackra/database/node",
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/database"
@@ -3838,7 +4041,8 @@
                 "from": "@stackra/actions/contracts"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/database"
@@ -3846,7 +4050,7 @@
     {
       "port": "Database",
       "key": "database.Database",
-      "candidates": ["postgres", "memory"],
+      "candidates": ["postgres", "memory", "hyperdrive"],
       "classes": {
         "postgres": {
           "class": "PostgresDatabaseDriver",
@@ -3863,6 +4067,18 @@
         "memory": {
           "class": "MemoryDatabaseDriver",
           "from": "@stackra/database/testing"
+        },
+        "hyperdrive": {
+          "class": "HyperdriveDatabaseDriver",
+          "from": "@stackra/database/worker",
+          "deps": [
+            {
+              "class": {
+                "name": "PostgreSqlMikroORM",
+                "from": "@mikro-orm/postgresql"
+              }
+            }
+          ]
         }
       },
       "selectedBy": "config:database.driver",
@@ -3887,7 +4103,8 @@
                 "from": "@stackra/database"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/database"
@@ -3907,7 +4124,8 @@
                 "from": "@stackra/database"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/database"
@@ -3919,7 +4137,8 @@
       "classes": {
         "primary": {
           "class": "PrimaryConnectionResolverDriver",
-          "from": "@stackra/database/node"
+          "from": "@stackra/database/node",
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/database"
@@ -3939,7 +4158,8 @@
                 "from": "@stackra/database/contracts"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/database"
@@ -4103,6 +4323,44 @@
       "from": "@stackra/entitlements"
     },
     {
+      "port": "MeterTotals",
+      "key": "entitlements.MeterTotals",
+      "candidates": ["service", "postgres"],
+      "classes": {
+        "service": {
+          "class": "ServiceMeterTotalsDriver",
+          "from": "@stackra/entitlements",
+          "deps": [
+            {
+              "class": {
+                "name": "MeterServiceChannel",
+                "from": "@stackra/entitlements/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        },
+        "postgres": {
+          "class": "PostgresMeterTotalsDriver",
+          "from": "@stackra/entitlements/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/entitlements"
+    },
+    {
       "port": "ErrorReporter",
       "key": "errors.ErrorReporter",
       "candidates": ["memory", "sentry"],
@@ -4167,7 +4425,7 @@
     {
       "port": "FileSystem",
       "key": "filesystem.FileSystem",
-      "candidates": ["memory", "electron", "expo", "encore_bucket", "gcs", "local", "s3"],
+      "candidates": ["memory", "electron", "expo", "encore_bucket", "gcs", "local", "s3", "r2"],
       "classes": {
         "memory": {
           "class": "MemoryFileSystemDriver",
@@ -4255,6 +4513,24 @@
               "class": {
                 "name": "FilesystemConfig",
                 "from": "@stackra/filesystem"
+              }
+            }
+          ]
+        },
+        "r2": {
+          "class": "R2FileSystemDriver",
+          "from": "@stackra/filesystem/worker",
+          "deps": [
+            {
+              "class": {
+                "name": "FilesystemConfig",
+                "from": "@stackra/filesystem"
+              }
+            },
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
               }
             }
           ]
@@ -4396,7 +4672,8 @@
                 "from": "@stackra/database"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/iam"
@@ -4696,7 +4973,7 @@
     {
       "port": "BrokerPublisher",
       "key": "queue.BrokerPublisher",
-      "candidates": ["memory", "topic", "valkey"],
+      "candidates": ["memory", "topic", "valkey", "cloudflare_queues"],
       "classes": {
         "memory": {
           "class": "MemoryBrokerPublisherDriver",
@@ -4717,6 +4994,18 @@
               }
             }
           ]
+        },
+        "cloudflare_queues": {
+          "class": "CloudflareQueuesBrokerPublisherDriver",
+          "from": "@stackra/queue/worker",
+          "deps": [
+            {
+              "class": {
+                "name": "BrokerConfig",
+                "from": "@stackra/queue"
+              }
+            }
+          ]
         }
       },
       "selectedBy": "config:queue.broker.driver",
@@ -4729,7 +5018,7 @@
     {
       "port": "QueueDriver",
       "key": "queue.QueueDriver",
-      "candidates": ["memory", "broker", "postgres"],
+      "candidates": ["memory", "broker", "postgres", "cloudflare_queues"],
       "classes": {
         "memory": {
           "class": "MemoryQueueDriver",
@@ -4761,6 +5050,36 @@
               "class": {
                 "name": "Database",
                 "from": "@stackra/database"
+              }
+            }
+          ]
+        },
+        "cloudflare_queues": {
+          "class": "CloudflareQueuesQueueDriver",
+          "from": "@stackra/queue/worker",
+          "deps": [
+            {
+              "class": {
+                "name": "BrokerPublisher",
+                "from": "@stackra/queue/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "QueueConfig",
+                "from": "@stackra/queue"
               }
             }
           ]
@@ -4850,7 +5169,8 @@
                 "from": "@stackra/database"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "selectedBy": "config:scheduler.driver",
@@ -4863,7 +5183,7 @@
     {
       "port": "ScopeResolver",
       "key": "scope.ScopeResolver",
-      "candidates": ["chain", "claim", "header", "memory", "root"],
+      "candidates": ["chain", "claim", "grant", "header", "memory", "root"],
       "classes": {
         "chain": {
           "class": "ChainScopeResolverDriver",
@@ -4871,19 +5191,19 @@
           "deps": [
             {
               "class": {
-                "name": "HeaderScopeResolverDriver",
-                "from": "@stackra/scope"
+                "name": "ScopeTree",
+                "from": "@stackra/scope/contracts"
               }
             },
             {
               "class": {
-                "name": "ClaimScopeResolverDriver",
-                "from": "@stackra/scope"
+                "name": "GrantedScopes",
+                "from": "@stackra/scope/contracts"
               }
             },
             {
               "class": {
-                "name": "RootScopeResolverDriver",
+                "name": "ScopeConfig",
                 "from": "@stackra/scope"
               }
             }
@@ -4893,6 +5213,24 @@
           "class": "ClaimScopeResolverDriver",
           "from": "@stackra/scope",
           "deps": [
+            {
+              "class": {
+                "name": "ScopeTree",
+                "from": "@stackra/scope/contracts"
+              }
+            }
+          ]
+        },
+        "grant": {
+          "class": "GrantScopeResolverDriver",
+          "from": "@stackra/scope",
+          "deps": [
+            {
+              "class": {
+                "name": "GrantedScopes",
+                "from": "@stackra/scope/contracts"
+              }
+            },
             {
               "class": {
                 "name": "ScopeTree",
@@ -4977,7 +5315,8 @@
                 "from": "@stackra/scope/node"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/scope"
@@ -5070,6 +5409,35 @@
         }
       },
       "from": "@stackra/storage"
+    },
+    {
+      "port": "CustomHostnames",
+      "key": "tenancy.CustomHostnames",
+      "candidates": ["cloudflare", "memory"],
+      "classes": {
+        "cloudflare": {
+          "class": "CloudflareCustomHostnamesDriver",
+          "from": "@stackra/tenancy",
+          "deps": [
+            {
+              "class": {
+                "name": "CustomHostnamesConfig",
+                "from": "@stackra/tenancy"
+              }
+            }
+          ]
+        },
+        "memory": {
+          "class": "MemoryCustomHostnamesDriver",
+          "from": "@stackra/tenancy"
+        }
+      },
+      "selectedBy": "config:tenancy.custom_hostnames.driver",
+      "config": {
+        "class": "CustomHostnamesConfig",
+        "from": "@stackra/tenancy"
+      },
+      "from": "@stackra/tenancy"
     },
     {
       "port": "SandboxTenants",
@@ -5329,7 +5697,8 @@
                 "from": "@stackra/scope/contracts"
               }
             }
-          ]
+          ],
+          "runtimes": ["node", "worker"]
         }
       },
       "from": "@stackra/tenancy"
@@ -5566,10 +5935,20 @@
       "type": "enum",
       "values": ["dev", "test", "preview", "staging", "production"],
       "required": false,
-      "config": "actions.stores",
-      "class": "StoresConfig",
+      "config": "actions.audit",
+      "class": "AuditConfig",
       "field": "environment",
       "from": "@stackra/actions"
+    },
+    {
+      "name": "STACKRA_HEARTBEAT_URLS",
+      "kind": "secret",
+      "type": "string",
+      "required": false,
+      "config": "queue.heartbeat",
+      "class": "HeartbeatConfig",
+      "field": "urls",
+      "from": "@stackra/queue"
     },
     {
       "name": "STACKRA_PRIVACY_STORE",
@@ -5601,6 +5980,16 @@
       "class": "VisitorConfig",
       "field": "previousSigningKey",
       "from": "@stackra/app"
+    },
+    {
+      "name": "TENANCY_CLOUDFLARE_API_TOKEN",
+      "kind": "secret",
+      "type": "string",
+      "required": false,
+      "config": "tenancy.custom_hostnames",
+      "class": "CustomHostnamesConfig",
+      "field": "apiToken",
+      "from": "@stackra/tenancy"
     }
   ],
   "factories": [
@@ -6156,6 +6545,14 @@
     {
       "id": "notes.0001_create_notes",
       "sha256": "2d2e3f02360edbcb5f32a50685a0260810555ee7cb81372e7ed3566f29780dd7"
+    },
+    {
+      "id": "database.0009_create_backfill_runs",
+      "sha256": "96b96a3e5e2a090997659af463cc489fe6ccd350bc879d8ff97b0f5462ab4aa1"
+    },
+    {
+      "id": "entitlements.0001_create_meter_totals",
+      "sha256": "d60686c89f38c266dce741ab206f1c5eb48ac345c278a42e859a22354d9a8afa"
     }
   ]
 }

@@ -6,10 +6,22 @@ Runtime: none (documentation)
 Governing contract: Stackra ADR 0515 (the starter's minimal profile)
 -->
 
-# retail-os
+# Retail OS
 
-A [Stackra](https://docs.stackra.figentra.com) app: one service with two modules. It is yours:
-rename, replace or delete anything here.
+A retail point-of-sale prototype built from the [Stackra minimal starter](https://github.com/stackra-inc/stackra-template/tree/b8275c6).
+
+## Run a local cash sale
+
+Use Node 24. The demo uses an in-memory register with sample prices in minor units.
+
+```sh
+node register/demo.mjs
+node --test --test-isolation=none register/register.test.mjs
+```
+
+Two teas and a loaf total 1,000. Cash of 1,200 returns 200 change. The checkout module prices items from the local catalog. The SQLite adapter stores a receipt and updates stock in one transaction. Reuse the same sale ID and identical payload after interruption. A conflicting retry fails. The tests reopen a real SQLite file to check persistence.
+
+The register assumes one store, one currency and tax-inclusive prices per database. This is a local prototype without payment processing, tax reporting or cloud sync. The starter's notes and compliance modules remain as examples. Before deployment add an authenticated Stackra sale action, tenant isolation tests, server-side reconciliation and a Workers environment.
 
 <!-- Built with Stackra: start. Delete from here to the end marker to drop this block. -->
 

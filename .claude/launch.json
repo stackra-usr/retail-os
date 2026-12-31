@@ -1,4 +1,11 @@
 {
   "version": "0.0.1",
-  "configurations": []
+  "configurations": [
+    {
+      "name": "retail-os-api",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "exec pnpm run dev"],
+      "port": 4000
+    }
+  ]
 }
