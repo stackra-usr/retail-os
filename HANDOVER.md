@@ -61,12 +61,12 @@ sandbox remain unbound.
 
 ### Clients
 
-| Member                      | Current evidence                                                                                                                                     | Missing for production                                     |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [dashboard](apps/dashboard) | Panel shell, local token bootstrap, store selection, catalog seed and write forms for every store resource, plus sale outbox handoff to integrations | Hosted ZITADEL session and generated API client            |
-| [till](apps/till)           | Sandboxed Electron window with token, enroll, PIN, switch, lock, shift, scan, cash sale, drawer, close, reprint and refund against the local POS API | Printer, scanner, drawer hardware and a packaged installer |
-| [staff](apps/staff)         | Expo store list, store selection, stock and sales, and a settings screen that stores the local development token                                     | Secure storage, hosted sign-in and device builds           |
-| [handbook](apps/handbook)   | Fumadocs Quickstart, POS and marketplace pages                                                                                                       | Published docs site                                        |
+| Member                      | Current evidence                                                                                                                                                                                                | Missing for production                                     |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [dashboard](apps/dashboard) | HeroUI panel shell, overview widgets, local token bootstrap, store selection, catalog seed and write forms for every store resource, plus staff, devices, receipts, loyalty, deliveries and sale outbox handoff | Hosted ZITADEL session and generated API client            |
+| [till](apps/till)           | Sandboxed Electron cashier desk with Setup, Shift, Sale, Drawer, Receipts and Refunds panels against the local POS API                                                                                          | Printer, scanner, drawer hardware and a packaged installer |
+| [staff](apps/staff)         | Expo tabs for stores, stock, receive, sales, scan, customers and settings, with store detail navigation and the local development token                                                                         | Secure storage, hosted sign-in and device builds           |
+| [handbook](apps/handbook)   | Fumadocs Quickstart, POS and marketplace pages                                                                                                                                                                  | Published docs site                                        |
 
 First partner scenario: a reviewed bookkeeping app requests read-only sales for one authorized
 store. An owner approves it. One committed sale generates a minimal signed event. Retry the same
