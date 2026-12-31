@@ -1,8 +1,7 @@
 # Retail OS handover
 
 **Repository** [stackra-usr/retail-os](https://github.com/stackra-usr/retail-os) · **Branch** `main`
-· **Reviewed code**
-[f914d65](https://github.com/stackra-usr/retail-os/commit/f914d65dcb6981ae22a5bb2d9efb0fbb651d51de)
+· **Reviewed code** [2f0cf85](https://github.com/stackra-usr/retail-os/commit/2f0cf85)
 
 **Start here.** Retail OS has two Stackra backend services. Milestone 1 added persisted staff
 access, tenant-owned tables and till enrollment rules. No merchant can yet sign in against a
@@ -182,10 +181,10 @@ tests passed** (26 POS, 7 integrations). Source lint was clean in the targeted r
 production build, PostgreSQL isolation suite, live provider authentication, Cloudflare deployment,
 device tests or real payments were verified in that pass.
 
-On the milestone 1 branch, `pnpm gen`, `pnpm gen:check`, `pnpm typecheck`, `pnpm test` and
-`pnpm lint` passed. Unit tests: **42 passed** (35 POS, 7 integrations).
-`node scripts/validate-identity-settings.mjs` accepted the placeholder settings. `pnpm test:int`
-could not run: Testcontainers reported no working container runtime. Live ZITADEL was not contacted.
+At 2f0cf85, `pnpm gen`, `pnpm gen:check`, `pnpm typecheck`, `pnpm test` and `pnpm lint` passed. Unit
+tests: **42 passed** (35 POS, 7 integrations). `node scripts/validate-identity-settings.mjs`
+accepted the placeholder settings. `pnpm test:int` could not run: Testcontainers reported no working
+container runtime. Live ZITADEL was not contacted.
 
 The owner identified
 [Academorix Legacy](https://github.com/academorix/academorix-legacy/tree/c0e828e) as the production
@@ -203,7 +202,7 @@ independently in Retail OS.
 | 2d55bcd  | Academorix workflow analysis                        |
 | 273d051  | Stackra browser identity boundary                   |
 | f914d65  | Two services, 38 modules and marketplace rules      |
-| pending  | Milestone 1 staff access, tenancy and till rules    |
+| 2f0cf85  | Milestone 1 staff access, tenancy and till rules    |
 
 Update this handover after each milestone with the reviewed commit, tests actually run, remaining
 risks and the next observable outcome. Keep plans separate from shipped capabilities.
