@@ -1,7 +1,7 @@
 /**
  * Stackra file contract:
  * Purpose: Consent module exports.
- * Boundary: grant persistence and reconsent rules.
+ * Boundary: grant persistence and renewed-consent rules.
  * Runtime: isomorphic
  * Governing contract: ADR 0294
  */

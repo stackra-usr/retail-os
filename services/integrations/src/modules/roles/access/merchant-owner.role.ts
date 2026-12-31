@@ -7,6 +7,7 @@
  */
 import { Role } from "@stackra/iam";
 import { ConsentPermissions } from "#modules/consent/access/consent.permissions";
+import { DeliveryPermissions } from "#modules/deliveries/access/delivery.permissions";
 import { InstallationPermissions } from "#modules/installations/access/installation.permissions";
 import { ListingPermissions } from "#modules/marketplace/access/listing.permissions";
 import { PublisherPermissions } from "#modules/publishers/access/publisher.permissions";
@@ -22,5 +23,7 @@ export class MerchantOwnerRole extends Role({
     InstallationPermissions.check,
     InstallationPermissions.install,
     InstallationPermissions.revoke,
+    DeliveryPermissions.record,
+    DeliveryPermissions.retry,
   ],
 }) {}

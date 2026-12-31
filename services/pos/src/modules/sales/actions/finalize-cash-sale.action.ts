@@ -78,10 +78,12 @@ export class FinalizeCashSaleAction extends Action({
     }
     const prior = await this.sales.byRequestKey(ctx.idempotencyKey);
     const lines = input.lines.map((line) => ({ sku: line.sku, quantity: line.quantity }));
-    const skus = [...new Set(lines.map((line) => line.sku))].toSorted((a, b) => a.localeCompare(b));
+    const skuList = [...new Set(lines.map((line) => line.sku))].toSorted((a, b) =>
+      a.localeCompare(b),
+    );
     const products = new Map<string, { price: number; taxBps: number; active: boolean }>();
     const stock = new Map<string, { onHand: number; version: number }>();
-    for (const sku of skus) {
+    for (const sku of skuList) {
       const product = await this.products.bySku(sku);
       if (product) {
         products.set(sku, {

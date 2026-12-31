@@ -1,0 +1,17 @@
+/**
+ * Stackra file contract:
+ * Purpose: Input for retrying a delivery with the same event id.
+ * Boundary: event id and last HTTP status.
+ * Runtime: isomorphic
+ * Governing contract: ADR 0294
+ */
+import { Int, Schema, Str } from "@stackra/validation";
+
+/** Retry one delivery. */
+export class RetryDeliveryInput extends Schema {
+  @Int({ min: 0 })
+  status!: number;
+
+  @Str({ max: 80 })
+  eventId!: string;
+}

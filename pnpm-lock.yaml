@@ -330,7 +330,7 @@ overrides:
   '@vitest/coverage-v8': 5.0.5
   axios@<1.20.0: 1.20.0
   qs@<6.16.1: 6.16.1
-  js-yaml@>=4 <4.3.2: 4.3.2
+  js-yaml@>=4 <4.3.3: 4.3.3
   image-size@>=2 <2.0.3: 2.0.3
   re2js@<2.8.7: 2.8.7
   fflate@>=0.7 <0.7.5: 0.7.5
@@ -343,9 +343,10 @@ overrides:
   fast-xml-parser@>=5 <5.12.1: 5.12.1
   terser@>=5 <5.51.3: 5.51.3
   ws@>=7 <7.5.14: 7.5.14
-  glob@>=10 <14.0.6: 14.0.6
+  glob@>=10 <15.0.14: 15.0.14
   cross-spawn@>=7 <7.1.1: 7.1.1
-  minimatch@>=11 <11.0.10: 11.0.10
+  minimatch@>=11 <11.0.27: 11.0.27
+  vite@<8.3.7: 8.3.7
   engine.io@>=6 <6.6.12: 6.6.12
 
 importers:
@@ -357,7 +358,7 @@ importers:
         version: 21.2.3(conventional-commits-parser@7.1.6)(typescript@7.0.2)
       '@stackra/cli':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(@types/node@26.6.4)(cac@7.1.1)(commander@15.1.0)(jiti@2.7.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(@types/node@26.6.4)(cac@7.1.1)(commander@15.1.0)(jiti@2.7.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/commitlint-config':
         specifier: catalog:stackra
         version: 0.36.1
@@ -366,7 +367,7 @@ importers:
         version: 0.36.1(@stackra/coding-standard@0.36.1)(@stackra/feature-flags@0.36.1(react@19.3.0))
       '@stackra/runway':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/typescript-config':
         specifier: catalog:stackra
         version: 0.36.1
@@ -396,10 +397,10 @@ importers:
     dependencies:
       '@stackra/actions':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/app':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/cache':
         specifier: catalog:stackra
         version: 0.36.1(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
@@ -417,46 +418,46 @@ importers:
         version: 0.36.1
       '@stackra/database':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/entitlements':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/errors':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/events':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/iam':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/integrations':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/model':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/queue':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/scheduler':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/scope':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/storage':
         specifier: catalog:stackra
         version: 0.36.1(react@19.3.0)
       '@stackra/tenancy':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation':
         specifier: catalog:stackra
         version: 0.36.1(react@19.3.0)
       '@stackra/webhooks':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/integrations@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/integrations@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       encore.dev:
         specifier: 1.58.10
         version: 1.58.10
@@ -478,10 +479,10 @@ importers:
         version: 7.2.5(@mikro-orm/core@7.2.5)
       '@stackra/cli':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(@types/node@26.6.4)(cac@7.1.1)(commander@15.1.0)(jiti@2.7.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(@types/node@26.6.4)(cac@7.1.1)(commander@15.1.0)(jiti@2.7.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/testing':
         specifier: catalog:stackra
-        version: 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+        version: 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
       '@stackra/tsdown-config':
         specifier: catalog:stackra
         version: 0.36.1(oxc-resolver@11.24.2)(typescript@7.0.2)
@@ -490,7 +491,7 @@ importers:
         version: 0.36.1
       '@stackra/vitest-config':
         specifier: catalog:stackra
-        version: 0.36.1(@noble/hashes@1.8.0)(@types/node@26.6.4)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.36.1(@noble/hashes@1.8.0)(@types/node@26.6.4)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
       '@testcontainers/postgresql':
         specifier: 'catalog:'
         version: 12.2.0(bare-buffer@3.7.4)
@@ -517,19 +518,19 @@ importers:
         version: 7.0.2
       vitest:
         specifier: catalog:quality
-        version: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
 
   services/pos:
     dependencies:
       '@stackra/access-log':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/actions':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/app':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/cache':
         specifier: catalog:stackra
         version: 0.36.1(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
@@ -547,52 +548,52 @@ importers:
         version: 0.36.1
       '@stackra/data-maintenance':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/database':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/entitlements':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/errors':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/events':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/filesystem':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/iam':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/identity':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/logger':
         specifier: catalog:stackra
         version: 0.36.1(react@19.3.0)
       '@stackra/model':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+        version: 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/privacy':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/queue':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/scheduler':
         specifier: catalog:stackra
-        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+        version: 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/scope':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/storage':
         specifier: catalog:stackra
         version: 0.36.1(react@19.3.0)
       '@stackra/tenancy':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation':
         specifier: catalog:stackra
         version: 0.36.1(react@19.3.0)
@@ -608,10 +609,10 @@ importers:
         version: 10.6.0
       '@stackra/cli':
         specifier: catalog:stackra
-        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(@types/node@26.6.4)(cac@7.1.1)(commander@15.1.0)(jiti@2.7.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+        version: 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(@types/node@26.6.4)(cac@7.1.1)(commander@15.1.0)(jiti@2.7.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/testing':
         specifier: catalog:stackra
-        version: 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+        version: 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
       '@stackra/tsdown-config':
         specifier: catalog:stackra
         version: 0.36.1(oxc-resolver@11.24.2)(typescript@7.0.2)
@@ -620,7 +621,7 @@ importers:
         version: 0.36.1
       '@stackra/vitest-config':
         specifier: catalog:stackra
-        version: 0.36.1(@noble/hashes@1.8.0)(@types/node@26.6.4)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.36.1(@noble/hashes@1.8.0)(@types/node@26.6.4)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
       '@testcontainers/postgresql':
         specifier: 'catalog:'
         version: 12.2.0(bare-buffer@3.7.4)
@@ -644,7 +645,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: catalog:quality
-        version: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:
 
@@ -2617,7 +2618,7 @@ packages:
       '@testing-library/user-event': 14.6.7
       react: 19.3.0
       react-native: 0.86.3
-      vite: 8.3.3
+      vite: 8.3.7
       vitest: 5.0.5
     peerDependenciesMeta:
       '@axe-core/playwright':
@@ -3018,7 +3019,7 @@ packages:
     resolution: {integrity: sha512-xLL3lkDegJZw+MGoGaCCsFayDZthGgpAtr3Vziyfc4p7xH89K7KRPcRBBh/kEYm0Aqkt5DtTmkYpBtRV/FrHZg==}
     peerDependencies:
       msw: ^2.4.9 || ^3.0.0
-      vite: ^6.0.0 || ^7.0.0 || ^8.0.0
+      vite: 8.3.7
     peerDependenciesMeta:
       msw:
         optional: true
@@ -3760,9 +3761,9 @@ packages:
     resolution: {integrity: sha512-X6fBC0pmImC70gvX2zm56go9hx0MyoGVdG0tUCkg/D+Xnh5TJsOZ7iDbOdI3PvmtrDxnu1YdDufpK2QJX1Meqw==}
     engines: {node: '>=20.20.0'}
 
-  glob@14.0.6:
-    resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
-    engines: {node: 18 || 20 || >=22}
+  glob@15.0.14:
+    resolution: {integrity: sha512-JkjkvDiWnQ5FkEJrS8ttopgKak3MZMshiBVQBEEiisSdiw1bcE8rGmAz/WkfLXNU9XljJwpWyqvZQIlyg5YTgw==}
+    engines: {node: 20 || >=22}
 
   global-directory@5.0.0:
     resolution: {integrity: sha512-1pgFdhK3J2LeM+dVf2Pd424yHx2ou338lC0ErNP2hPx4j8eW1Sp0XqSjNxtk6Tc4Kr5wlWtSvz8cn2yb7/SG/w==}
@@ -3903,8 +3904,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   jsdom@30.1.0:
@@ -4128,17 +4129,13 @@ packages:
     resolution: {integrity: sha512-OqbOk5oEQeAZ8WXWydlu9HJjz9WVdEIvamMCcXmuqUYjTknH/sqsWvhQ3vgwKFRR1HpjvNBKQ37nbJgYzGqGcg==}
     engines: {node: '>=6'}
 
-  minimatch@11.0.10:
-    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+  minimatch@11.0.27:
+    resolution: {integrity: sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==}
     engines: {node: 20 || >=22}
 
   minimatch@5.1.9:
     resolution: {integrity: sha512-7o1wEA2RyMP7Iu7GNba9vc0RWWGACJOCZBJX2GJWip0ikV+wcOsgVuY9uE8CPiyQhkGFSlhuSkZPavN7u1c2Fw==}
     engines: {node: '>=10'}
-
-  minipass@7.1.3:
-    resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
-    engines: {node: '>=16 || 14 >=14.17'}
 
   mkdirp-classic@0.5.3:
     resolution: {integrity: sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==}
@@ -4256,9 +4253,9 @@ packages:
     resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
     engines: {node: '>=8'}
 
-  path-scurry@3.0.3:
-    resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
-    engines: {node: 18 || 20 || >=22}
+  path-scurry@4.1.8:
+    resolution: {integrity: sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==}
+    engines: {node: 20 || >=22}
 
   pg-cloudflare@1.4.1:
     resolution: {integrity: sha512-6PQbsFWZcp9EmJEwy5cGQ2La+AMWpP46lgbb8X+U/XsHIUweYDNCpeuKck5RxL2MdVFi7krbbEi5nX4Zh7JhrQ==}
@@ -4796,13 +4793,13 @@ packages:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
 
-  vite@8.3.3:
-    resolution: {integrity: sha512-cTAldKPImjg6c+gk48U19POPn3GCBzZwpdsN8ZMEEcbpes+6/wvfqUd0C2y3qYY4wsj8PwgFwrZ/1jBPVttMSg==}
+  vite@8.3.7:
+    resolution: {integrity: sha512-oxh0dMxrayBr33ScJvvBJ2HBQ2jc1TBrXKR2NyL/MJ9WPuX19mN2DXWUmywKdyw5RFVQBo8hmtb2FMC0LHrnng==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
       '@types/node': 26.6.4
-      '@vitejs/devtools': ^0.7.1
+      '@vitejs/devtools': ^0.7.1 || ^0.8.0
       esbuild: ^0.27.0 || ^0.28.0
       jiti: '>=1.21.0'
       less: ^4.0.0
@@ -4855,7 +4852,7 @@ packages:
       '@vitest/ui': 5.0.5
       happy-dom: '*'
       jsdom: '*'
-      vite: ^6.4.0 || ^7.0.0 || ^8.0.0
+      vite: 8.3.7
     peerDependenciesMeta:
       '@edge-runtime/vm':
         optional: true
@@ -6273,27 +6270,27 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@stackra/access-log@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/access-log@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/console': 0.36.1(cac@7.1.1)(commander@15.1.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/support': 0.36.1
-      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
-      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
     transitivePeerDependencies:
       - '@10play/tentap-editor'
       - '@aws-sdk/client-kms'
@@ -6349,19 +6346,19 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/actions@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
+  '@stackra/actions@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
     dependencies:
       '@stackra/cache': 0.36.1(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       iovalkey: 0.4.0
       zod: 4.6.7
     optionalDependencies:
-      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
     transitivePeerDependencies:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
@@ -6380,19 +6377,19 @@ snapshots:
     dependencies:
       yaml: 2.9.1
 
-  '@stackra/ai@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/ai@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/search': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/search': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       ai: 7.0.137(zod@4.6.7)
       zod: 4.6.7
@@ -6453,22 +6450,22 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/app@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)':
+  '@stackra/app@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/cache': 0.36.1(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/clients': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/clients': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
       '@stackra/csp': 0.36.1(react@19.3.0)
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/i18n': 0.36.1(react@19.3.0)
-      '@stackra/identity': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
-      '@stackra/navigation': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/scope': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/settings': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/identity': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+      '@stackra/navigation': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/scope': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/settings': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       react-dom: 19.3.0(react@19.3.0)
       zod: 4.6.7
@@ -6546,12 +6543,12 @@ snapshots:
       - victory-native
       - vitest
 
-  '@stackra/assets@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/assets@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/filesystem': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/filesystem': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
     optionalDependencies:
       react: 19.3.0
     transitivePeerDependencies:
@@ -6586,22 +6583,22 @@ snapshots:
       - react-native-mmkv
       - supports-color
 
-  '@stackra/cli@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(@types/node@26.6.4)(cac@7.1.1)(commander@15.1.0)(jiti@2.7.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)':
+  '@stackra/cli@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(@types/node@26.6.4)(cac@7.1.1)(commander@15.1.0)(jiti@2.7.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)':
     dependencies:
       '@stackra/agents': 0.36.1
-      '@stackra/app': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+      '@stackra/app': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/console': 0.36.1(cac@7.1.1)(commander@15.1.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/gen': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/gen': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/mcp': 0.36.1
       '@stackra/repo-checks': 0.36.1
-      '@stackra/runway': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+      '@stackra/runway': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/skills': 0.36.1
       '@stackra/support': 0.36.1
       '@stackra/validation': 0.36.1(react@19.3.0)
       cross-spawn: 7.1.1
-      vite: 8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1)
       yaml: 2.9.1
     transitivePeerDependencies:
       - '@10play/tentap-editor'
@@ -6694,19 +6691,19 @@ snapshots:
       - victory-native
       - vitest
 
-  '@stackra/clients@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/clients@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/entitlements': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/entitlements': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/i18n': 0.36.1(react@19.3.0)
-      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/query': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/transport': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/query': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/transport': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       '@tanstack/query-core': 5.104.1
       zod: 4.6.7
@@ -6816,16 +6813,16 @@ snapshots:
     optionalDependencies:
       react: 19.3.0
 
-  '@stackra/content@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/content@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/entitlements': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/entitlements': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -6897,20 +6894,20 @@ snapshots:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
 
-  '@stackra/data-maintenance@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/data-maintenance@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/search': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/search': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -6970,14 +6967,14 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/data-transfer@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
+  '@stackra/data-transfer@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/filesystem': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/filesystem': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/support': 0.36.1
       zod: 4.6.7
     transitivePeerDependencies:
@@ -6998,23 +6995,23 @@ snapshots:
       - react-native-mmkv
       - supports-color
 
-  '@stackra/database@0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
+  '@stackra/database@0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
     dependencies:
       '@mikro-orm/core': 7.2.5
       '@mikro-orm/postgresql': 7.2.5(@mikro-orm/core@7.2.5)
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/cache': 0.36.1(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/console': 0.36.1(cac@7.1.1)(commander@15.1.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
     transitivePeerDependencies:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
@@ -7031,16 +7028,16 @@ snapshots:
       - react-native-mmkv
       - supports-color
 
-  '@stackra/devices@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/devices@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/storage': 0.36.1(react@19.3.0)
-      '@stackra/transport': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/transport': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -7101,15 +7098,15 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/entitlements@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
+  '@stackra/entitlements@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/locking': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/locking': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
     optionalDependencies:
       react: 19.3.0
     transitivePeerDependencies:
@@ -7128,7 +7125,7 @@ snapshots:
       - react-native-mmkv
       - supports-color
 
-  '@stackra/errors@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/errors@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
@@ -7137,19 +7134,19 @@ snapshots:
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
-      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
       react: 19.3.0
     transitivePeerDependencies:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
 
-  '@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
       '@stackra/validation': 0.36.1(react@19.3.0)
     optionalDependencies:
-      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
     transitivePeerDependencies:
       - react
 
@@ -7166,7 +7163,7 @@ snapshots:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
 
-  '@stackra/filesystem@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/filesystem@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@aws-sdk/client-s3': 3.1149.0
       '@aws-sdk/s3-request-presigner': 3.1149.0
@@ -7174,7 +7171,7 @@ snapshots:
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -7184,11 +7181,11 @@ snapshots:
       - react
       - supports-color
 
-  '@stackra/gen@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/gen@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@babel/core': 8.0.7
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/money': 0.36.1(react@19.3.0)
       '@stackra/support': 0.36.1
       typescript: 7.0.2
@@ -7215,21 +7212,21 @@ snapshots:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
 
-  '@stackra/iam@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/iam@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/rules': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/scope': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/rules': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/scope': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
-      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
       react: 19.3.0
     transitivePeerDependencies:
       - '@10play/tentap-editor'
@@ -7297,34 +7294,34 @@ snapshots:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
 
-  '@stackra/identity@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)':
+  '@stackra/identity@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/clients': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/clients': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/market-packs': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/privacy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/query': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/scope': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/market-packs': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/privacy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/query': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/scope': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/storage': 0.36.1(react@19.3.0)
       '@stackra/support': 0.36.1
-      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/transport': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/transport': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
       react: 19.3.0
-      vitest: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@10play/tentap-editor'
       - '@aws-sdk/client-kms'
@@ -7391,17 +7388,17 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/integrations@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/integrations@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/clients': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/clients': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/data-transfer': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/market-packs': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/data-transfer': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/market-packs': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/money': 0.36.1(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       asn1js: 3.1.0
@@ -7474,14 +7471,14 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/locking@0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
+  '@stackra/locking@0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
     dependencies:
       '@stackra/cache': 0.36.1(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       iovalkey: 0.4.0
       zod: 4.6.7
@@ -7515,14 +7512,14 @@ snapshots:
       - '@aws-sdk/client-secrets-manager'
       - react
 
-  '@stackra/market-packs@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/market-packs@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
-      '@stackra/assets': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/assets': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/filesystem': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/filesystem': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/support': 0.36.1
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
@@ -7542,12 +7539,12 @@ snapshots:
       yaml: 2.9.1
       zod: 4.6.7
 
-  '@stackra/model@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/model@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@mikro-orm/core': 7.2.5
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/money': 0.36.1(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
     transitivePeerDependencies:
@@ -7563,25 +7560,25 @@ snapshots:
     transitivePeerDependencies:
       - react
 
-  '@stackra/navigation@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/navigation@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/clients': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/clients': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/feature-flags': 0.36.1(react@19.3.0)
       '@stackra/i18n': 0.36.1(react@19.3.0)
-      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/icons': 0.36.1(react@19.3.0)
-      '@stackra/platform': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/platform': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/seo': 0.36.1(react@19.3.0)
-      '@stackra/settings': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/settings': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
-      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
       react: 19.3.0
     transitivePeerDependencies:
       - '@10play/tentap-editor'
@@ -7648,21 +7645,21 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/outbox@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
+  '@stackra/outbox@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/console': 0.36.1(cac@7.1.1)(commander@15.1.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/locking': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/locking': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
-      '@stackra/versioning': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/versioning': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@aws-sdk/client-kms'
@@ -7686,12 +7683,12 @@ snapshots:
       '@stackra/coding-standard': 0.36.1
       '@stackra/feature-flags': 0.36.1(react@19.3.0)
 
-  '@stackra/platform@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/platform@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/filesystem': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/filesystem': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/state': 0.36.1(react@19.3.0)
       '@stackra/storage': 0.36.1(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
@@ -7706,27 +7703,27 @@ snapshots:
       - react-native-mmkv
       - supports-color
 
-  '@stackra/privacy@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/privacy@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/data-transfer': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/filesystem': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/search': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/data-transfer': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/filesystem': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/search': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
-      '@stackra/workflow': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/workflow': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
-      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
     transitivePeerDependencies:
       - '@10play/tentap-editor'
       - '@aws-sdk/client-kms'
@@ -7782,17 +7779,17 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/query@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/query@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/devices': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/platform': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/realtime': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/settings': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/devices': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/platform': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/realtime': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/settings': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/storage': 0.36.1(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       '@tanstack/query-core': 5.104.1
@@ -7867,20 +7864,20 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/queue@0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
+  '@stackra/queue@0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/console': 0.36.1(cac@7.1.1)(commander@15.1.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       iovalkey: 0.4.0
       zod: 4.6.7
     optionalDependencies:
-      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
     transitivePeerDependencies:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
@@ -7898,14 +7895,14 @@ snapshots:
       - react-native-mmkv
       - supports-color
 
-  '@stackra/realtime@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/realtime@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/transport': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/transport': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       iovalkey: 0.4.0
       zod: 4.6.7
@@ -7923,23 +7920,23 @@ snapshots:
       typescript6: typescript@6.0.3
       yaml: 2.9.1
 
-  '@stackra/rules@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/rules@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/ai': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/ai': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
-      '@stackra/content': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/content': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/i18n': 0.36.1(react@19.3.0)
-      '@stackra/market-packs': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/market-packs': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/money': 0.36.1(react@19.3.0)
       '@stackra/support': 0.36.1
-      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
@@ -7999,9 +7996,9 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/runway@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)':
+  '@stackra/runway@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)':
     dependencies:
-      '@stackra/app': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
+      '@stackra/app': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)(vitest@5.0.5)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/console': 0.36.1(cac@7.1.1)(commander@15.1.0)
       '@stackra/container': 0.36.1(react@19.3.0)
@@ -8087,21 +8084,21 @@ snapshots:
       - victory-native
       - vitest
 
-  '@stackra/scheduler@0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
+  '@stackra/scheduler@0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/gen': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/locking': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/gen': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/locking': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
-      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
+      '@stackra/testing': 0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)
     transitivePeerDependencies:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
@@ -8119,21 +8116,21 @@ snapshots:
       - react-native-mmkv
       - supports-color
 
-  '@stackra/scope@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/scope@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/cache': 0.36.1(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/entitlements': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/entitlements': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/storage': 0.36.1(react@19.3.0)
-      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
@@ -8192,19 +8189,19 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/search@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/search@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/i18n': 0.36.1(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/settings': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/outbox': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/settings': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -8285,19 +8282,19 @@ snapshots:
       - react
       - react-native
 
-  '@stackra/settings@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/settings@0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/i18n': 0.36.1(react@19.3.0)
       '@stackra/icons': 0.36.1(react@19.3.0)
-      '@stackra/market-packs': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/market-packs': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       yaml: 2.9.1
       zod: 4.6.7
@@ -8408,20 +8405,20 @@ snapshots:
 
   '@stackra/support@0.36.1': {}
 
-  '@stackra/tenancy@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/tenancy@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/console': 0.36.1(cac@7.1.1)(commander@15.1.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/scope': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/scope': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/ui': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     optionalDependencies:
@@ -8479,18 +8476,18 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)':
+  '@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5)':
     dependencies:
-      vitest: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
     optionalDependencies:
       react: 19.3.0
-      vite: 8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1)
 
-  '@stackra/tokens@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/tokens@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -8499,10 +8496,10 @@ snapshots:
       - '@stackra/testing'
       - react
 
-  '@stackra/transport@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/transport@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
     transitivePeerDependencies:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
@@ -8530,7 +8527,7 @@ snapshots:
 
   '@stackra/typescript-config@0.36.1': {}
 
-  '@stackra/ui@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/ui@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@internationalized/date': 3.12.4
       '@stackra/config': 0.36.1(react@19.3.0)
@@ -8539,7 +8536,7 @@ snapshots:
       '@stackra/i18n': 0.36.1(react@19.3.0)
       '@stackra/icons': 0.36.1(react@19.3.0)
       '@stackra/shortcuts': 0.36.1(react@19.3.0)
-      '@stackra/tokens': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/tokens': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
@@ -8563,12 +8560,12 @@ snapshots:
     transitivePeerDependencies:
       - react
 
-  '@stackra/versioning@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
+  '@stackra/versioning@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)':
     dependencies:
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/support': 0.36.1
       '@stackra/validation': 0.36.1(react@19.3.0)
     transitivePeerDependencies:
@@ -8577,11 +8574,11 @@ snapshots:
       - '@stackra/testing'
       - react
 
-  '@stackra/vitest-config@0.36.1(@noble/hashes@1.8.0)(@types/node@26.6.4)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))':
+  '@stackra/vitest-config@0.36.1(@noble/hashes@1.8.0)(@types/node@26.6.4)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@vitest/coverage-v8': 5.0.5(vitest@5.0.5)
       jsdom: 30.1.0(@noble/hashes@1.8.0)
-      vitest: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@edge-runtime/vm'
       - '@noble/hashes'
@@ -8598,24 +8595,24 @@ snapshots:
       - msw
       - vite
 
-  '@stackra/webhooks@0.36.1(@internationalized/date@3.12.4)(@stackra/integrations@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/webhooks@0.36.1(@internationalized/date@3.12.4)(@stackra/integrations@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@aws-sdk/client-s3': 3.1149.0
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/integrations': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/integrations': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
       '@stackra/money': 0.36.1(react@19.3.0)
-      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/support': 0.36.1
-      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -8674,23 +8671,23 @@ snapshots:
       - uniwind
       - victory-native
 
-  '@stackra/workflow@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
+  '@stackra/workflow@0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/actions': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
       '@stackra/config': 0.36.1(react@19.3.0)
       '@stackra/container': 0.36.1(react@19.3.0)
-      '@stackra/content': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/content': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/contracts': 0.36.1
-      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/locking': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
-      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/rules': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
-      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
-      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/database': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/errors': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/iam': 0.36.1(@internationalized/date@3.12.4)(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/locking': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/model': 0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/queue': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/rules': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
+      '@stackra/scheduler': 0.36.1(@stackra/events@0.36.1(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0))(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react@19.3.0)
+      '@stackra/tenancy': 0.36.1(@internationalized/date@3.12.4)(@stackra/testing@0.36.1(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.0.5))(cac@7.1.1)(commander@15.1.0)(react-dom@19.3.0(react@19.3.0))(react-hook-form@7.94.0(react@19.3.0))(react@19.3.0)
       '@stackra/validation': 0.36.1(react@19.3.0)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -8909,7 +8906,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.1
-      vitest: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
 
   '@vitest/istanbul-lib-coverage@1.0.2': {}
 
@@ -8917,14 +8914,14 @@ snapshots:
     dependencies:
       '@vitest/istanbul-lib-coverage': 1.0.2
 
-  '@vitest/mocker@5.0.5(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))':
+  '@vitest/mocker@5.0.5(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.0.5
       estree-walker: 3.0.3
       magic-string: 1.5.4
     optionalDependencies:
-      vite: 8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1)
 
   '@vitest/spy@5.0.5': {}
 
@@ -9008,7 +9005,7 @@ snapshots:
 
   archiver-utils@5.0.2:
     dependencies:
-      glob: 14.0.6
+      glob: 15.0.14
       graceful-fs: 4.2.12
       is-stream: 2.0.1
       lazystream: 1.0.1
@@ -9259,7 +9256,7 @@ snapshots:
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       parse-json: 5.2.0
     optionalDependencies:
       typescript: 7.0.2
@@ -9620,11 +9617,10 @@ snapshots:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
-  glob@14.0.6:
+  glob@15.0.14:
     dependencies:
-      minimatch: 11.0.10
-      minipass: 7.1.3
-      path-scurry: 3.0.3
+      minimatch: 11.0.27
+      path-scurry: 4.1.8
 
   global-directory@5.0.0:
     dependencies:
@@ -9768,7 +9764,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -9970,7 +9966,7 @@ snapshots:
 
   mimic-fn@2.1.0: {}
 
-  minimatch@11.0.10:
+  minimatch@11.0.27:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.14
       brace-expansion: 5.1.6
@@ -9978,8 +9974,6 @@ snapshots:
   minimatch@5.1.9:
     dependencies:
       brace-expansion: 2.1.8
-
-  minipass@7.1.3: {}
 
   mkdirp-classic@0.5.3: {}
 
@@ -10140,10 +10134,7 @@ snapshots:
 
   path-key@3.1.1: {}
 
-  path-scurry@3.0.3:
-    dependencies:
-      lru-cache: 11.6.8
-      minipass: 7.1.3
+  path-scurry@4.1.8: {}
 
   pg-cloudflare@1.4.1:
     optional: true
@@ -10731,7 +10722,7 @@ snapshots:
 
   verkit@0.5.0: {}
 
-  vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1):
+  vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -10744,10 +10735,10 @@ snapshots:
       jiti: 2.7.0
       yaml: 2.9.1
 
-  vitest@5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1)):
+  vitest@5.0.5(@types/node@26.6.4)(@vitest/coverage-v8@5.0.5)(jsdom@30.1.0(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.0.5(vite@8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
+      '@vitest/mocker': 5.0.5(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -10758,7 +10749,7 @@ snapshots:
       tinybench: 6.2.6
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
-      vite: 8.3.3(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.3.7(@types/node@26.6.4)(jiti@2.7.0)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.4

@@ -25,8 +25,10 @@
     },
     {
       "key": "deliveries",
-      "exports": [],
-      "dependsOn": []
+      "class": "DeliveriesModule",
+      "file": "src/modules/deliveries/deliveries.module.ts",
+      "exports": ["DeliveryService", "WebhookDeliveryRecordService"],
+      "dependsOn": ["installations", "subscriptions"]
     },
     {
       "key": "extensions",
@@ -66,7 +68,9 @@
     },
     {
       "key": "subscriptions",
-      "exports": [],
+      "class": "SubscriptionsModule",
+      "file": "src/modules/subscriptions/subscriptions.module.ts",
+      "exports": ["SubscriptionService"],
       "dependsOn": []
     }
   ],
@@ -104,6 +108,74 @@
         "$ref": "#/schemas/consent.GrantConsentOutput"
       },
       "refusals": ["consent_rejected"]
+    },
+    {
+      "key": "deliveries.delivery.record@1",
+      "kind": "action",
+      "module": "deliveries",
+      "class": "RecordDeliveryAction",
+      "file": "src/modules/deliveries/actions/record-delivery.action.ts",
+      "permission": "deliveries.delivery.record",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/deliveries/record",
+        "derived": true
+      },
+      "tool": {
+        "name": "deliveries_delivery_record",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/deliveries.RecordDeliveryInput"
+      },
+      "output": {
+        "$ref": "#/schemas/deliveries.RecordDeliveryOutput"
+      },
+      "refusals": ["delivery_rejected"]
+    },
+    {
+      "key": "deliveries.delivery.retry@1",
+      "kind": "action",
+      "module": "deliveries",
+      "class": "RetryDeliveryAction",
+      "file": "src/modules/deliveries/actions/retry-delivery.action.ts",
+      "permission": "deliveries.delivery.retry",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/deliveries/retry",
+        "derived": true
+      },
+      "tool": {
+        "name": "deliveries_delivery_retry",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/deliveries.RetryDeliveryInput"
+      },
+      "output": {
+        "$ref": "#/schemas/deliveries.RecordDeliveryOutput"
+      },
+      "refusals": ["delivery_rejected"]
     },
     {
       "key": "installations.installation.install@1",
@@ -479,6 +551,22 @@
       "file": "src/modules/consent/access/consent.permissions.ts"
     },
     {
+      "key": "deliveries.delivery.record",
+      "risk": "L2",
+      "class": "DeliveryPermissions",
+      "module": "deliveries",
+      "member": "record",
+      "file": "src/modules/deliveries/access/delivery.permissions.ts"
+    },
+    {
+      "key": "deliveries.delivery.retry",
+      "risk": "L2",
+      "class": "DeliveryPermissions",
+      "module": "deliveries",
+      "member": "retry",
+      "file": "src/modules/deliveries/access/delivery.permissions.ts"
+    },
+    {
       "key": "installations.installation.check",
       "risk": "L0",
       "class": "InstallationPermissions",
@@ -571,6 +659,13 @@
       "category": "precondition_failed",
       "module": "consent",
       "class": "ConsentRejectedError"
+    },
+    {
+      "code": "delivery_rejected",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "deliveries",
+      "class": "DeliveryRejectedError"
     },
     {
       "code": "installation_rejected",
@@ -1389,6 +1484,108 @@
         ],
         "relations": [],
         "optional": ["active", "createdAt", "id", "major", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "deliveries.webhook_delivery",
+      "class": "WebhookDelivery",
+      "file": "src/modules/deliveries/models/webhook-delivery.model.ts",
+      "table": "deliveries.webhook_deliveries",
+      "publicId": "dlv",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps"],
+      "entity": {
+        "module": "deliveries",
+        "fields": [
+          {
+            "name": "attempts",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "number"
+            },
+            "int": true,
+            "default": 0
+          },
+          {
+            "name": "eventId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "eventName",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "sale.completed"
+          },
+          {
+            "name": "installationId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "storeId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "state",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "pending"
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "dlv"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["attempts", "createdAt", "eventName", "id", "state", "tenantId", "updatedAt"],
         "computed": []
       }
     },
@@ -5134,6 +5331,110 @@
         }
       }
     },
+    "deliveries.WebhookDelivery": {
+      "type": "object",
+      "required": [
+        "eventId",
+        "installationId",
+        "storeId",
+        "id",
+        "createdAt",
+        "updatedAt",
+        "tenantId"
+      ],
+      "properties": {
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "eventName": {
+          "type": "string",
+          "maxLength": 64,
+          "default": "sale.completed"
+        },
+        "installationId": {
+          "type": "string"
+        },
+        "storeId": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string",
+          "default": "pending"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^dlv_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "deliveries.RecordDeliveryInput": {
+      "type": "object",
+      "required": ["eventId", "installationId", "storeId"],
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "eventName": {
+          "type": "string",
+          "maxLength": 64,
+          "default": "sale.completed"
+        },
+        "installationId": {
+          "type": "string"
+        },
+        "storeId": {
+          "type": "string"
+        }
+      }
+    },
+    "deliveries.RecordDeliveryOutput": {
+      "type": "object",
+      "required": ["deliveryId", "eventId", "state"],
+      "properties": {
+        "deliveryId": {
+          "type": "string"
+        },
+        "eventId": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      }
+    },
+    "deliveries.RetryDeliveryInput": {
+      "type": "object",
+      "required": ["status", "eventId"],
+      "properties": {
+        "status": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    },
     "installations.Installation": {
       "type": "object",
       "required": ["appKey", "scopes", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
@@ -5564,6 +5865,10 @@
     {
       "id": "installations.0001_create_installations",
       "sha256": "c316995dd6f4d1e0062c7bf9addbf5626358fc11e1a36019a7025d422b8488cb"
+    },
+    {
+      "id": "deliveries.0001_create_webhook_deliveries",
+      "sha256": "fe011759bf85e6dad102fc67f179aed15f604af329dc342128b775563e8adc6e"
     }
   ]
 }

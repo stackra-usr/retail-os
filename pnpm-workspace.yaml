@@ -229,7 +229,7 @@ catalogs:
   build:
     turbo: 2.11.9
     typescript: 7.0.2
-    vite: 8.3.3
+    vite: 8.3.7
     tsdown: 0.23.1
     electron: 38.2.0
     "@react-router/dev": 7.18.5
@@ -277,7 +277,7 @@ overrides:
   "@vitest/coverage-v8": 5.0.5
   axios@<1.20.0: 1.20.0
   qs@<6.16.1: 6.16.1
-  js-yaml@>=4 <4.3.2: 4.3.2
+  js-yaml@>=4 <4.3.3: 4.3.3
   image-size@>=2 <2.0.3: 2.0.3
   re2js@<2.8.7: 2.8.7
   fflate@>=0.7 <0.7.5: 0.7.5
@@ -297,11 +297,13 @@ overrides:
   # GHSA-3g3m-2fjr-6pw4, GHSA-g3hv-75wg-m249 and GHSA-qxr8-q827-836c have no fixed glob 10 to 13 release;
   # glob 10 comes from cacache 19 (its glob calls are unchanged in 14, which cacache 21 asks for) and brings
   # minimatch 9; glob 14 asks for minimatch ^11.0.5, past the minimatch fix (11.0.1). Majors cross, marked.
-  glob@>=10 <14.0.6: 14.0.6
+  glob@>=10 <15.0.14: 15.0.14
   # GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f: cross-spawn 7 below 7.1.1 (@posthog/core, @react-native/debugger-shell).
   cross-spawn@>=7 <7.1.1: 7.1.1
-  # GHSA-3924-r96c-gp9w: minimatch 11 below 11.0.10 (glob 14), published 2026-12-05.
-  minimatch@>=11 <11.0.10: 11.0.10
+  # GHSA-p9q2-3w37-w9wr: minimatch 11 below 11.0.25; glob 15 asks for ^11.0.26.
+  minimatch@>=11 <11.0.27: 11.0.27
+  # GHSA-p4f5-76q4-ffq7: vite 8 below 8.3.7 (@stackra/cli pins 8.3.3).
+  vite@<8.3.7: 8.3.7
   # GHSA-v775-f652-7rv6: engine.io 6 below 6.6.12 (socket.io).
   engine.io@>=6 <6.6.12: 6.6.12
 

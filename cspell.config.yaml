@@ -101,6 +101,7 @@ words:
   - retail
   - retail-os
   # This app's words: tools, terms and names its own files use.
+  - Academorix
   - allkeys
   - appstore
   - argjson
@@ -134,6 +135,7 @@ words:
   - lukekarrys
   - mapfile
   - mcpjson
+  - mediaday
   - minimatch
   - mmkv
   - modeline
@@ -170,6 +172,7 @@ words:
   - sentryclirc
   - smol
   - startswith
+  - stocktakes
   - stmts
   - stylesheet
   - trgm

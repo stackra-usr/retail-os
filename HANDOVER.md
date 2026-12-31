@@ -53,9 +53,9 @@ Keep business logic in the service. Add device storage only with a defined sync 
 
 [Marketplace design](services/integrations/README.md) covers publishers, marketplace, consent,
 installations, oauth, connections, subscriptions, deliveries and extensions. Publishers and listings
-are global catalog rows. Consent grants and installations are tenant-owned. Review, consent, install,
-live check and revoke are persisted actions and queries. Policy tests still use trusted facts. Live
-OAuth tokens, vendor calls and a sandbox remain unbound.
+are global catalog rows. Consent grants and installations are tenant-owned. Review, consent,
+install, live check and revoke are persisted actions and queries. Policy tests still use trusted
+facts. Live OAuth tokens, vendor calls and a sandbox remain unbound.
 
 First partner scenario: a reviewed bookkeeping app requests read-only sales for one authorized
 store. An owner approves it. One committed sale generates a minimal signed event. Retry the same
@@ -120,9 +120,13 @@ Shipped on `main`, with unit evidence only:
 - Install requires a published listing and current consent. Revocation is terminal, clears the
   credential reference, and the live check denies the next call.
 - Device sync recovery classifies apply, replay, gap and stale stock.
+- Tenant-owned webhook deliveries record `sale.completed`, retry the same event id, and cancel the
+  retry when the installation is no longer active.
+- [Operations runbook](services/operations.md) lists the remaining pilot checks.
 
-Not verified: live OAuth, webhook dispatch of `sale.completed`, `pnpm test:int`, the web portal,
-desktop printer/scanner/drawer hardware, and mobile secure storage. No client apps exist yet.
+Not verified: live OAuth, signed webhook dispatch, `pnpm test:int`, the web portal, desktop
+printer/scanner/drawer hardware, and mobile secure storage. No client apps exist yet. Stackra still
+has no published web console for this app.
 
 Operations still required before a pilot: launch jurisdiction, fiscal rules, payment provider,
 supported devices, offline policy, backup restoration, secret rotation, staged rollback, and
@@ -235,6 +239,10 @@ On Milestone 3, `pnpm format`, `pnpm gen`, `pnpm gen:check`, `pnpm typecheck`, `
 `pnpm lint` passed. Unit tests: **55 passed** (45 POS, 10 integrations). `pnpm test:int` was not
 run. No live OAuth provider, webhook destination or store hardware was contacted.
 
+After the CI repair, `pnpm format:check`, `pnpm spell`, `pnpm gen:check`, `pnpm typecheck`,
+`pnpm test`, `pnpm lint` and `osv-scanner scan source --lockfile=pnpm-lock.yaml` passed. The
+lockfile now resolves `vite` 8.3.7, `glob` 15.0.14, `js-yaml` 4.3.3 and `minimatch` 11.0.27.
+
 The owner identified
 [Academorix Legacy](https://github.com/academorix/academorix-legacy/tree/c0e828e) as the production
 reference. We inventoried 54 services and inspected selected source paths.
@@ -254,6 +262,7 @@ independently in Retail OS.
 | 2f0cf85     | Milestone 1 staff access, tenancy and till rules    |
 | 1cdca76     | Milestone 2 cash shift, sale, receipt and refund    |
 | 8ee4363     | Milestone 3 marketplace consent, install and revoke |
+| this commit | CI repair, delivery retry and operations runbook    |
 
 Update this handover after each milestone with the reviewed commit, tests actually run, remaining
 risks and the next observable outcome. Keep plans separate from shipped capabilities.

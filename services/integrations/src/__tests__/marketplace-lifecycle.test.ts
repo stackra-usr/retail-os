@@ -7,6 +7,7 @@
  */
 import { describe, expect, it } from "@stackra/testing";
 import { ConsentService } from "#modules/consent/services/consent.service";
+import { DeliveryService } from "#modules/deliveries/services/delivery.service";
 import { InstallationService } from "#modules/installations/services/installation.service";
 import { joinScopes } from "#modules/marketplace/functions/join-scopes.function";
 import { splitScopes } from "#modules/marketplace/functions/split-scopes.function";
@@ -88,5 +89,7 @@ describe("marketplace listing, consent and revocation", () => {
     expect(() => installations.transition("revoked", "connect", evidence)).toThrow(
       "installation_revoked",
     );
+    expect(new DeliveryService().outcome(503, 1, 3)).toBe("retry");
+    expect(new DeliveryService().outcome(503, 3, 3)).toBe("dead_letter");
   });
 });

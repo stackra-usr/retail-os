@@ -39,7 +39,7 @@ describe("merchant installation lifecycle", () => {
       ),
     ).toEqual([listing]);
   });
-  it("requires reconsent on new scopes or major versions", () => {
+  it("requires renewed consent on new scopes or major versions", () => {
     const consent = new ConsentService();
     const release = { app: "books", major: 1, scopes: ["sales.read"] };
     expect(consent.decide(release, token.scopes)).toBe("consent");

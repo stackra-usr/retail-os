@@ -44,6 +44,80 @@
         }
       }
     },
+    "/app/deliveries/record": {
+      "post": {
+        "operationId": "deliveries_delivery_record",
+        "summary": "RecordDeliveryAction",
+        "tags": ["deliveries"],
+        "x-stackra-action": "deliveries.delivery.record@1",
+        "x-stackra-permission": "deliveries.delivery.record",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["delivery_rejected"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/deliveries.RecordDeliveryInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/deliveries.RecordDeliveryOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/deliveries/retry": {
+      "post": {
+        "operationId": "deliveries_delivery_retry",
+        "summary": "RetryDeliveryAction",
+        "tags": ["deliveries"],
+        "x-stackra-action": "deliveries.delivery.retry@1",
+        "x-stackra-permission": "deliveries.delivery.retry",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["delivery_rejected"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/deliveries.RetryDeliveryInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/deliveries.RecordDeliveryOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/installations/install": {
       "post": {
         "operationId": "installations_installation_install",
@@ -431,6 +505,110 @@
         "properties": {
           "consentId": {
             "type": "string"
+          }
+        }
+      },
+      "deliveries.WebhookDelivery": {
+        "type": "object",
+        "required": [
+          "eventId",
+          "installationId",
+          "storeId",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "attempts": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "eventId": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "eventName": {
+            "type": "string",
+            "maxLength": 64,
+            "default": "sale.completed"
+          },
+          "installationId": {
+            "type": "string"
+          },
+          "storeId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "default": "pending"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^dlv_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "deliveries.RecordDeliveryInput": {
+        "type": "object",
+        "required": ["eventId", "installationId", "storeId"],
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "eventName": {
+            "type": "string",
+            "maxLength": 64,
+            "default": "sale.completed"
+          },
+          "installationId": {
+            "type": "string"
+          },
+          "storeId": {
+            "type": "string"
+          }
+        }
+      },
+      "deliveries.RecordDeliveryOutput": {
+        "type": "object",
+        "required": ["deliveryId", "eventId", "state"],
+        "properties": {
+          "deliveryId": {
+            "type": "string"
+          },
+          "eventId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "deliveries.RetryDeliveryInput": {
+        "type": "object",
+        "required": ["status", "eventId"],
+        "properties": {
+          "status": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eventId": {
+            "type": "string",
+            "maxLength": 80
           }
         }
       },
