@@ -13,7 +13,7 @@ export interface ResourceFormField {
   /** Label shown beside the input. */
   label: string;
   /** HTML input type. */
-  type?: "text" | "number" | "email";
+  type?: "text" | "number" | "email" | "password";
   /** Whether the field must be filled. */
   required?: boolean;
   /** Value shown before the operator types. */

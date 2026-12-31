@@ -5,15 +5,16 @@
  * Runtime: browser
  * Governing contract: ADR 0294
  */
+import type { ReactNode } from "react";
 
 /** Props of the resource table. */
 export interface ResourceTableProps {
   /** Accessible name of the table. */
   caption: string;
-  /** Documents the ResourceTableProps columns declaration in this file. */
+  /** Column headings, in display order. */
   columns: readonly string[];
   /** Row cells, already formatted for display. */
-  rows: readonly (readonly string[])[];
-  /** Documents the ResourceTableProps empty declaration in this file. */
+  rows: readonly (readonly ReactNode[])[];
+  /** Sentence shown when the list has no rows. */
   empty: string;
 }

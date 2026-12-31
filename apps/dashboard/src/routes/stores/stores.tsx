@@ -7,33 +7,39 @@
  */
 import { useEffect, useState } from "react";
 
+import { PanelAlert } from "#src/components/panel-alert";
+import { PanelPage } from "#src/components/panel-page";
 import { ResourceForm } from "#src/components/resource-form";
 import { ResourceTable } from "#src/components/resource-table";
 import { apiGet } from "#src/functions/api-get.function";
 import { apiSend } from "#src/functions/api-send.function";
+import { statusChip } from "#src/functions/status-chip.function";
 
 type StoreList = { stores: { id: string; name: string; status: string }[] };
 
 /** Store list and owner create form. */
 export function Stores() {
-  const [rows, setRows] = useState<string[][]>([]);
+  const [stores, setStores] = useState<StoreList["stores"]>([]);
   const [error, setError] = useState<string | null>(null);
 
   async function reload() {
     const body = await apiGet<StoreList>("/app/stores");
-    setRows(body.stores.map((store) => [store.name, store.status, store.id]));
+    setStores(body.stores);
   }
 
   useEffect(() => {
     void apiGet<StoreList>("/app/stores")
-      .then((body) => setRows(body.stores.map((store) => [store.name, store.status, store.id])))
+      .then((body) => setStores(body.stores))
       .catch(() => setError("Stores could not be loaded."));
   }, []);
 
   return (
-    <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{"Stores"}</h2>
-      {error ? <p role="alert">{error}</p> : null}
+    <PanelPage title="Stores" description="Stores the signed-in staff member may enter.">
+      {error ? (
+        <PanelAlert status="danger" title="Could not load stores">
+          {error}
+        </PanelAlert>
+      ) : null}
       <ResourceForm
         title="Create store"
         submitLabel="Create store"
@@ -46,9 +52,9 @@ export function Stores() {
       <ResourceTable
         caption="Stores"
         columns={["Name", "Status", "Id"]}
-        rows={rows}
+        rows={stores.map((store) => [store.name, statusChip(store.status), store.id])}
         empty="No stores are available to this session."
       />
-    </section>
+    </PanelPage>
   );
 }

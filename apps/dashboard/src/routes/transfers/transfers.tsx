@@ -7,11 +7,14 @@
  */
 import { useEffect, useState } from "react";
 
+import { PanelAlert } from "#src/components/panel-alert";
+import { PanelPage } from "#src/components/panel-page";
 import { ResourceForm } from "#src/components/resource-form";
 import { ResourceTable } from "#src/components/resource-table";
 import { apiGet } from "#src/functions/api-get.function";
 import { apiSend } from "#src/functions/api-send.function";
 import { selectedStoreId } from "#src/functions/selected-store.function";
+import { statusChip } from "#src/functions/status-chip.function";
 
 type TransferList = {
   transfers: {
@@ -26,7 +29,7 @@ type TransferList = {
 
 /** Transfer list and post form. */
 export function Transfers() {
-  const [rows, setRows] = useState<string[][]>([]);
+  const [transfers, setTransfers] = useState<TransferList["transfers"]>([]);
   const [error, setError] = useState<string | null>(null);
 
   async function reload() {
@@ -34,16 +37,7 @@ export function Transfers() {
     const body = await apiGet<TransferList>(
       `/app/transfers?storeId=${encodeURIComponent(storeId)}`,
     );
-    setRows(
-      body.transfers.map((transfer) => [
-        transfer.transferId,
-        transfer.fromStoreId,
-        transfer.toStoreId,
-        transfer.sku,
-        String(transfer.quantity),
-        transfer.state,
-      ]),
-    );
+    setTransfers(body.transfers);
   }
 
   useEffect(() => {
@@ -51,25 +45,17 @@ export function Transfers() {
       .then((storeId) =>
         apiGet<TransferList>(`/app/transfers?storeId=${encodeURIComponent(storeId)}`),
       )
-      .then((body) =>
-        setRows(
-          body.transfers.map((transfer) => [
-            transfer.transferId,
-            transfer.fromStoreId,
-            transfer.toStoreId,
-            transfer.sku,
-            String(transfer.quantity),
-            transfer.state,
-          ]),
-        ),
-      )
+      .then((body) => setTransfers(body.transfers))
       .catch(() => setError("Select a store before opening transfers."));
   }, []);
 
   return (
-    <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{"Transfers"}</h2>
-      {error ? <p role="alert">{error}</p> : null}
+    <PanelPage title="Transfers" description="Stock transfers that touch the selected store.">
+      {error ? (
+        <PanelAlert status="danger" title="Could not load transfers">
+          {error}
+        </PanelAlert>
+      ) : null}
       <ResourceForm
         title="Post transfer"
         submitLabel="Post transfer"
@@ -92,9 +78,16 @@ export function Transfers() {
       <ResourceTable
         caption="Transfers"
         columns={["Transfer", "From", "To", "SKU", "Qty", "State"]}
-        rows={rows}
+        rows={transfers.map((transfer) => [
+          transfer.transferId,
+          transfer.fromStoreId,
+          transfer.toStoreId,
+          transfer.sku,
+          String(transfer.quantity),
+          statusChip(transfer.state),
+        ])}
         empty="No transfers touch the selected store."
       />
-    </section>
+    </PanelPage>
   );
 }

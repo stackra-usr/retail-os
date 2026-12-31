@@ -7,17 +7,20 @@
  */
 import { useEffect, useState } from "react";
 
+import { PanelAlert } from "#src/components/panel-alert";
+import { PanelPage } from "#src/components/panel-page";
 import { ResourceForm } from "#src/components/resource-form";
 import { ResourceTable } from "#src/components/resource-table";
 import { apiGet } from "#src/functions/api-get.function";
 import { apiSend } from "#src/functions/api-send.function";
 import { selectedStoreId } from "#src/functions/selected-store.function";
+import { statusChip } from "#src/functions/status-chip.function";
 
 type StocktakeList = { stocktakes: { stocktakeId: string; storeId: string; state: string }[] };
 
 /** Stocktake list and count workflow. */
 export function Stocktakes() {
-  const [rows, setRows] = useState<string[][]>([]);
+  const [stocktakes, setStocktakes] = useState<StocktakeList["stocktakes"]>([]);
   const [error, setError] = useState<string | null>(null);
 
   async function reload() {
@@ -25,13 +28,7 @@ export function Stocktakes() {
     const body = await apiGet<StocktakeList>(
       `/app/stocktakes?storeId=${encodeURIComponent(storeId)}`,
     );
-    setRows(
-      body.stocktakes.map((stocktake) => [
-        stocktake.stocktakeId,
-        stocktake.storeId,
-        stocktake.state,
-      ]),
-    );
+    setStocktakes(body.stocktakes);
   }
 
   useEffect(() => {
@@ -39,22 +36,20 @@ export function Stocktakes() {
       .then((storeId) =>
         apiGet<StocktakeList>(`/app/stocktakes?storeId=${encodeURIComponent(storeId)}`),
       )
-      .then((body) =>
-        setRows(
-          body.stocktakes.map((stocktake) => [
-            stocktake.stocktakeId,
-            stocktake.storeId,
-            stocktake.state,
-          ]),
-        ),
-      )
+      .then((body) => setStocktakes(body.stocktakes))
       .catch(() => setError("Select a store before opening stocktakes."));
   }, []);
 
   return (
-    <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{"Stocktakes"}</h2>
-      {error ? <p role="alert">{error}</p> : null}
+    <PanelPage
+      title="Stocktakes"
+      description="Start, count and post a stocktake for the selected store."
+    >
+      {error ? (
+        <PanelAlert status="danger" title="Could not load stocktakes">
+          {error}
+        </PanelAlert>
+      ) : null}
       <ResourceForm
         title="Start stocktake"
         submitLabel="Start stocktake"
@@ -103,9 +98,13 @@ export function Stocktakes() {
       <ResourceTable
         caption="Stocktakes"
         columns={["Stocktake", "Store", "State"]}
-        rows={rows}
+        rows={stocktakes.map((stocktake) => [
+          stocktake.stocktakeId,
+          stocktake.storeId,
+          statusChip(stocktake.state),
+        ])}
         empty="No stocktakes are listed for the selected store."
       />
-    </section>
+    </PanelPage>
   );
 }

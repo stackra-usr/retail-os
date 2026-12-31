@@ -7,39 +7,39 @@
  */
 import { useEffect, useState } from "react";
 
+import { PanelAlert } from "#src/components/panel-alert";
+import { PanelPage } from "#src/components/panel-page";
 import { ResourceForm } from "#src/components/resource-form";
 import { ResourceTable } from "#src/components/resource-table";
 import { apiGet } from "#src/functions/api-get.function";
 import { apiSend } from "#src/functions/api-send.function";
+import { statusChip } from "#src/functions/status-chip.function";
 
 type SupplierList = { suppliers: { supplierId: string; name: string; status: string }[] };
 
 /** Supplier list, create and approve forms. */
 export function Suppliers() {
-  const [rows, setRows] = useState<string[][]>([]);
+  const [suppliers, setSuppliers] = useState<SupplierList["suppliers"]>([]);
   const [error, setError] = useState<string | null>(null);
 
   async function reload() {
     const body = await apiGet<SupplierList>("/app/suppliers");
-    setRows(
-      body.suppliers.map((supplier) => [supplier.supplierId, supplier.name, supplier.status]),
-    );
+    setSuppliers(body.suppliers);
   }
 
   useEffect(() => {
     void apiGet<SupplierList>("/app/suppliers")
-      .then((body) =>
-        setRows(
-          body.suppliers.map((supplier) => [supplier.supplierId, supplier.name, supplier.status]),
-        ),
-      )
+      .then((body) => setSuppliers(body.suppliers))
       .catch(() => setError("Suppliers could not be loaded."));
   }, []);
 
   return (
-    <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{"Suppliers"}</h2>
-      {error ? <p role="alert">{error}</p> : null}
+    <PanelPage title="Suppliers" description="Supplier records and owner approval.">
+      {error ? (
+        <PanelAlert status="danger" title="Could not load suppliers">
+          {error}
+        </PanelAlert>
+      ) : null}
       <ResourceForm
         title="Create supplier"
         submitLabel="Create supplier"
@@ -67,9 +67,13 @@ export function Suppliers() {
       <ResourceTable
         caption="Suppliers"
         columns={["Supplier", "Name", "Status"]}
-        rows={rows}
+        rows={suppliers.map((supplier) => [
+          supplier.supplierId,
+          supplier.name,
+          statusChip(supplier.status),
+        ])}
         empty="No suppliers are recorded yet."
       />
-    </section>
+    </PanelPage>
   );
 }

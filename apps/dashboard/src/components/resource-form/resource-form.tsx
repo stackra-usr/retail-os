@@ -1,10 +1,11 @@
 /**
  * Stackra file contract:
- * Purpose: a compact create or action form for panel pages.
+ * Purpose: a compact create or action form for panel pages, drawn with HeroUI.
  * Boundary: presentation and local submit state.
  * Runtime: browser
  * Governing contract: ADR 0294
  */
+import { Alert, Button, Card, Input, Label, TextField } from "@heroui/react";
 import { useState, type FormEvent } from "react";
 
 import type { ResourceFormProps } from "./resource-form-props";
@@ -37,24 +38,39 @@ export function ResourceForm({ title, fields, submitLabel, onSubmit }: ResourceF
   }
 
   return (
-    <form className="grid max-w-xl gap-3" onSubmit={(event) => void handleSubmit(event)}>
-      <h3 className="font-medium">{title}</h3>
-      {fields.map((field) => (
-        <label key={field.name} className="grid gap-1">
-          <span>{field.label}</span>
-          <input
-            className="border border-border p-2"
-            name={field.name}
-            type={field.type ?? "text"}
-            required={field.required ?? true}
-            defaultValue={field.defaultValue}
-          />
-        </label>
-      ))}
-      {error ? <p role="alert">{error}</p> : null}
-      <button className="border border-border p-2" type="submit" disabled={pending}>
-        {submitLabel}
-      </button>
-    </form>
+    <Card className="w-full">
+      <Card.Header>
+        <Card.Title>{title}</Card.Title>
+      </Card.Header>
+      <Card.Content>
+        <form className="grid max-w-xl gap-3" onSubmit={(event) => void handleSubmit(event)}>
+          {fields.map((field) => (
+            <TextField
+              key={field.name}
+              name={field.name}
+              type={field.type ?? "text"}
+              isRequired={field.required ?? true}
+              {...(field.defaultValue !== undefined ? { defaultValue: field.defaultValue } : {})}
+              className="w-full"
+            >
+              <Label>{field.label}</Label>
+              <Input />
+            </TextField>
+          ))}
+          {error ? (
+            <Alert status="danger">
+              <Alert.Indicator />
+              <Alert.Content>
+                <Alert.Title>{"Request refused"}</Alert.Title>
+                <Alert.Description>{error}</Alert.Description>
+              </Alert.Content>
+            </Alert>
+          ) : null}
+          <Button type="submit" isDisabled={pending}>
+            {submitLabel}
+          </Button>
+        </form>
+      </Card.Content>
+    </Card>
   );
 }

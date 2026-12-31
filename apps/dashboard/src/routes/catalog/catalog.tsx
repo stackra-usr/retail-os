@@ -7,6 +7,8 @@
  */
 import { useEffect, useState } from "react";
 
+import { PanelAlert } from "#src/components/panel-alert";
+import { PanelPage } from "#src/components/panel-page";
 import { ResourceForm } from "#src/components/resource-form";
 import { ResourceTable } from "#src/components/resource-table";
 import { apiGet } from "#src/functions/api-get.function";
@@ -16,24 +18,18 @@ import { selectedStoreId } from "#src/functions/selected-store.function";
 type ProductList = {
   products: { sku: string; name: string; barcode: string; priceMinor: number; onHand: number }[];
 };
+type ScanResult = { sku: string; name: string; priceMinor: number; onHand: number };
 
 /** Catalog page for the selected store. */
 export function Catalog() {
-  const [rows, setRows] = useState<string[][]>([]);
+  const [products, setProducts] = useState<ProductList["products"]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [scan, setScan] = useState<string | null>(null);
 
   async function reload() {
     const storeId = await selectedStoreId();
     const body = await apiGet<ProductList>(`/app/products?storeId=${encodeURIComponent(storeId)}`);
-    setRows(
-      body.products.map((product) => [
-        product.sku,
-        product.name,
-        product.barcode,
-        String(product.priceMinor),
-        String(product.onHand),
-      ]),
-    );
+    setProducts(body.products);
   }
 
   useEffect(() => {
@@ -41,24 +37,22 @@ export function Catalog() {
       .then((storeId) =>
         apiGet<ProductList>(`/app/products?storeId=${encodeURIComponent(storeId)}`),
       )
-      .then((body) =>
-        setRows(
-          body.products.map((product) => [
-            product.sku,
-            product.name,
-            product.barcode,
-            String(product.priceMinor),
-            String(product.onHand),
-          ]),
-        ),
-      )
+      .then((body) => setProducts(body.products))
       .catch(() => setError("Select a store before opening the catalog."));
   }, []);
 
   return (
-    <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{"Catalog"}</h2>
-      {error ? <p role="alert">{error}</p> : null}
+    <PanelPage title="Catalog" description="Products and opening stock for the selected store.">
+      {error ? (
+        <PanelAlert status="danger" title="Could not load catalog">
+          {error}
+        </PanelAlert>
+      ) : null}
+      {scan ? (
+        <PanelAlert status="success" title="Scan result">
+          {scan}
+        </PanelAlert>
+      ) : null}
       <ResourceForm
         title="Create product"
         submitLabel="Create product"
@@ -84,12 +78,32 @@ export function Catalog() {
           await reload();
         }}
       />
+      <ResourceForm
+        title="Scan barcode"
+        submitLabel="Scan"
+        fields={[{ name: "barcode", label: "Barcode" }]}
+        onSubmit={async (values) => {
+          const storeId = await selectedStoreId();
+          const body = await apiGet<ScanResult>(
+            `/app/products/scan?storeId=${encodeURIComponent(storeId)}&barcode=${encodeURIComponent(values.barcode ?? "")}`,
+          );
+          setScan(
+            `${body.name} (${body.sku}): ${body.priceMinor} minor units, ${body.onHand} on hand.`,
+          );
+        }}
+      />
       <ResourceTable
         caption="Catalog"
         columns={["SKU", "Name", "Barcode", "Price", "On hand"]}
-        rows={rows}
+        rows={products.map((product) => [
+          product.sku,
+          product.name,
+          product.barcode,
+          String(product.priceMinor),
+          String(product.onHand),
+        ])}
         empty="No products are listed for the selected store."
       />
-    </section>
+    </PanelPage>
   );
 }

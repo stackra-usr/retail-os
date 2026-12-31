@@ -7,12 +7,15 @@
  */
 import { useEffect, useState } from "react";
 
+import { PanelAlert } from "#src/components/panel-alert";
+import { PanelPage } from "#src/components/panel-page";
+import { StatCard } from "#src/components/stat-card";
 import { apiGet } from "#src/functions/api-get.function";
 
 type Selected = { store: { id: string } | null };
 type NetSales = { currency: string; netMinor: number };
 
-/** Documents the Reports declaration in this file. */
+/** Net sales report for the selected store. */
 export function Reports() {
   const [report, setReport] = useState<NetSales | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -31,10 +34,19 @@ export function Reports() {
   }, []);
 
   return (
-    <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{"Reports"}</h2>
-      {error ? <p role="alert">{error}</p> : null}
-      {report ? <p>{`Net sales: ${report.netMinor} ${report.currency} minor units.`}</p> : null}
-    </section>
+    <PanelPage title="Reports" description="Net sales for the selected store.">
+      {error ? (
+        <PanelAlert status="danger" title="Could not load reports">
+          {error}
+        </PanelAlert>
+      ) : null}
+      {report ? (
+        <StatCard
+          label="Net sales"
+          value={`${report.netMinor} ${report.currency}`}
+          hint="Minor units"
+        />
+      ) : null}
+    </PanelPage>
   );
 }

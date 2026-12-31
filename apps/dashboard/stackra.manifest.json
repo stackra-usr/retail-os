@@ -61,9 +61,24 @@
       "file": "src/routes/customers/customers.route.ts"
     },
     {
+      "key": "deliveries",
+      "class": "DeliveriesRoute",
+      "file": "src/routes/deliveries/deliveries.route.ts"
+    },
+    {
+      "key": "devices",
+      "class": "DevicesRoute",
+      "file": "src/routes/devices/devices.route.ts"
+    },
+    {
       "key": "home",
       "class": "HomeRoute",
       "file": "src/routes/home/home.route.ts"
+    },
+    {
+      "key": "loyalties",
+      "class": "LoyaltiesRoute",
+      "file": "src/routes/loyalties/loyalties.route.ts"
     },
     {
       "key": "marketplace",
@@ -81,6 +96,11 @@
       "file": "src/routes/purchases/purchases.route.ts"
     },
     {
+      "key": "receipts",
+      "class": "ReceiptsRoute",
+      "file": "src/routes/receipts/receipts.route.ts"
+    },
+    {
       "key": "reports",
       "class": "ReportsRoute",
       "file": "src/routes/reports/reports.route.ts"
@@ -94,6 +114,11 @@
       "key": "shifts",
       "class": "ShiftsRoute",
       "file": "src/routes/shifts/shifts.route.ts"
+    },
+    {
+      "key": "staff",
+      "class": "StaffRoute",
+      "file": "src/routes/staff/staff.route.ts"
     },
     {
       "key": "stock",

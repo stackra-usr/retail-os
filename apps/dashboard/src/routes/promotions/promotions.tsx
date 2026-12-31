@@ -7,10 +7,13 @@
  */
 import { useEffect, useState } from "react";
 
+import { PanelAlert } from "#src/components/panel-alert";
+import { PanelPage } from "#src/components/panel-page";
 import { ResourceForm } from "#src/components/resource-form";
 import { ResourceTable } from "#src/components/resource-table";
 import { apiGet } from "#src/functions/api-get.function";
 import { apiSend } from "#src/functions/api-send.function";
+import { statusChip } from "#src/functions/status-chip.function";
 
 type PromotionList = {
   promotions: { code: string; name: string; discountMinor: number; activeNow: boolean }[];
@@ -18,40 +21,30 @@ type PromotionList = {
 
 /** Promotion list and create form. */
 export function Promotions() {
-  const [rows, setRows] = useState<string[][]>([]);
+  const [promotions, setPromotions] = useState<PromotionList["promotions"]>([]);
   const [error, setError] = useState<string | null>(null);
 
   async function reload() {
     const body = await apiGet<PromotionList>("/app/promotions");
-    setRows(
-      body.promotions.map((promotion) => [
-        promotion.code,
-        promotion.name,
-        String(promotion.discountMinor),
-        promotion.activeNow ? "yes" : "no",
-      ]),
-    );
+    setPromotions(body.promotions);
   }
 
   useEffect(() => {
     void apiGet<PromotionList>("/app/promotions")
-      .then((body) =>
-        setRows(
-          body.promotions.map((promotion) => [
-            promotion.code,
-            promotion.name,
-            String(promotion.discountMinor),
-            promotion.activeNow ? "yes" : "no",
-          ]),
-        ),
-      )
+      .then((body) => setPromotions(body.promotions))
       .catch(() => setError("Promotions could not be loaded."));
   }, []);
 
   return (
-    <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{"Promotions"}</h2>
-      {error ? <p role="alert">{error}</p> : null}
+    <PanelPage
+      title="Promotions"
+      description="Half-open promotion windows that checkout may apply."
+    >
+      {error ? (
+        <PanelAlert status="danger" title="Could not load promotions">
+          {error}
+        </PanelAlert>
+      ) : null}
       <ResourceForm
         title="Create promotion"
         submitLabel="Create promotion"
@@ -76,9 +69,14 @@ export function Promotions() {
       <ResourceTable
         caption="Promotions"
         columns={["Code", "Name", "Discount", "Active now"]}
-        rows={rows}
+        rows={promotions.map((promotion) => [
+          promotion.code,
+          promotion.name,
+          String(promotion.discountMinor),
+          statusChip(promotion.activeNow ? "yes" : "no"),
+        ])}
         empty="No promotions are recorded yet."
       />
-    </section>
+    </PanelPage>
   );
 }

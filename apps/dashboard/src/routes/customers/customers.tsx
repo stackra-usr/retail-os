@@ -7,10 +7,13 @@
  */
 import { useEffect, useState } from "react";
 
+import { PanelAlert } from "#src/components/panel-alert";
+import { PanelPage } from "#src/components/panel-page";
 import { ResourceForm } from "#src/components/resource-form";
 import { ResourceTable } from "#src/components/resource-table";
 import { apiGet } from "#src/functions/api-get.function";
 import { apiSend } from "#src/functions/api-send.function";
+import { statusChip } from "#src/functions/status-chip.function";
 
 type CustomerList = {
   customers: {
@@ -24,44 +27,36 @@ type CustomerList = {
 
 /** Customer records and loyalty lookup. */
 export function Customers() {
-  const [rows, setRows] = useState<string[][]>([]);
+  const [customers, setCustomers] = useState<CustomerList["customers"]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loyalty, setLoyalty] = useState<string | null>(null);
 
   async function reload() {
     const body = await apiGet<CustomerList>("/app/customers");
-    setRows(
-      body.customers.map((customer) => [
-        customer.customerId,
-        customer.name,
-        customer.email,
-        customer.marketing,
-        customer.contactable ? "yes" : "no",
-      ]),
-    );
+    setCustomers(body.customers);
   }
 
   useEffect(() => {
     void apiGet<CustomerList>("/app/customers")
-      .then((body) =>
-        setRows(
-          body.customers.map((customer) => [
-            customer.customerId,
-            customer.name,
-            customer.email,
-            customer.marketing,
-            customer.contactable ? "yes" : "no",
-          ]),
-        ),
-      )
+      .then((body) => setCustomers(body.customers))
       .catch(() => setError("Customers could not be loaded."));
   }, []);
 
   return (
-    <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{"Customers"}</h2>
-      {error ? <p role="alert">{error}</p> : null}
-      {loyalty ? <p>{loyalty}</p> : null}
+    <PanelPage
+      title="Customers"
+      description="Customer records, marketing consent and loyalty lookup."
+    >
+      {error ? (
+        <PanelAlert status="danger" title="Could not load customers">
+          {error}
+        </PanelAlert>
+      ) : null}
+      {loyalty ? (
+        <PanelAlert status="accent" title="Loyalty">
+          {loyalty}
+        </PanelAlert>
+      ) : null}
       <ResourceForm
         title="Create customer"
         submitLabel="Create customer"
@@ -108,9 +103,15 @@ export function Customers() {
       <ResourceTable
         caption="Customers"
         columns={["Customer", "Name", "Email", "Marketing", "Contactable"]}
-        rows={rows}
+        rows={customers.map((customer) => [
+          customer.customerId,
+          customer.name,
+          customer.email,
+          statusChip(customer.marketing),
+          statusChip(customer.contactable ? "yes" : "no"),
+        ])}
         empty="No customers are recorded yet."
       />
-    </section>
+    </PanelPage>
   );
 }

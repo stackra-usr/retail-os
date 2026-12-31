@@ -7,11 +7,14 @@
  */
 import { useEffect, useState } from "react";
 
+import { PanelAlert } from "#src/components/panel-alert";
+import { PanelPage } from "#src/components/panel-page";
 import { ResourceForm } from "#src/components/resource-form";
 import { ResourceTable } from "#src/components/resource-table";
 import { apiGet } from "#src/functions/api-get.function";
 import { apiSend } from "#src/functions/api-send.function";
 import { selectedStoreId } from "#src/functions/selected-store.function";
+import { statusChip } from "#src/functions/status-chip.function";
 
 type PurchaseList = {
   orders: { orderId: string; sku: string; ordered: number; received: number; state: string }[];
@@ -19,7 +22,7 @@ type PurchaseList = {
 
 /** Purchase orders for the selected store. */
 export function Purchases() {
-  const [rows, setRows] = useState<string[][]>([]);
+  const [orders, setOrders] = useState<PurchaseList["orders"]>([]);
   const [error, setError] = useState<string | null>(null);
 
   async function reload() {
@@ -27,15 +30,7 @@ export function Purchases() {
     const body = await apiGet<PurchaseList>(
       `/app/purchases?storeId=${encodeURIComponent(storeId)}`,
     );
-    setRows(
-      body.orders.map((order) => [
-        order.orderId,
-        order.sku,
-        String(order.ordered),
-        String(order.received),
-        order.state,
-      ]),
-    );
+    setOrders(body.orders);
   }
 
   useEffect(() => {
@@ -43,24 +38,20 @@ export function Purchases() {
       .then((storeId) =>
         apiGet<PurchaseList>(`/app/purchases?storeId=${encodeURIComponent(storeId)}`),
       )
-      .then((body) =>
-        setRows(
-          body.orders.map((order) => [
-            order.orderId,
-            order.sku,
-            String(order.ordered),
-            String(order.received),
-            order.state,
-          ]),
-        ),
-      )
+      .then((body) => setOrders(body.orders))
       .catch(() => setError("Select a store before opening purchases."));
   }, []);
 
   return (
-    <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{"Purchases"}</h2>
-      {error ? <p role="alert">{error}</p> : null}
+    <PanelPage
+      title="Purchases"
+      description="Purchase orders and receiving for the selected store."
+    >
+      {error ? (
+        <PanelAlert status="danger" title="Could not load purchases">
+          {error}
+        </PanelAlert>
+      ) : null}
       <ResourceForm
         title="Create purchase order"
         submitLabel="Create order"
@@ -98,9 +89,15 @@ export function Purchases() {
       <ResourceTable
         caption="Purchases"
         columns={["Order", "SKU", "Ordered", "Received", "State"]}
-        rows={rows}
+        rows={orders.map((order) => [
+          order.orderId,
+          order.sku,
+          String(order.ordered),
+          String(order.received),
+          statusChip(order.state),
+        ])}
         empty="No purchase orders are listed for the selected store."
       />
-    </section>
+    </PanelPage>
   );
 }

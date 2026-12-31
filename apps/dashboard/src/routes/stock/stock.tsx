@@ -7,6 +7,8 @@
  */
 import { useEffect, useState } from "react";
 
+import { PanelAlert } from "#src/components/panel-alert";
+import { PanelPage } from "#src/components/panel-page";
 import { ResourceForm } from "#src/components/resource-form";
 import { ResourceTable } from "#src/components/resource-table";
 import { apiGet } from "#src/functions/api-get.function";
@@ -17,30 +19,29 @@ type StockList = { levels: { sku: string; onHand: number; version: number }[] };
 
 /** Stock page for the selected store. */
 export function Stock() {
-  const [rows, setRows] = useState<string[][]>([]);
+  const [levels, setLevels] = useState<StockList["levels"]>([]);
   const [error, setError] = useState<string | null>(null);
 
   async function reload() {
     const storeId = await selectedStoreId();
     const body = await apiGet<StockList>(`/app/stocks?storeId=${encodeURIComponent(storeId)}`);
-    setRows(body.levels.map((level) => [level.sku, String(level.onHand), String(level.version)]));
+    setLevels(body.levels);
   }
 
   useEffect(() => {
     void selectedStoreId()
       .then((storeId) => apiGet<StockList>(`/app/stocks?storeId=${encodeURIComponent(storeId)}`))
-      .then((body) =>
-        setRows(
-          body.levels.map((level) => [level.sku, String(level.onHand), String(level.version)]),
-        ),
-      )
+      .then((body) => setLevels(body.levels))
       .catch(() => setError("Select a store before opening stock."));
   }, []);
 
   return (
-    <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{"Stock"}</h2>
-      {error ? <p role="alert">{error}</p> : null}
+    <PanelPage title="Stock" description="On-hand units and receiving for the selected store.">
+      {error ? (
+        <PanelAlert status="danger" title="Could not load stock">
+          {error}
+        </PanelAlert>
+      ) : null}
       <ResourceForm
         title="Receive stock"
         submitLabel="Receive stock"
@@ -61,9 +62,9 @@ export function Stock() {
       <ResourceTable
         caption="Stock"
         columns={["SKU", "On hand", "Version"]}
-        rows={rows}
+        rows={levels.map((level) => [level.sku, String(level.onHand), String(level.version)])}
         empty="No stock rows are listed for the selected store."
       />
-    </section>
+    </PanelPage>
   );
 }

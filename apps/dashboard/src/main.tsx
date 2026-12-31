@@ -15,13 +15,18 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import { PanelShell } from "#src/components/panel-shell";
 import { Catalog } from "#src/routes/catalog/catalog";
 import { Customers } from "#src/routes/customers/customers";
+import { Deliveries } from "#src/routes/deliveries/deliveries";
+import { Devices } from "#src/routes/devices/devices";
 import { Home } from "#src/routes/home/home";
+import { Loyalties } from "#src/routes/loyalties/loyalties";
 import { Marketplace } from "#src/routes/marketplace/marketplace";
 import { Promotions } from "#src/routes/promotions/promotions";
 import { Purchases } from "#src/routes/purchases/purchases";
+import { Receipts } from "#src/routes/receipts/receipts";
 import { Reports } from "#src/routes/reports/reports";
 import { Sales } from "#src/routes/sales/sales";
 import { Shifts } from "#src/routes/shifts/shifts";
+import { Staff } from "#src/routes/staff/staff";
 import { Stock } from "#src/routes/stock/stock";
 import { Stocktakes } from "#src/routes/stocktakes/stocktakes";
 import { Stores } from "#src/routes/stores/stores";
@@ -36,10 +41,14 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "/stores", element: <Stores /> },
+      { path: "/staff", element: <Staff /> },
+      { path: "/devices", element: <Devices /> },
       { path: "/catalog", element: <Catalog /> },
       { path: "/stock", element: <Stock /> },
       { path: "/sales", element: <Sales /> },
+      { path: "/receipts", element: <Receipts /> },
       { path: "/customers", element: <Customers /> },
+      { path: "/loyalties", element: <Loyalties /> },
       { path: "/promotions", element: <Promotions /> },
       { path: "/suppliers", element: <Suppliers /> },
       { path: "/purchases", element: <Purchases /> },
@@ -47,6 +56,7 @@ const router = createBrowserRouter([
       { path: "/stocktakes", element: <Stocktakes /> },
       { path: "/shifts", element: <Shifts /> },
       { path: "/reports", element: <Reports /> },
+      { path: "/deliveries", element: <Deliveries /> },
       { path: "/marketplace", element: <Marketplace /> },
     ],
   },

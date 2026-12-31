@@ -32,7 +32,11 @@ src/
 ├── dashboard.module.ts             the root module
 ├── main.tsx                       stand-in entry until gen writes .stackra/entry/browser.ts (STA-339)
 ├── routes/home/                   home.route.ts (path), home.tsx (page), __tests__/
+├── routes/staff|devices|receipts|loyalties|deliveries/
+│                                  operational panels the POS and integrations APIs already support
 ├── components/panel-shell/        panel-shell.tsx, index.ts, __tests__/panel-shell.test.tsx
+├── components/resource-form/      HeroUI create and action forms
+├── components/resource-table/     HeroUI resource lists
 └── styles/app.css                 Tailwind + HeroUI styles
 ```
 
