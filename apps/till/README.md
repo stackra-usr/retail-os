@@ -30,6 +30,8 @@ src/
 ├── till.module.ts   the root module
 ├── main.ts              stand-in main process: window lifecycle
 ├── window-options.ts    the locked-down window options
-├── renderer/index.html  the renderer page
+├── renderer/index.html  the cashier desktop page
+├── renderer/till.css    cashier layout
+├── renderer/till.js     POS calls from the sandboxed renderer
 └── __tests__/
 ```

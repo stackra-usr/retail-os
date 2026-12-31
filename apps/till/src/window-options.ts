@@ -9,7 +9,7 @@
 import type { BrowserWindowConstructorOptions } from "electron";
 
 /** Window options with the renderer locked down; size is the only thing a caller may change. */
-export function windowOptions(width = 1200, height = 800): BrowserWindowConstructorOptions {
+export function windowOptions(width = 1360, height = 860): BrowserWindowConstructorOptions {
   return {
     width,
     height,

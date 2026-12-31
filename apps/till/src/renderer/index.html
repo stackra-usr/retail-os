@@ -1,4 +1,12 @@
 <!doctype html>
+<!--
+  Stackra file contract:
+  Purpose: cashier desktop page for the Retail OS till. Setup, shift, sale, drawer, receipts and refunds
+           stay on this one sandboxed document and call the local POS API.
+  Boundary: markup and labels only. No Node, no inline script, no remote assets. Hardware stays in the main process.
+  Runtime: browser
+  Governing contract: ADR 0294; ADR 0251
+-->
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
@@ -7,132 +15,341 @@
       content="default-src 'self'; connect-src 'self' http://localhost:4000; style-src 'self' 'unsafe-inline'"
     />
     <title>Retail OS Till</title>
-    <style>
-      body {
-        font-family: sans-serif;
-        margin: 1.5rem;
-      }
-      label,
-      button,
-      input {
-        display: block;
-        margin-block: 0.5rem;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-      }
-      th,
-      td {
-        border-bottom: 1px solid currentColor;
-        padding: 0.4rem;
-        text-align: start;
-      }
-    </style>
+    <link rel="stylesheet" href="./till.css" />
   </head>
   <body>
-    <h1>Retail OS Till</h1>
-    <p>
-      Hosted ZITADEL stays deferred. Store the local development token, enroll the till, then run
-      the cash day against the POS API on this machine.
-    </p>
-    <form id="token-form">
-      <label for="dev-token">Local development token</label>
-      <input id="dev-token" name="token" required autocomplete="off" />
-      <button type="submit">Store token</button>
-    </form>
-    <form id="enroll-form">
-      <label for="store-id">Store id</label>
-      <input id="store-id" name="storeId" required autocomplete="off" />
-      <label for="device-name">Till name</label>
-      <input id="device-name" name="name" value="Front till" required autocomplete="off" />
-      <button type="submit">Enroll till</button>
-    </form>
-    <form id="pin-form">
-      <label for="device-id">Device id</label>
-      <input id="device-id" name="deviceId" required autocomplete="off" />
-      <label for="device-secret">Device secret</label>
-      <input id="device-secret" name="secret" required autocomplete="off" />
-      <label for="pin">Staff PIN</label>
-      <input id="pin" name="pin" required autocomplete="off" />
-      <button type="submit">Enroll PIN</button>
-    </form>
-    <form id="switch-form">
-      <label for="staff-user-id">Staff user id</label>
-      <input id="staff-user-id" name="staffUserId" required autocomplete="off" />
-      <label for="switch-pin">PIN</label>
-      <input id="switch-pin" name="pin" required autocomplete="off" />
-      <button type="submit">Switch staff</button>
-    </form>
-    <form id="lock-form">
-      <button type="submit">Lock till</button>
-    </form>
-    <form id="shift-form">
-      <label for="float">Opening float (minor units)</label>
-      <input id="float" name="floatMinor" type="number" min="0" required />
-      <button type="submit">Open shift</button>
-    </form>
-    <form id="scan-form">
-      <label for="barcode">Barcode</label>
-      <input id="barcode" name="barcode" required autocomplete="off" />
-      <button type="submit">Scan</button>
-    </form>
-    <table>
-      <caption>
-        Basket
-      </caption>
-      <thead>
-        <tr>
-          <th>SKU</th>
-          <th>Name</th>
-          <th>Qty</th>
-          <th>Price</th>
-        </tr>
-      </thead>
-      <tbody id="basket"></tbody>
-    </table>
-    <form id="pay-form">
-      <label for="shift-id">Shift id</label>
-      <input id="shift-id" name="shiftId" required autocomplete="off" />
-      <label for="promotion-code">Promotion code</label>
-      <input id="promotion-code" name="promotionCode" autocomplete="off" />
-      <label for="customer-id">Customer id</label>
-      <input id="customer-id" name="customerId" autocomplete="off" />
-      <label for="tender">Cash tender (minor units)</label>
-      <input id="tender" name="tenderMinor" type="number" min="0" required />
-      <button type="submit">Take cash</button>
-    </form>
-    <form id="cash-form">
-      <label for="cash-kind">Drawer movement</label>
-      <input id="cash-kind" name="kind" value="cash_in" required autocomplete="off" />
-      <label for="cash-amount">Amount (minor units)</label>
-      <input id="cash-amount" name="amountMinor" type="number" min="1" required />
-      <button type="submit">Record drawer cash</button>
-    </form>
-    <form id="close-form">
-      <label for="counted">Counted cash (minor units)</label>
-      <input id="counted" name="countedMinor" type="number" min="0" required />
-      <label for="close-reason">Variance reason</label>
-      <input id="close-reason" name="reason" autocomplete="off" />
-      <button type="submit">Close shift</button>
-    </form>
-    <form id="reprint-form">
-      <label for="reprint-sale-id">Sale id</label>
-      <input id="reprint-sale-id" name="saleId" required autocomplete="off" />
-      <button type="submit">Reprint receipt</button>
-    </form>
-    <form id="refund-form">
-      <label for="refund-sale-id">Sale id</label>
-      <input id="refund-sale-id" name="saleId" required autocomplete="off" />
-      <label for="refund-sku">SKU</label>
-      <input id="refund-sku" name="sku" autocomplete="off" />
-      <label for="refund-units">Units restocked</label>
-      <input id="refund-units" name="unitsRestocked" type="number" min="0" value="0" required />
-      <label for="refund-amount">Refund (minor units)</label>
-      <input id="refund-amount" name="refundMinor" type="number" min="0" required />
-      <button type="submit">Refund sale</button>
-    </form>
-    <p id="status" role="status"></p>
+    <header class="till-header">
+      <div class="till-brand">
+        <h1>Retail OS Till</h1>
+        <p>
+          Cashier desk. Hosted ZITADEL stays deferred; this window uses the local development token.
+        </p>
+      </div>
+      <div class="status-chips" aria-label="Till status">
+        <div class="chip"><span>Token</span><strong id="chip-token">Not stored</strong></div>
+        <div class="chip"><span>Till</span><strong id="chip-till">Not enrolled</strong></div>
+        <div class="chip"><span>Staff</span><strong id="chip-staff">No staff</strong></div>
+        <div class="chip"><span>Shift</span><strong id="chip-shift">Closed</strong></div>
+        <div class="chip"><span>Lock</span><strong id="chip-lock">Unknown</strong></div>
+      </div>
+      <div class="header-actions">
+        <form id="lock-form">
+          <button class="ghost" type="submit">Lock till</button>
+        </form>
+      </div>
+    </header>
+
+    <nav class="till-tabs" aria-label="Till panels">
+      <button type="button" data-panel="setup" aria-selected="true">Setup</button>
+      <button type="button" data-panel="shift" aria-selected="false">Shift</button>
+      <button type="button" data-panel="sale" aria-selected="false">Sale</button>
+      <button type="button" data-panel="drawer" aria-selected="false">Drawer</button>
+      <button type="button" data-panel="receipts" aria-selected="false">Receipts</button>
+      <button type="button" data-panel="refunds" aria-selected="false">Refunds</button>
+    </nav>
+
+    <main class="till-main">
+      <section class="panel" id="panel-setup">
+        <div class="stack">
+          <article class="card">
+            <h2>Local token</h2>
+            <p class="lead">
+              Store the development token from <code>pnpm exec stackra dev token</code>. Identity
+              stays mocked.
+            </p>
+            <form id="token-form" class="form-grid">
+              <label for="dev-token">
+                Local development token
+                <input id="dev-token" name="token" required autocomplete="off" />
+              </label>
+              <div>
+                <button type="submit">Store token</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Enroll this till</h2>
+            <p class="lead">
+              Bind the till to an authorized store. The device secret is shown once.
+            </p>
+            <form id="enroll-form" class="form-grid">
+              <label for="store-id">
+                Store id
+                <input id="store-id" name="storeId" required autocomplete="off" />
+              </label>
+              <label for="device-name">
+                Till name
+                <input
+                  id="device-name"
+                  name="name"
+                  value="Front till"
+                  required
+                  autocomplete="off"
+                />
+              </label>
+              <div>
+                <button type="submit">Enroll till</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Staff PIN</h2>
+            <p class="lead">
+              Enroll a 4 to 8 digit PIN for the signed-in staff member, then switch cashiers on this
+              till.
+            </p>
+            <form id="pin-form" class="form-grid">
+              <label for="device-id">
+                Device id
+                <input id="device-id" name="deviceId" required autocomplete="off" />
+              </label>
+              <label for="device-secret">
+                Device secret
+                <input
+                  id="device-secret"
+                  name="secret"
+                  type="password"
+                  required
+                  autocomplete="off"
+                />
+              </label>
+              <label for="pin">
+                Staff PIN
+                <input
+                  id="pin"
+                  name="pin"
+                  type="password"
+                  inputmode="numeric"
+                  required
+                  autocomplete="off"
+                />
+              </label>
+              <div>
+                <button type="submit">Enroll PIN</button>
+              </div>
+            </form>
+            <form id="switch-form" class="form-grid">
+              <label for="staff-user-id">
+                Staff user id
+                <input id="staff-user-id" name="staffUserId" required autocomplete="off" />
+              </label>
+              <label for="switch-pin">
+                PIN
+                <input
+                  id="switch-pin"
+                  name="pin"
+                  type="password"
+                  inputmode="numeric"
+                  required
+                  autocomplete="off"
+                />
+              </label>
+              <div>
+                <button type="submit">Switch staff</button>
+              </div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-shift" hidden>
+        <div class="stack">
+          <article class="card">
+            <h2>Open shift</h2>
+            <p class="lead">
+              Count the opening float in minor units, then open the cash day on this till.
+            </p>
+            <form id="shift-form" class="form-grid">
+              <label for="float">
+                Opening float (minor units)
+                <input id="float" name="floatMinor" type="number" min="0" required />
+              </label>
+              <div>
+                <button type="submit">Open shift</button>
+              </div>
+            </form>
+          </article>
+          <article class="card">
+            <h2>Close shift</h2>
+            <p class="lead">
+              Count the drawer. A variance needs a reason before the shift can close.
+            </p>
+            <form id="close-form" class="form-grid">
+              <label for="counted">
+                Counted cash (minor units)
+                <input id="counted" name="countedMinor" type="number" min="0" required />
+              </label>
+              <label for="close-reason">
+                Variance reason
+                <input id="close-reason" name="reason" autocomplete="off" />
+              </label>
+              <div>
+                <button type="submit">Close shift</button>
+              </div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel sale-layout" id="panel-sale" hidden>
+        <article class="card">
+          <h2>Basket</h2>
+          <div class="basket-wrap">
+            <table>
+              <caption class="hint">
+                Scanned lines. Catalog prices come from the POS scan.
+              </caption>
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Name</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Line</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="basket"></tbody>
+            </table>
+            <p class="empty-state" id="basket-empty">Scan a barcode to start the sale.</p>
+          </div>
+          <div class="totals">
+            <div><span>Items</span><strong id="basket-count">0</strong></div>
+            <div><span>Scanned total (minor units)</span><strong id="basket-total">0</strong></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Scan and pay</h2>
+          <form id="scan-form" class="stack">
+            <label for="barcode">
+              Barcode
+              <input id="barcode" name="barcode" required autocomplete="off" />
+            </label>
+            <button type="submit">Scan</button>
+          </form>
+          <form id="pay-form" class="stack">
+            <label for="shift-id">
+              Shift id
+              <input id="shift-id" name="shiftId" required autocomplete="off" />
+            </label>
+            <label for="promotion-code">
+              Promotion code
+              <input id="promotion-code" name="promotionCode" autocomplete="off" />
+            </label>
+            <label for="customer-id">
+              Customer id
+              <input id="customer-id" name="customerId" autocomplete="off" />
+            </label>
+            <label for="tender">
+              Cash tender (minor units)
+              <input id="tender" name="tenderMinor" type="number" min="0" required />
+            </label>
+            <div class="pay-actions">
+              <button class="primary" type="submit">Take cash</button>
+            </div>
+          </form>
+          <div class="receipt" id="sale-receipt" hidden></div>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-drawer" hidden>
+        <article class="card">
+          <h2>Drawer cash</h2>
+          <p class="lead">
+            Record cash in or cash out against the open shift. The POS returns the expected drawer
+            total.
+          </p>
+          <form id="cash-form" class="form-grid">
+            <label for="cash-kind">
+              Drawer movement
+              <select id="cash-kind" name="kind" required>
+                <option value="cash_in">Cash in</option>
+                <option value="cash_out">Cash out</option>
+              </select>
+            </label>
+            <label for="cash-amount">
+              Amount (minor units)
+              <input id="cash-amount" name="amountMinor" type="number" min="1" required />
+            </label>
+            <div>
+              <button type="submit">Record drawer cash</button>
+            </div>
+          </form>
+          <p class="hint" id="drawer-expected">No drawer movement recorded in this window yet.</p>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-receipts" hidden>
+        <article class="card">
+          <h2>Reprint receipt</h2>
+          <p class="lead">
+            Reprint keeps the issued receipt number. The preview uses the last checkout or reprint
+            result.
+          </p>
+          <form id="reprint-form" class="form-grid">
+            <label for="reprint-sale-id">
+              Sale id
+              <input id="reprint-sale-id" name="saleId" required autocomplete="off" />
+            </label>
+            <div>
+              <button type="submit">Reprint receipt</button>
+            </div>
+          </form>
+          <p class="empty-state" id="receipt-empty">
+            No receipt in this window yet. Complete a cash sale or reprint one.
+          </p>
+          <div class="receipt" id="receipt-preview" hidden></div>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-refunds" hidden>
+        <article class="card">
+          <h2>Refund sale</h2>
+          <p class="lead">
+            Units restocked and refund amount are independent. Leave SKU empty when no stock
+            returns.
+          </p>
+          <form id="refund-form" class="form-grid">
+            <label for="refund-sale-id">
+              Sale id
+              <input id="refund-sale-id" name="saleId" required autocomplete="off" />
+            </label>
+            <label for="refund-sku">
+              SKU
+              <input id="refund-sku" name="sku" autocomplete="off" />
+            </label>
+            <label for="refund-units">
+              Units restocked
+              <input
+                id="refund-units"
+                name="unitsRestocked"
+                type="number"
+                min="0"
+                value="0"
+                required
+              />
+            </label>
+            <label for="refund-amount">
+              Refund (minor units)
+              <input id="refund-amount" name="refundMinor" type="number" min="0" required />
+            </label>
+            <div>
+              <button type="submit">Refund sale</button>
+            </div>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <footer class="till-footer">
+      <p id="status" role="status">
+        Ready. Store the local token, enroll the till, then open a shift.
+      </p>
+      <p id="error" role="alert"></p>
+    </footer>
     <script type="module" src="./till.js"></script>
   </body>
 </html>
