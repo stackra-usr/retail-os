@@ -6,14 +6,22 @@
   "area": "app",
   "modules": [
     {
+      "key": "integrations",
+      "class": "IntegrationsModule",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
       "key": "connections",
       "exports": [],
       "dependsOn": []
     },
     {
       "key": "consent",
-      "exports": [],
-      "dependsOn": []
+      "class": "ConsentModule",
+      "file": "src/modules/consent/consent.module.ts",
+      "exports": ["ConsentService", "ConsentGrantRecordService"],
+      "dependsOn": ["integrations", "marketplace"]
     },
     {
       "key": "deliveries",
@@ -27,13 +35,17 @@
     },
     {
       "key": "installations",
-      "exports": [],
-      "dependsOn": []
+      "class": "InstallationsModule",
+      "file": "src/modules/installations/installations.module.ts",
+      "exports": ["InstallationService", "InstallationRecordService"],
+      "dependsOn": ["consent", "marketplace", "publishers"]
     },
     {
       "key": "marketplace",
-      "exports": [],
-      "dependsOn": []
+      "class": "MarketplaceModule",
+      "file": "src/modules/marketplace/marketplace.module.ts",
+      "exports": ["ListingService", "ListingRecordService"],
+      "dependsOn": ["publishers"]
     },
     {
       "key": "oauth",
@@ -42,6 +54,13 @@
     },
     {
       "key": "publishers",
+      "class": "PublishersModule",
+      "file": "src/modules/publishers/publishers.module.ts",
+      "exports": ["PublisherService", "PublisherRecordService"],
+      "dependsOn": []
+    },
+    {
+      "key": "roles",
       "exports": [],
       "dependsOn": []
     },
@@ -51,7 +70,248 @@
       "dependsOn": []
     }
   ],
+  "facets": [
+    {
+      "name": "Index",
+      "kind": "index",
+      "target": "class",
+      "from": "@stackra/model",
+      "targets": []
+    }
+  ],
   "actions": [
+    {
+      "key": "consent.consent.grant@1",
+      "kind": "action",
+      "module": "consent",
+      "class": "GrantConsentAction",
+      "file": "src/modules/consent/actions/grant-consent.action.ts",
+      "permission": "consent.consent.grant",
+      "risk": "L3",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/consents/grant",
+        "derived": true
+      },
+      "toolOff": "risk L3: not a tool unless the action says `tool: true` with a reason",
+      "input": {
+        "$ref": "#/schemas/consent.GrantConsentInput"
+      },
+      "output": {
+        "$ref": "#/schemas/consent.GrantConsentOutput"
+      },
+      "refusals": ["consent_rejected"]
+    },
+    {
+      "key": "installations.installation.install@1",
+      "kind": "action",
+      "module": "installations",
+      "class": "InstallAppAction",
+      "file": "src/modules/installations/actions/install-app.action.ts",
+      "permission": "installations.installation.install",
+      "risk": "L3",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/installations/install",
+        "derived": true
+      },
+      "toolOff": "risk L3: not a tool unless the action says `tool: true` with a reason",
+      "input": {
+        "$ref": "#/schemas/installations.InstallAppInput"
+      },
+      "output": {
+        "$ref": "#/schemas/installations.InstallAppOutput"
+      },
+      "refusals": ["installation_rejected"]
+    },
+    {
+      "key": "installations.installation.revoke@1",
+      "kind": "action",
+      "module": "installations",
+      "class": "RevokeInstallationAction",
+      "file": "src/modules/installations/actions/revoke-installation.action.ts",
+      "permission": "installations.installation.revoke",
+      "risk": "L3",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/installations/:installationId/revoke",
+        "derived": true
+      },
+      "toolOff": "risk L3: not a tool unless the action says `tool: true` with a reason",
+      "input": {
+        "$ref": "#/schemas/installations.RevokeInstallationInput"
+      },
+      "output": {
+        "$ref": "#/schemas/installations.InstallAppOutput"
+      },
+      "refusals": ["installation_rejected"]
+    },
+    {
+      "key": "installations.installation.check@1",
+      "kind": "query",
+      "module": "installations",
+      "class": "CheckInstallationQuery",
+      "file": "src/modules/installations/queries/check-installation.query.ts",
+      "permission": "installations.installation.check",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/installations/check",
+        "derived": true
+      },
+      "tool": {
+        "name": "installations_installation_check",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/installations.CheckInstallationInput"
+      },
+      "output": {
+        "$ref": "#/schemas/installations.CheckInstallationOutput"
+      }
+    },
+    {
+      "key": "marketplace.listing.review@1",
+      "kind": "action",
+      "module": "marketplace",
+      "class": "ReviewListingAction",
+      "file": "src/modules/marketplace/actions/review-listing.action.ts",
+      "permission": "marketplace.listing.review",
+      "risk": "L3",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/listings/:listingId/review",
+        "derived": true
+      },
+      "toolOff": "risk L3: not a tool unless the action says `tool: true` with a reason",
+      "input": {
+        "$ref": "#/schemas/marketplace.ReviewListingInput"
+      },
+      "output": {
+        "$ref": "#/schemas/marketplace.SubmitListingOutput"
+      },
+      "refusals": ["listing_rejected"]
+    },
+    {
+      "key": "marketplace.listing.submit@1",
+      "kind": "action",
+      "module": "marketplace",
+      "class": "SubmitListingAction",
+      "file": "src/modules/marketplace/actions/submit-listing.action.ts",
+      "permission": "marketplace.listing.submit",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/listings/submit",
+        "derived": true
+      },
+      "tool": {
+        "name": "marketplace_listing_submit",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/marketplace.SubmitListingInput"
+      },
+      "output": {
+        "$ref": "#/schemas/marketplace.SubmitListingOutput"
+      },
+      "refusals": ["listing_rejected"]
+    },
+    {
+      "key": "marketplace.listing.list@1",
+      "kind": "query",
+      "module": "marketplace",
+      "class": "ListListingsQuery",
+      "file": "src/modules/marketplace/queries/list-listings.query.ts",
+      "permission": "marketplace.listing.list",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/listings",
+        "derived": true
+      },
+      "tool": {
+        "name": "marketplace_listing_list",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/marketplace.ListListingsInput"
+      },
+      "output": {
+        "$ref": "#/schemas/marketplace.ListListingsOutput"
+      }
+    },
+    {
+      "key": "publishers.publisher.submit@1",
+      "kind": "action",
+      "module": "publishers",
+      "class": "SubmitPublisherAction",
+      "file": "src/modules/publishers/actions/submit-publisher.action.ts",
+      "permission": "publishers.publisher.submit",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/publishers/submit",
+        "derived": true
+      },
+      "tool": {
+        "name": "publishers_publisher_submit",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/publishers.SubmitPublisherInput"
+      },
+      "output": {
+        "$ref": "#/schemas/publishers.SubmitPublisherOutput"
+      },
+      "refusals": ["publisher_rejected"]
+    },
     {
       "key": "tenancy.approval_binding.prune@1",
       "kind": "action",
@@ -211,6 +471,70 @@
   ],
   "permissions": [
     {
+      "key": "consent.consent.grant",
+      "risk": "L3",
+      "class": "ConsentPermissions",
+      "module": "consent",
+      "member": "grant",
+      "file": "src/modules/consent/access/consent.permissions.ts"
+    },
+    {
+      "key": "installations.installation.check",
+      "risk": "L0",
+      "class": "InstallationPermissions",
+      "module": "installations",
+      "member": "check",
+      "file": "src/modules/installations/access/installation.permissions.ts"
+    },
+    {
+      "key": "installations.installation.install",
+      "risk": "L3",
+      "class": "InstallationPermissions",
+      "module": "installations",
+      "member": "install",
+      "file": "src/modules/installations/access/installation.permissions.ts"
+    },
+    {
+      "key": "installations.installation.revoke",
+      "risk": "L3",
+      "class": "InstallationPermissions",
+      "module": "installations",
+      "member": "revoke",
+      "file": "src/modules/installations/access/installation.permissions.ts"
+    },
+    {
+      "key": "marketplace.listing.list",
+      "risk": "L0",
+      "class": "ListingPermissions",
+      "module": "marketplace",
+      "member": "list",
+      "file": "src/modules/marketplace/access/listing.permissions.ts"
+    },
+    {
+      "key": "marketplace.listing.submit",
+      "risk": "L2",
+      "class": "ListingPermissions",
+      "module": "marketplace",
+      "member": "submit",
+      "file": "src/modules/marketplace/access/listing.permissions.ts"
+    },
+    {
+      "key": "marketplace.listing.review",
+      "risk": "L3",
+      "class": "ListingPermissions",
+      "module": "marketplace",
+      "member": "review",
+      "file": "src/modules/marketplace/access/listing.permissions.ts"
+    },
+    {
+      "key": "publishers.publisher.submit",
+      "risk": "L2",
+      "class": "PublisherPermissions",
+      "module": "publishers",
+      "member": "submit",
+      "file": "src/modules/publishers/access/publisher.permissions.ts"
+    },
+    {
       "key": "tenancy.approval_binding.prune",
       "risk": "L4",
       "class": "ApprovalBindingPermissions",
@@ -241,6 +565,34 @@
     }
   ],
   "errors": [
+    {
+      "code": "consent_rejected",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "consent",
+      "class": "ConsentRejectedError"
+    },
+    {
+      "code": "installation_rejected",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "installations",
+      "class": "InstallationRejectedError"
+    },
+    {
+      "code": "listing_rejected",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "marketplace",
+      "class": "ListingRejectedError"
+    },
+    {
+      "code": "publisher_rejected",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "publishers",
+      "class": "PublisherRejectedError"
+    },
     {
       "code": "approval_consumed",
       "kind": "conflict",
@@ -602,6 +954,86 @@
       "from": "@stackra/entitlements"
     },
     {
+      "code": "bridge_rejected",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "errors",
+      "class": "BridgeRejectedError",
+      "from": "@stackra/errors"
+    },
+    {
+      "code": "entitlement_required",
+      "kind": "entitlement_required",
+      "category": "entitlement_required",
+      "module": "errors",
+      "class": "EntitlementRequiredError",
+      "from": "@stackra/errors"
+    },
+    {
+      "code": "forbidden",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "errors",
+      "class": "ForbiddenError",
+      "from": "@stackra/errors"
+    },
+    {
+      "code": "idempotency_key_in_progress",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "errors",
+      "class": "IdempotencyKeyInProgressError",
+      "from": "@stackra/errors"
+    },
+    {
+      "code": "idempotency_key_reused",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "errors",
+      "class": "IdempotencyKeyReusedError",
+      "from": "@stackra/errors"
+    },
+    {
+      "code": "live_read_only",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "errors",
+      "class": "LiveReadOnlyError",
+      "from": "@stackra/errors"
+    },
+    {
+      "code": "not_found",
+      "kind": "not_found",
+      "category": "not_found",
+      "module": "errors",
+      "class": "NotFoundError",
+      "from": "@stackra/errors"
+    },
+    {
+      "code": "rate_limited",
+      "kind": "rate_limited",
+      "category": "rate_limited",
+      "module": "errors",
+      "class": "RateLimitedError",
+      "from": "@stackra/errors"
+    },
+    {
+      "code": "unauthenticated",
+      "kind": "unauthenticated",
+      "category": "unauthenticated",
+      "module": "errors",
+      "class": "UnauthenticatedError",
+      "from": "@stackra/errors"
+    },
+    {
+      "code": "workflow_timed_out",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "errors",
+      "class": "WorkflowTimedOutError",
+      "from": "@stackra/errors"
+    },
+    {
       "code": "job_claim_not_loaded",
       "kind": "internal",
       "category": "internal",
@@ -867,6 +1299,371 @@
     }
   ],
   "models": [
+    {
+      "key": "consent.consent_grant",
+      "class": "ConsentGrant",
+      "file": "src/modules/consent/models/consent-grant.model.ts",
+      "table": "consent.consent_grants",
+      "publicId": "cns",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps"],
+      "entity": {
+        "module": "consent",
+        "fields": [
+          {
+            "name": "major",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "number"
+            },
+            "int": true,
+            "default": 1
+          },
+          {
+            "name": "appKey",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "scopes",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "storeId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "active",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "boolean"
+            },
+            "default": true
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "cns"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["active", "createdAt", "id", "major", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "installations.installation",
+      "class": "Installation",
+      "file": "src/modules/installations/models/installation.model.ts",
+      "table": "installations.installations",
+      "publicId": "ins",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps"],
+      "entity": {
+        "module": "installations",
+        "fields": [
+          {
+            "name": "appKey",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "scopes",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "credentialRef",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": ""
+          },
+          {
+            "name": "storeId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "state",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "pending"
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "ins"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "credentialRef", "id", "state", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "marketplace.listing",
+      "class": "Listing",
+      "file": "src/modules/marketplace/models/listing.model.ts",
+      "table": "marketplace.listings",
+      "publicId": "lst",
+      "traits": ["HasPublicId", "Timestamps"],
+      "global": true,
+      "entity": {
+        "module": "marketplace",
+        "fields": [
+          {
+            "name": "major",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "number"
+            },
+            "int": true,
+            "default": 1
+          },
+          {
+            "name": "appKey",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "name",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "shelf",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "app"
+          },
+          {
+            "name": "scopes",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "sales.read"
+          },
+          {
+            "name": "publisherId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "pub"
+            }
+          },
+          {
+            "name": "status",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "draft"
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "lst"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "id", "major", "scopes", "shelf", "status", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "publishers.publisher",
+      "class": "Publisher",
+      "file": "src/modules/publishers/models/publisher.model.ts",
+      "table": "publishers.publishers",
+      "publicId": "pub",
+      "traits": ["HasPublicId", "Timestamps"],
+      "global": true,
+      "entity": {
+        "module": "publishers",
+        "fields": [
+          {
+            "name": "name",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "ownerUserId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "verified",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "boolean"
+            },
+            "default": false
+          },
+          {
+            "name": "suspended",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "boolean"
+            },
+            "default": false
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "pub"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "id", "suspended", "updatedAt", "verified"],
+        "computed": []
+      }
+    },
     {
       "key": "scope.scope_node",
       "class": "ScopeNode",
@@ -2820,6 +3617,42 @@
       "from": "@stackra/entitlements"
     },
     {
+      "port": "ErrorReporter",
+      "key": "errors.ErrorReporter",
+      "candidates": ["memory", "sentry"],
+      "classes": {
+        "memory": {
+          "class": "MemoryErrorReporterDriver",
+          "from": "@stackra/errors"
+        },
+        "sentry": {
+          "class": "SentryErrorReporterDriver",
+          "from": "@stackra/errors",
+          "deps": [
+            {
+              "class": {
+                "name": "SentryConfig",
+                "from": "@stackra/errors"
+              }
+            },
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/errors"
+    },
+    {
       "port": "AccessControl",
       "key": "actions.AccessControl",
       "candidates": ["iam"],
@@ -3908,7 +4741,14 @@
       "from": "@stackra/scope"
     }
   ],
-  "roles": [],
+  "roles": [
+    {
+      "key": "roles.merchant_owner",
+      "class": "MerchantOwnerRole",
+      "module": "roles",
+      "file": "src/modules/roles/access/merchant-owner.role.ts"
+    }
+  ],
   "env": [
     {
       "name": "ACTIONS_VALKEY_URL",
@@ -4221,7 +5061,401 @@
       }
     ]
   },
-  "schemas": {},
+  "schemas": {
+    "consent.ConsentGrant": {
+      "type": "object",
+      "required": ["appKey", "scopes", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
+      "properties": {
+        "major": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 1
+        },
+        "appKey": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "scopes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "storeId": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean",
+          "default": true
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^cns_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "consent.GrantConsentInput": {
+      "type": "object",
+      "required": ["major", "appKey", "scopes", "storeId"],
+      "properties": {
+        "major": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "appKey": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "scopes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "storeId": {
+          "type": "string"
+        }
+      }
+    },
+    "consent.GrantConsentOutput": {
+      "type": "object",
+      "required": ["consentId"],
+      "properties": {
+        "consentId": {
+          "type": "string"
+        }
+      }
+    },
+    "installations.Installation": {
+      "type": "object",
+      "required": ["appKey", "scopes", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
+      "properties": {
+        "appKey": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "scopes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "credentialRef": {
+          "type": "string",
+          "maxLength": 120,
+          "default": ""
+        },
+        "storeId": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string",
+          "default": "pending"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^ins_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "installations.CheckInstallationInput": {
+      "type": "object",
+      "required": ["scope", "installationId"],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "installationId": {
+          "type": "string",
+          "pattern": "^ins_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "installations.CheckInstallationOutput": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "allowed": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "installations.InstallAppInput": {
+      "type": "object",
+      "required": ["major", "appKey", "storeId"],
+      "properties": {
+        "major": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "appKey": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "credentialRef": {
+          "type": "string",
+          "maxLength": 120,
+          "default": ""
+        },
+        "storeId": {
+          "type": "string"
+        }
+      }
+    },
+    "installations.InstallAppOutput": {
+      "type": "object",
+      "required": ["installationId", "state"],
+      "properties": {
+        "installationId": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      }
+    },
+    "installations.RevokeInstallationInput": {
+      "type": "object",
+      "required": ["installationId"],
+      "properties": {
+        "installationId": {
+          "type": "string",
+          "pattern": "^ins_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "marketplace.Listing": {
+      "type": "object",
+      "required": ["appKey", "name", "publisherId", "id", "createdAt", "updatedAt"],
+      "properties": {
+        "major": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 1
+        },
+        "appKey": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shelf": {
+          "type": "string",
+          "maxLength": 16,
+          "default": "app"
+        },
+        "scopes": {
+          "type": "string",
+          "maxLength": 200,
+          "default": "sales.read"
+        },
+        "publisherId": {
+          "type": "string",
+          "pattern": "^pub_[0-9A-Za-z]{26}$"
+        },
+        "status": {
+          "type": "string",
+          "default": "draft"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^lst_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "marketplace.ListListingsInput": {
+      "type": "object",
+      "properties": {
+        "shelf": {
+          "type": "string",
+          "maxLength": 16,
+          "default": "app"
+        }
+      }
+    },
+    "marketplace.ListListingsOutput": {
+      "type": "object",
+      "required": ["listings"],
+      "properties": {
+        "listings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/schemas/marketplace.ListingView"
+          }
+        }
+      }
+    },
+    "marketplace.ListingView": {
+      "type": "object",
+      "required": ["major", "listingId", "appKey", "name", "shelf", "scopes"],
+      "properties": {
+        "major": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "listingId": {
+          "type": "string"
+        },
+        "appKey": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "shelf": {
+          "type": "string"
+        },
+        "scopes": {
+          "type": "string"
+        }
+      }
+    },
+    "marketplace.ReviewListingInput": {
+      "type": "object",
+      "required": ["status", "listingId"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "listingId": {
+          "type": "string",
+          "pattern": "^lst_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "marketplace.SubmitListingInput": {
+      "type": "object",
+      "required": ["major", "appKey", "name", "shelf", "scopes", "publisherId"],
+      "properties": {
+        "major": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "appKey": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shelf": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "scopes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "publisherId": {
+          "type": "string",
+          "pattern": "^pub_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "marketplace.SubmitListingOutput": {
+      "type": "object",
+      "required": ["listingId", "status"],
+      "properties": {
+        "listingId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "publishers.Publisher": {
+      "type": "object",
+      "required": ["name", "ownerUserId", "id", "createdAt", "updatedAt"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "ownerUserId": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean",
+          "default": false
+        },
+        "suspended": {
+          "type": "boolean",
+          "default": false
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^pub_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "publishers.SubmitPublisherInput": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "publishers.SubmitPublisherOutput": {
+      "type": "object",
+      "required": ["publisherId"],
+      "properties": {
+        "publisherId": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  },
   "migrations": [
     {
       "id": "database.0001_create_sequence_tables",
@@ -4314,6 +5548,22 @@
     {
       "id": "webhooks.0003_contract_webhooks_tenancy",
       "sha256": "177a5cb9309457feed02d0da11732c1a32dd85488fcbfb8b93ace4344eed1cec"
+    },
+    {
+      "id": "publishers.0001_create_publishers",
+      "sha256": "dc0453f439b60f4be38d3c95abb2611a63bb31c434ec0a84de59574c219fd200"
+    },
+    {
+      "id": "marketplace.0001_create_listings",
+      "sha256": "b838280d4d607ed66b09cc5c39aa1516f8d4f5c1fa1d8e6f62eeaf648c03a883"
+    },
+    {
+      "id": "consent.0001_create_consent_grants",
+      "sha256": "a0032240e23d5625c2bc5ad1f66b9ba88bfe0d302e9526e6b3fbdb1bf27a02ed"
+    },
+    {
+      "id": "installations.0001_create_installations",
+      "sha256": "c316995dd6f4d1e0062c7bf9addbf5626358fc11e1a36019a7025d422b8488cb"
     }
   ]
 }

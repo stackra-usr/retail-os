@@ -1,14 +1,15 @@
 # Retail OS handover
 
-**Repository** [stackra-usr/retail-os](https://github.com/stackra-usr/retail-os) · **Branch** `cursor/first-end-to-end-transaction-6ba0`
-· **Reviewed code** Milestone 2 on this branch, based on [2d8e7cc](https://github.com/stackra-usr/retail-os/commit/2d8e7cc)
+**Repository** [stackra-usr/retail-os](https://github.com/stackra-usr/retail-os) · **Branch** `main`
+· **Reviewed code** [1cdca76](https://github.com/stackra-usr/retail-os/commit/1cdca76) plus
+Milestone 3 on `main`
 
 **Start here.** Retail OS has two Stackra backend services. Milestone 1 added persisted staff
-access, tenant-owned tables and till enrollment rules. Milestone 2 adds the first cash transaction
-path: open a shift, scan a product, finalize a cash sale, reprint a receipt, refund, and close the
-drawer. No merchant can yet sign in against a verified live provider or install an app through this
-product. The next observable outcome is a cashier opening a shift, selling one unit, reprinting the
-issued receipt and closing the drawer on a running service.
+access. Milestone 2 added the first cash transaction path. Milestone 3 persists marketplace
+publishers, reviewed listings, store consent and installations, and denies a revoked app on the next
+check. No merchant can yet sign in against a verified live provider. The next observable outcome is
+an owner publishing a reviewed bookkeeping listing, granting `sales.read` for one store, installing
+the app, then revoking it and seeing the next check fail.
 
 ## Product direction and decisions
 
@@ -35,15 +36,15 @@ its own Runway file, package declaration, generated manifest and OpenAPI project
 
 ### POS · 29 modules
 
-| Modules                                                    | Current evidence                                                                                                                                                         | Missing for production                                                                                       |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| identity, compliance                                       | [Browser controller](services/pos/src/modules/identity/raw/auth.controller.ts), session tests with synthetic issuer, public staging/production settings and a validator  | Live ZITADEL projects, secret-store values, session revocation and retention checks                          |
-| organizations, stores, staff, access, audit                | Tenant-owned models, invitations, grants, store list/selection, owner bootstrap action and fail-closed access rules                                                      | Live IAM snapshots, non-owner RLS proof on Postgres, and verified session-to-staff binding                   |
-| devices, shifts, reconciliation                            | Device enrollment, hashed secrets, idle lock, switch, revocation, shift float, drawer movements, close and second-approver variance review                               | StaffPinService persistence, hardware binding and live drawer counts                                         |
-| catalog, pricing, promotions, tax, checkout                | Persisted products, barcode scan, checkout settings, inclusive tax arithmetic and [cash quotes](services/pos/src/modules/checkout/functions/quote-cash.function.ts) | Location-specific tax policy, promotions on the sale path and a live catalog seed          |
-| inventory, transfers, stocktakes                           | Locked stock rows, version checks, sale and refund movements, negative-stock rejection                                                                                   | Receiving, transfers and contested last-unit proof on Postgres                                              |
-| sales, payments, receipts, returns, finance                | Atomic cash-sale commit, fingerprint replay, receipt identity, refund limits and persisted payment attempts                                                             | Payment provider, fiscal receipts, reversals, reconciliation and accounting exports |
-| sync, reporting, customers, loyalty, suppliers, purchasing | Device sequence checks, net sales, marketing consent, redemption, supplier and delivery rules                                                                            | Durable sync, conflict handling, reports, customer records and purchasing workflows                          |
+| Modules                                                    | Current evidence                                                                                                                                                        | Missing for production                                                                     |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| identity, compliance                                       | [Browser controller](services/pos/src/modules/identity/raw/auth.controller.ts), session tests with synthetic issuer, public staging/production settings and a validator | Live ZITADEL projects, secret-store values, session revocation and retention checks        |
+| organizations, stores, staff, access, audit                | Tenant-owned models, invitations, grants, store list/selection, owner bootstrap action and fail-closed access rules                                                     | Live IAM snapshots, non-owner RLS proof on Postgres, and verified session-to-staff binding |
+| devices, shifts, reconciliation                            | Device enrollment, hashed secrets, idle lock, switch, revocation, shift float, drawer movements, close and second-approver variance review                              | StaffPinService persistence, hardware binding and live drawer counts                       |
+| catalog, pricing, promotions, tax, checkout                | Persisted products, barcode scan, checkout settings, inclusive tax arithmetic and [cash quotes](services/pos/src/modules/checkout/functions/quote-cash.function.ts)     | Location-specific tax policy, promotions on the sale path and a live catalog seed          |
+| inventory, transfers, stocktakes                           | Locked stock rows, version checks, sale and refund movements, negative-stock rejection                                                                                  | Receiving, transfers and contested last-unit proof on Postgres                             |
+| sales, payments, receipts, returns, finance                | Atomic cash-sale commit, fingerprint replay, receipt identity, refund limits and persisted payment attempts                                                             | Payment provider, fiscal receipts, reversals, reconciliation and accounting exports        |
+| sync, reporting, customers, loyalty, suppliers, purchasing | Device sequence checks, net sales, marketing consent, redemption, supplier and delivery rules                                                                           | Durable sync, conflict handling, reports, customer records and purchasing workflows        |
 
 The temporary root register prototype and template notes were deliberately removed in
 [d564a4c](https://github.com/stackra-usr/retail-os/commit/d564a4c). No live SQLite register remains.
@@ -52,11 +53,10 @@ Keep business logic in the service. Add device storage only with a defined sync 
 ### Integrations · 9 modules
 
 [Marketplace design](services/integrations/README.md) covers publishers, marketplace, consent,
-installations, oauth, connections, subscriptions, deliveries and extensions. The
-[policy tests](services/integrations/src/__tests__/domain.test.ts) exercise listing visibility,
-redirect matching, approval, revocation, scoped access, delivery and sandbox eligibility. These
-methods consume trusted facts. They do not verify live OAuth tokens, persist installations, execute
-vendor calls or create a sandbox.
+installations, oauth, connections, subscriptions, deliveries and extensions. Publishers and listings
+are global catalog rows. Consent grants and installations are tenant-owned. Review, consent, install,
+live check and revoke are persisted actions and queries. Policy tests still use trusted facts. Live
+OAuth tokens, vendor calls and a sandbox remain unbound.
 
 First partner scenario: a reviewed bookkeeping app requests read-only sales for one authorized
 store. An owner approves it. One committed sale generates a minimal signed event. Retry the same
@@ -92,23 +92,43 @@ bootstrap the first owner.
 
 ## Milestone 2 status
 
-Shipped on this branch, with unit evidence only:
+Shipped on `main` at [1cdca76](https://github.com/stackra-usr/retail-os/commit/1cdca76), with unit
+evidence only:
 
 - Checkout settings for AED, 500 bps inclusive tax, receipt prefix `RCP` and a 50 minor-unit
   variance threshold.
-- Tenant-owned products, stock levels, stock movements, shifts, drawer movements, sales, sale
-  lines, tenders, receipts, receipt counters, sale audits, sale outbox, payment attempts and
-  returns, with forced row policies in compiled SQL.
+- Tenant-owned products, stock levels, stock movements, shifts, drawer movements, sales, sale lines,
+  tenders, receipts, receipt counters, sale audits, sale outbox, payment attempts and returns, with
+  forced row policies in compiled SQL.
 - Actions and queries to create a product, scan a barcode, open a shift with a float, finalize a
   cash sale, reprint a receipt, refund, record and resolve a payment attempt, close a shift and
   approve a large variance.
-- Finalize locks the shift and stock rows, writes sale, lines, tender, stock, drawer, receipt,
-  audit and outbox in one unit of work, replays an identical request key and rejects a changed
-  payload. Print is evaluated after commit. Reprint keeps the issued number.
+- Finalize locks the shift and stock rows, writes sale, lines, tender, stock, drawer, receipt, audit
+  and outbox in one unit of work, replays an identical request key and rejects a changed payload.
+  Print is evaluated after commit. Reprint keeps the issued number.
 
 Not verified: `pnpm test:int` (no Docker in this environment), last-unit contests on Postgres,
 lost-response replay over HTTP, printer hardware, a live payment provider, and rollback mid-sale
 against a real database.
+
+## Milestone 3 status
+
+Shipped on `main`, with unit evidence only:
+
+- Global publishers and listings, with submit and review actions and a published-list query.
+- Tenant-owned store consent grants and installations. Consent refuses unknown scopes. A new major
+  version or added scope writes a new grant.
+- Install requires a published listing and current consent. Revocation is terminal, clears the
+  credential reference, and the live check denies the next call.
+- Device sync recovery classifies apply, replay, gap and stale stock.
+
+Not verified: live OAuth, webhook dispatch of `sale.completed`, `pnpm test:int`, the web portal,
+desktop printer/scanner/drawer hardware, and mobile secure storage. No client apps exist yet.
+
+Operations still required before a pilot: launch jurisdiction, fiscal rules, payment provider,
+supported devices, offline policy, backup restoration, secret rotation, staged rollback, and
+monitoring of identity failures, payment uncertainty, drawer variance, stock conflicts, outbox age
+and webhook dead letters.
 
 ## Next implementation sequence
 
@@ -207,10 +227,14 @@ tests: **42 passed** (35 POS, 7 integrations). `node scripts/validate-identity-s
 accepted the placeholder settings. `pnpm test:int` could not run: Testcontainers reported no working
 container runtime. Live ZITADEL was not contacted.
 
-On this Milestone 2 branch, `pnpm format`, `pnpm gen`, `pnpm gen:check`, `pnpm typecheck`,
-`pnpm test` and `pnpm lint` passed. Unit tests: **49 passed** (42 POS, 7 integrations).
-`pnpm test:int` was not run: this environment has no working container runtime. No live till,
-printer or payment provider was contacted.
+On Milestone 2, `pnpm format`, `pnpm gen`, `pnpm gen:check`, `pnpm typecheck`, `pnpm test` and
+`pnpm lint` passed. Unit tests: **49 passed** (42 POS, 7 integrations). `pnpm test:int` was not run:
+this environment has no working container runtime. No live till, printer or payment provider was
+contacted.
+
+On Milestone 3, `pnpm format`, `pnpm gen`, `pnpm gen:check`, `pnpm typecheck`, `pnpm test` and
+`pnpm lint` passed. Unit tests: **55 passed** (45 POS, 10 integrations). `pnpm test:int` was not
+run. No live OAuth provider, webhook destination or store hardware was contacted.
 
 The owner identified
 [Academorix Legacy](https://github.com/academorix/academorix-legacy/tree/c0e828e) as the production
@@ -220,16 +244,17 @@ requests, cash control, stock and refunds. The reviewed revision was not matched
 deployment. The sale-to-stock linkage described by comments remains unverified. Prove it
 independently in Retail OS.
 
-| Revision | Change                                              |
-| -------- | --------------------------------------------------- |
-| 8410e1a  | Official Stackra minimal starter                    |
-| daef0e5  | Historical local register experiment                |
-| d564a4c  | POS service replaces example and temporary register |
-| 2d55bcd  | Academorix workflow analysis                        |
-| 273d051  | Stackra browser identity boundary                   |
-| f914d65  | Two services, 38 modules and marketplace rules      |
-| 2f0cf85  | Milestone 1 staff access, tenancy and till rules    |
-| this branch | Milestone 2 cash shift, sale, receipt and refund |
+| Revision    | Change                                              |
+| ----------- | --------------------------------------------------- |
+| 8410e1a     | Official Stackra minimal starter                    |
+| daef0e5     | Historical local register experiment                |
+| d564a4c     | POS service replaces example and temporary register |
+| 2d55bcd     | Academorix workflow analysis                        |
+| 273d051     | Stackra browser identity boundary                   |
+| f914d65     | Two services, 38 modules and marketplace rules      |
+| 2f0cf85     | Milestone 1 staff access, tenancy and till rules    |
+| 1cdca76     | Milestone 2 cash shift, sale, receipt and refund    |
+| this commit | Milestone 3 marketplace consent, install and revoke |
 
 Update this handover after each milestone with the reviewed commit, tests actually run, remaining
 risks and the next observable outcome. Keep plans separate from shipped capabilities.

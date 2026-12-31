@@ -73,6 +73,7 @@
     "@stackra/contracts": "catalog:stackra",
     "@stackra/database": "catalog:stackra",
     "@stackra/entitlements": "catalog:stackra",
+    "@stackra/errors": "catalog:stackra",
     "@stackra/events": "catalog:stackra",
     "@stackra/iam": "catalog:stackra",
     "@stackra/integrations": "catalog:stackra",

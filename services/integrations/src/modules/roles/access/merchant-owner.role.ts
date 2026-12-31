@@ -1,0 +1,26 @@
+/**
+ * Stackra file contract:
+ * Purpose: Merchant owner grants for marketplace consent and installations.
+ * Boundary: permission bundle only.
+ * Runtime: isomorphic
+ * Governing contract: ADR 0208
+ */
+import { Role } from "@stackra/iam";
+import { ConsentPermissions } from "#modules/consent/access/consent.permissions";
+import { InstallationPermissions } from "#modules/installations/access/installation.permissions";
+import { ListingPermissions } from "#modules/marketplace/access/listing.permissions";
+import { PublisherPermissions } from "#modules/publishers/access/publisher.permissions";
+
+/** Merchant owner. */
+export class MerchantOwnerRole extends Role({
+  grants: [
+    PublisherPermissions.submit,
+    ListingPermissions.list,
+    ListingPermissions.submit,
+    ListingPermissions.review,
+    ConsentPermissions.grant,
+    InstallationPermissions.check,
+    InstallationPermissions.install,
+    InstallationPermissions.revoke,
+  ],
+}) {}

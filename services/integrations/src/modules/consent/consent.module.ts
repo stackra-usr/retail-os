@@ -1,0 +1,15 @@
+/**
+ * Stackra file contract:
+ * Purpose: Consent module exports.
+ * Boundary: grant persistence and reconsent rules.
+ * Runtime: isomorphic
+ * Governing contract: ADR 0294
+ */
+import { Module } from "@stackra/container";
+import { ConsentGrantRecordService } from "#modules/consent/services/consent-grant-record.service";
+import { ConsentService } from "#modules/consent/services/consent.service";
+
+/** Consent module. */
+export class ConsentModule extends Module({
+  exports: [ConsentService, ConsentGrantRecordService],
+}) {}
