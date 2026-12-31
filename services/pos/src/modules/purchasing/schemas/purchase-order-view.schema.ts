@@ -9,7 +9,7 @@ import { Int, Schema } from "@stackra/validation";
 
 /** One purchase order row. */
 export class PurchaseOrderView extends Schema {
-  /** Units ordered. */
+  /** Units requested on the purchase order. */
   @Int({ min: 1 })
   ordered!: number;
 

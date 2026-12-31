@@ -10,12 +10,12 @@
 export interface ResourceFormField {
   /** Input name posted with the form. */
   name: string;
-  /** Visible label. */
+  /** Label shown beside the input. */
   label: string;
   /** HTML input type. */
   type?: "text" | "number" | "email";
   /** Whether the field must be filled. */
   required?: boolean;
-  /** Starting value. */
+  /** Value shown before the operator types. */
   defaultValue?: string;
 }

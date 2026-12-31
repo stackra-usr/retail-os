@@ -9,7 +9,7 @@ import { Schema } from "@stackra/validation";
 
 /** One stocktake row. */
 export class StocktakeView extends Schema {
-  /** Stocktake id. */
+  /** Identifier of the stocktake being listed. */
   stocktakeId!: string;
 
   /** Store being counted. */

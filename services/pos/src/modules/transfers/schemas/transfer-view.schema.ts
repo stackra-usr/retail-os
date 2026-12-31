@@ -9,11 +9,11 @@ import { Int, Schema } from "@stackra/validation";
 
 /** One transfer row. */
 export class TransferView extends Schema {
-  /** Units moved. */
+  /** Units moved between the two stores. */
   @Int({ min: 1 })
   quantity!: number;
 
-  /** Transfer id. */
+  /** Identifier of the posted transfer. */
   transferId!: string;
 
   /** Store that sent the units. */
@@ -22,7 +22,7 @@ export class TransferView extends Schema {
   /** Store that received the units. */
   toStoreId!: string;
 
-  /** SKU moved. */
+  /** SKU whose stock was transferred. */
   sku!: string;
 
   /** `posted` after commit. */
