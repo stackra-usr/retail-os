@@ -167,10 +167,13 @@
       ],
       "dependsOn": [
         "catalog",
+        "customers",
         "devices",
         "inventory",
+        "loyalty",
         "payments",
         "pos",
+        "promotions",
         "receipts",
         "shifts",
         "stores",
@@ -432,6 +435,40 @@
       },
       "output": {
         "$ref": "#/schemas/customers.CreateCustomerOutput"
+      },
+      "refusals": ["access_denied", "customer_rejected"]
+    },
+    {
+      "key": "customers.customer.update@1",
+      "kind": "action",
+      "module": "customers",
+      "class": "UpdateCustomerMarketingAction",
+      "file": "src/modules/customers/actions/update-customer-marketing.action.ts",
+      "permission": "customers.customer.update",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "PATCH",
+        "path": "/app/customers/:customerId",
+        "derived": true
+      },
+      "tool": {
+        "name": "customers_customer_update",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/customers.UpdateCustomerMarketingInput"
+      },
+      "output": {
+        "$ref": "#/schemas/customers.UpdateCustomerMarketingOutput"
       },
       "refusals": ["access_denied", "customer_rejected"]
     },
@@ -799,6 +836,39 @@
       "refusals": ["loyalty_rejected"]
     },
     {
+      "key": "loyalty.loyalty.read@1",
+      "kind": "query",
+      "module": "loyalty",
+      "class": "ReadLoyaltyQuery",
+      "file": "src/modules/loyalty/queries/read-loyalty.query.ts",
+      "permission": "loyalty.loyalty.read",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/loyalties/read",
+        "derived": true
+      },
+      "tool": {
+        "name": "loyalty_loyalty_read",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/loyalty.ReadLoyaltyInput"
+      },
+      "output": {
+        "$ref": "#/schemas/loyalty.LoyaltyBalanceOutput"
+      },
+      "refusals": ["loyalty_rejected"]
+    },
+    {
       "key": "organizations.organization.bootstrap@1",
       "kind": "action",
       "module": "organizations",
@@ -1025,6 +1095,39 @@
         "$ref": "#/schemas/purchasing.ReceivePurchaseOrderOutput"
       },
       "refusals": ["access_denied", "purchase_rejected"]
+    },
+    {
+      "key": "purchasing.purchase.list@1",
+      "kind": "query",
+      "module": "purchasing",
+      "class": "ListPurchaseOrdersQuery",
+      "file": "src/modules/purchasing/queries/list-purchase-orders.query.ts",
+      "permission": "purchasing.purchase.list",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/purchases",
+        "derived": true
+      },
+      "tool": {
+        "name": "purchasing_purchase_list",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/purchasing.ListPurchaseOrdersInput"
+      },
+      "output": {
+        "$ref": "#/schemas/purchasing.ListPurchaseOrdersOutput"
+      },
+      "refusals": ["purchase_rejected"]
     },
     {
       "key": "receipts.receipt.reprint@1",
@@ -1287,6 +1390,40 @@
       "refusals": ["shift_rejected"]
     },
     {
+      "key": "shifts.shift.cash@1",
+      "kind": "action",
+      "module": "shifts",
+      "class": "RecordDrawerCashAction",
+      "file": "src/modules/shifts/actions/record-drawer-cash.action.ts",
+      "permission": "shifts.shift.cash",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/shifts/:shiftId/cash",
+        "derived": true
+      },
+      "tool": {
+        "name": "shifts_shift_cash",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/shifts.RecordDrawerCashInput"
+      },
+      "output": {
+        "$ref": "#/schemas/shifts.RecordDrawerCashOutput"
+      },
+      "refusals": ["shift_rejected"]
+    },
+    {
       "key": "shifts.shift.list@1",
       "kind": "query",
       "module": "shifts",
@@ -1486,6 +1623,39 @@
       },
       "output": {
         "$ref": "#/schemas/stocktakes.StartStocktakeOutput"
+      },
+      "refusals": ["stocktake_rejected"]
+    },
+    {
+      "key": "stocktakes.stocktake.list@1",
+      "kind": "query",
+      "module": "stocktakes",
+      "class": "ListStocktakesQuery",
+      "file": "src/modules/stocktakes/queries/list-stocktakes.query.ts",
+      "permission": "stocktakes.stocktake.list",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/stocktakes",
+        "derived": true
+      },
+      "tool": {
+        "name": "stocktakes_stocktake_list",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/stocktakes.ListStocktakesInput"
+      },
+      "output": {
+        "$ref": "#/schemas/stocktakes.ListStocktakesOutput"
       },
       "refusals": ["stocktake_rejected"]
     },
@@ -1777,6 +1947,39 @@
       },
       "output": {
         "$ref": "#/schemas/transfers.CreateTransferOutput"
+      },
+      "refusals": ["transfer_rejected"]
+    },
+    {
+      "key": "transfers.transfer.list@1",
+      "kind": "query",
+      "module": "transfers",
+      "class": "ListTransfersQuery",
+      "file": "src/modules/transfers/queries/list-transfers.query.ts",
+      "permission": "transfers.transfer.list",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/transfers",
+        "derived": true
+      },
+      "tool": {
+        "name": "transfers_transfer_list",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/transfers.ListTransfersInput"
+      },
+      "output": {
+        "$ref": "#/schemas/transfers.ListTransfersOutput"
       },
       "refusals": ["transfer_rejected"]
     },
@@ -3022,6 +3225,14 @@
       "file": "src/modules/customers/access/customer.permissions.ts"
     },
     {
+      "key": "customers.customer.update",
+      "risk": "L2",
+      "class": "CustomerPermissions",
+      "module": "customers",
+      "member": "update",
+      "file": "src/modules/customers/access/customer.permissions.ts"
+    },
+    {
       "key": "devices.device.enroll",
       "risk": "L2",
       "class": "DevicePermissions",
@@ -3086,6 +3297,14 @@
       "file": "src/modules/inventory/access/stock.permissions.ts"
     },
     {
+      "key": "loyalty.loyalty.read",
+      "risk": "L0",
+      "class": "LoyaltyPermissions",
+      "module": "loyalty",
+      "member": "read",
+      "file": "src/modules/loyalty/access/loyalty.permissions.ts"
+    },
+    {
       "key": "loyalty.loyalty.earn",
       "risk": "L2",
       "class": "LoyaltyPermissions",
@@ -3140,6 +3359,14 @@
       "module": "promotions",
       "member": "create",
       "file": "src/modules/promotions/access/promotion.permissions.ts"
+    },
+    {
+      "key": "purchasing.purchase.list",
+      "risk": "L0",
+      "class": "PurchasePermissions",
+      "module": "purchasing",
+      "member": "list",
+      "file": "src/modules/purchasing/access/purchase.permissions.ts"
     },
     {
       "key": "purchasing.purchase.create",
@@ -3230,6 +3457,14 @@
       "file": "src/modules/shifts/access/shift.permissions.ts"
     },
     {
+      "key": "shifts.shift.cash",
+      "risk": "L2",
+      "class": "ShiftPermissions",
+      "module": "shifts",
+      "member": "cash",
+      "file": "src/modules/shifts/access/shift.permissions.ts"
+    },
+    {
       "key": "staff.invitation.create",
       "risk": "L2",
       "class": "InvitationPermissions",
@@ -3252,6 +3487,14 @@
       "module": "staff",
       "member": "enroll",
       "file": "src/modules/staff/access/pin.permissions.ts"
+    },
+    {
+      "key": "stocktakes.stocktake.list",
+      "risk": "L0",
+      "class": "StocktakePermissions",
+      "module": "stocktakes",
+      "member": "list",
+      "file": "src/modules/stocktakes/access/stocktake.permissions.ts"
     },
     {
       "key": "stocktakes.stocktake.start",
@@ -3348,6 +3591,14 @@
       "module": "sync",
       "member": "apply",
       "file": "src/modules/sync/access/sync.permissions.ts"
+    },
+    {
+      "key": "transfers.transfer.list",
+      "risk": "L0",
+      "class": "TransferPermissions",
+      "module": "transfers",
+      "member": "list",
+      "file": "src/modules/transfers/access/transfer.permissions.ts"
     },
     {
       "key": "transfers.transfer.create",
@@ -6713,6 +6964,25 @@
             "default": 0
           },
           {
+            "name": "promotionCode",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": ""
+          },
+          {
+            "name": "discountMinor",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "number"
+            },
+            "int": true,
+            "default": 0
+          },
+          {
             "name": "storeId",
             "optional": false,
             "nullable": false,
@@ -6750,6 +7020,15 @@
           },
           {
             "name": "receiptId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": ""
+          },
+          {
+            "name": "customerId",
             "optional": false,
             "nullable": false,
             "type": {
@@ -6804,7 +7083,10 @@
         "relations": [],
         "optional": [
           "createdAt",
+          "customerId",
+          "discountMinor",
           "id",
+          "promotionCode",
           "receiptId",
           "state",
           "taxMinor",
@@ -12866,6 +13148,32 @@
         }
       }
     },
+    "customers.UpdateCustomerMarketingInput": {
+      "type": "object",
+      "required": ["marketing", "customerId"],
+      "properties": {
+        "marketing": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "customerId": {
+          "type": "string",
+          "pattern": "^cus_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "customers.UpdateCustomerMarketingOutput": {
+      "type": "object",
+      "required": ["customerId", "marketing"],
+      "properties": {
+        "customerId": {
+          "type": "string"
+        },
+        "marketing": {
+          "type": "string"
+        }
+      }
+    },
     "devices.Device": {
       "type": "object",
       "required": ["name", "secretHash", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
@@ -13385,6 +13693,16 @@
         }
       }
     },
+    "loyalty.ReadLoyaltyInput": {
+      "type": "object",
+      "required": ["customerId"],
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "pattern": "^cus_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
     "loyalty.RedeemLoyaltyInput": {
       "type": "object",
       "required": ["points", "customerId"],
@@ -13805,6 +14123,54 @@
         }
       }
     },
+    "purchasing.ListPurchaseOrdersInput": {
+      "type": "object",
+      "required": ["storeId"],
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "pattern": "^sto_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "purchasing.ListPurchaseOrdersOutput": {
+      "type": "object",
+      "required": ["orders"],
+      "properties": {
+        "orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/schemas/purchasing.PurchaseOrderView"
+          }
+        }
+      }
+    },
+    "purchasing.PurchaseOrderView": {
+      "type": "object",
+      "required": ["ordered", "received", "orderId", "supplierId", "sku", "state"],
+      "properties": {
+        "ordered": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "received": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "orderId": {
+          "type": "string"
+        },
+        "supplierId": {
+          "type": "string"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      }
+    },
     "purchasing.ReceivePurchaseOrderInput": {
       "type": "object",
       "required": ["quantity", "orderId"],
@@ -14172,6 +14538,16 @@
           "minimum": 0,
           "default": 0
         },
+        "promotionCode": {
+          "type": "string",
+          "maxLength": 32,
+          "default": ""
+        },
+        "discountMinor": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
         "storeId": {
           "type": "string",
           "pattern": "^sto_[0-9A-Za-z]{26}$"
@@ -14189,6 +14565,10 @@
           "pattern": "^usr_[0-9A-Za-z]{26}$"
         },
         "receiptId": {
+          "type": "string",
+          "default": ""
+        },
+        "customerId": {
           "type": "string",
           "default": ""
         },
@@ -14244,6 +14624,16 @@
           "minItems": 1,
           "maxItems": 100
         },
+        "promotionCode": {
+          "type": "string",
+          "maxLength": 32,
+          "default": ""
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 33,
+          "default": ""
+        },
         "storeId": {
           "type": "string",
           "pattern": "^sto_[0-9A-Za-z]{26}$"
@@ -14273,6 +14663,16 @@
         "changeMinor": {
           "type": "integer",
           "minimum": 0
+        },
+        "discountMinor": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "loyaltyPoints": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
         },
         "saleId": {
           "type": "string"
@@ -14324,6 +14724,11 @@
           "type": "integer",
           "minimum": 0
         },
+        "discountMinor": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
         "saleId": {
           "type": "string"
         },
@@ -14332,6 +14737,10 @@
         },
         "state": {
           "type": "string"
+        },
+        "customerId": {
+          "type": "string",
+          "default": ""
         }
       }
     },
@@ -14518,6 +14927,37 @@
           "type": "string"
         },
         "state": {
+          "type": "string"
+        }
+      }
+    },
+    "shifts.RecordDrawerCashInput": {
+      "type": "object",
+      "required": ["amountMinor", "kind", "shiftId"],
+      "properties": {
+        "amountMinor": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "shiftId": {
+          "type": "string",
+          "pattern": "^shf_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "shifts.RecordDrawerCashOutput": {
+      "type": "object",
+      "required": ["expectedMinor", "shiftId"],
+      "properties": {
+        "expectedMinor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shiftId": {
           "type": "string"
         }
       }
@@ -14831,6 +15271,28 @@
         }
       }
     },
+    "stocktakes.ListStocktakesInput": {
+      "type": "object",
+      "required": ["storeId"],
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "pattern": "^sto_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "stocktakes.ListStocktakesOutput": {
+      "type": "object",
+      "required": ["stocktakes"],
+      "properties": {
+        "stocktakes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/schemas/stocktakes.StocktakeView"
+          }
+        }
+      }
+    },
     "stocktakes.PostStocktakeInput": {
       "type": "object",
       "required": ["stocktakeId"],
@@ -14873,6 +15335,21 @@
       "required": ["stocktakeId"],
       "properties": {
         "stocktakeId": {
+          "type": "string"
+        }
+      }
+    },
+    "stocktakes.StocktakeView": {
+      "type": "object",
+      "required": ["stocktakeId", "storeId", "state"],
+      "properties": {
+        "stocktakeId": {
+          "type": "string"
+        },
+        "storeId": {
+          "type": "string"
+        },
+        "state": {
           "type": "string"
         }
       }
@@ -15226,6 +15703,53 @@
           "type": "string"
         }
       }
+    },
+    "transfers.ListTransfersInput": {
+      "type": "object",
+      "required": ["storeId"],
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "pattern": "^sto_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "transfers.ListTransfersOutput": {
+      "type": "object",
+      "required": ["transfers"],
+      "properties": {
+        "transfers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/schemas/transfers.TransferView"
+          }
+        }
+      }
+    },
+    "transfers.TransferView": {
+      "type": "object",
+      "required": ["quantity", "transferId", "fromStoreId", "toStoreId", "sku", "state"],
+      "properties": {
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "transferId": {
+          "type": "string"
+        },
+        "fromStoreId": {
+          "type": "string"
+        },
+        "toStoreId": {
+          "type": "string"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      }
     }
   },
   "migrations": [
@@ -15480,6 +16004,10 @@
     {
       "id": "transfers.0001_create_stock_transfers",
       "sha256": "5761b350a12680b97fa127d50925f6a7788a8985476c0794eb8bff52cf14b2fb"
+    },
+    {
+      "id": "sales.0005_add_sale_discount_fields",
+      "sha256": "e8abd98556d54bdaeca315292e2b8afe8436249ebe765484e6325eabe81aa5c1"
     }
   ]
 }

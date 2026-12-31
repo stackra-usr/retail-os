@@ -21,4 +21,6 @@ export type CashSalePlan = {
   change: number;
   /** Documents the CashSalePlan stock declaration in this file. */
   stock: { sku: string; next: number; version: number }[];
+  /** Promotion discount applied to the quoted total. */
+  discountMinor: number;
 };

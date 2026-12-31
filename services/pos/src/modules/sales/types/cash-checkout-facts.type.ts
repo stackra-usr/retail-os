@@ -30,4 +30,10 @@ export type CashCheckoutFacts = {
   stock: ReadonlyMap<string, { onHand: number; version: number }>;
   /** Documents the CashCheckoutFacts prior declaration in this file. */
   prior?: { fingerprint: string; receiptId: string } | undefined;
+  /** Promotion discount in minor units. */
+  discountMinor?: number;
+  /** Promotion code included in the fingerprint. */
+  promotionCode?: string;
+  /** Customer id included in the fingerprint. */
+  customerId?: string;
 };

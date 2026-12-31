@@ -17,6 +17,10 @@ export class SaleView extends Schema {
   @Int({ min: 0 })
   taxMinor!: number;
 
+  /** Promotion discount on the sale. */
+  @Int({ min: 0 })
+  discountMinor = 0;
+
   /** Documents the SaleView saleId declaration in this file. */
   saleId!: string;
 
@@ -25,4 +29,7 @@ export class SaleView extends Schema {
 
   /** Documents the SaleView state declaration in this file. */
   state!: string;
+
+  /** Customer attached to the sale, or empty. */
+  customerId = "";
 }

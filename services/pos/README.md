@@ -6,9 +6,11 @@ grants, store selection and till enrollment are persisted behind tenant row poli
 sign-in is still unverified.
 
 Cash checkout persists products, stock, shifts, sales, receipts, refunds and payment attempts.
-Catalog list, stock receive, customers, promotions, loyalty, suppliers, purchase orders, transfers,
-stocktakes, net sales, ledger journals and device sequence recovery are persisted actions and
-queries. Prices and tax stay on trusted catalog rows.
+A cash sale can apply an active promotion, attach a customer and earn loyalty points from the
+checkout setting `loyaltyMinorPerPoint`. Catalog list, stock receive, customers, marketing consent,
+promotions, loyalty, suppliers, purchase orders, transfers, stocktakes, drawer cash, net sales,
+ledger journals and device sequence recovery are persisted actions and queries. Prices and tax stay
+on trusted catalog rows.
 
 Run `pnpm --filter @retail-os/service-pos test` after generation. The compliance module provides
 legal hold and privacy drivers required by the starter.

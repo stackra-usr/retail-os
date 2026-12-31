@@ -32,10 +32,19 @@
   </head>
   <body>
     <h1>Retail OS Till</h1>
-    <p>Scan a barcode, take cash, and finalize against the POS API on this machine.</p>
-    <form id="scan-form">
+    <p>
+      Open a shift, scan a barcode, take cash, and finalize against the POS API on this machine.
+    </p>
+    <form id="shift-form">
       <label for="store-id">Store id</label>
       <input id="store-id" name="storeId" required autocomplete="off" />
+      <label for="device-id">Device id</label>
+      <input id="device-id" name="deviceId" required autocomplete="off" />
+      <label for="float">Opening float (minor units)</label>
+      <input id="float" name="floatMinor" type="number" min="0" required />
+      <button type="submit">Open shift</button>
+    </form>
+    <form id="scan-form">
       <label for="barcode">Barcode</label>
       <input id="barcode" name="barcode" required autocomplete="off" />
       <button type="submit">Scan</button>
@@ -57,11 +66,20 @@
     <form id="pay-form">
       <label for="shift-id">Shift id</label>
       <input id="shift-id" name="shiftId" required autocomplete="off" />
-      <label for="device-id">Device id</label>
-      <input id="device-id" name="deviceId" required autocomplete="off" />
+      <label for="promotion-code">Promotion code</label>
+      <input id="promotion-code" name="promotionCode" autocomplete="off" />
+      <label for="customer-id">Customer id</label>
+      <input id="customer-id" name="customerId" autocomplete="off" />
       <label for="tender">Cash tender (minor units)</label>
       <input id="tender" name="tenderMinor" type="number" min="0" required />
       <button type="submit">Take cash</button>
+    </form>
+    <form id="cash-form">
+      <label for="cash-kind">Drawer movement</label>
+      <input id="cash-kind" name="kind" value="cash_in" required autocomplete="off" />
+      <label for="cash-amount">Amount (minor units)</label>
+      <input id="cash-amount" name="amountMinor" type="number" min="1" required />
+      <button type="submit">Record drawer cash</button>
     </form>
     <p id="status" role="status"></p>
     <script type="module" src="./till.js"></script>

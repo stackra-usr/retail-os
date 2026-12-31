@@ -9,11 +9,15 @@ import { Action, type ActionContext, Idempotency } from "@stackra/actions";
 import { ActorKind } from "@stackra/contracts";
 import type { CheckoutConfig } from "#config/checkout.config";
 import type { ProductRecordService } from "#modules/catalog/services/product-record.service";
+import type { CustomerRecordService } from "#modules/customers/services/customer-record.service";
 import type { DeviceRecordService } from "#modules/devices/services/device-record.service";
 import type { TillSessionRecordService } from "#modules/devices/services/till-session-record.service";
 import type { StockLevelRecordService } from "#modules/inventory/services/stock-level-record.service";
 import type { StockMovementRecordService } from "#modules/inventory/services/stock-movement-record.service";
+import type { LoyaltyAccountRecordService } from "#modules/loyalty/services/loyalty-account-record.service";
 import type { TenderRecordService } from "#modules/payments/services/tender-record.service";
+import type { PromotionRecordService } from "#modules/promotions/services/promotion-record.service";
+import type { PromotionService } from "#modules/promotions/services/promotion.service";
 import { printAfterCommit } from "#modules/receipts/functions/print-after-commit.function";
 import type { ReceiptCounterRecordService } from "#modules/receipts/services/receipt-counter-record.service";
 import type { ReceiptRecordService } from "#modules/receipts/services/receipt-record.service";
@@ -57,6 +61,10 @@ export class FinalizeCashSaleAction extends Action({
     private readonly outbox: SaleOutboxRecordService,
     private readonly checkout: CashCheckoutService,
     private readonly settings: CheckoutConfig,
+    private readonly promotions: PromotionRecordService,
+    private readonly promotionRules: PromotionService,
+    private readonly customers: CustomerRecordService,
+    private readonly loyalty: LoyaltyAccountRecordService,
   ) {
     super();
   }
@@ -76,6 +84,24 @@ export class FinalizeCashSaleAction extends Action({
     const shift = await this.shifts.lockShift(input.shiftId);
     if (shift.storeId !== input.storeId || shift.deviceId !== input.deviceId) {
       throw SaleRejectedError.create();
+    }
+    const promotionCode = input.promotionCode.trim();
+    const customerId = input.customerId.trim();
+    let discountMinor = 0;
+    if (promotionCode) {
+      const promotion = await this.promotions.byCode(promotionCode);
+      if (
+        !promotion ||
+        !promotion.active ||
+        !this.promotionRules.active(promotion.startsAt, promotion.endsAt, Date.now())
+      ) {
+        throw SaleRejectedError.create();
+      }
+      discountMinor = promotion.discountMinor;
+    }
+    if (customerId) {
+      const customer = await this.customers.byId(customerId as never);
+      if (!customer) throw SaleRejectedError.create();
     }
     const prior = await this.sales.byRequestKey(ctx.idempotencyKey);
     const lines = input.lines.map((line) => ({ sku: line.sku, quantity: line.quantity }));
@@ -108,6 +134,9 @@ export class FinalizeCashSaleAction extends Action({
         requestKey: ctx.idempotencyKey,
         tenderMinor: input.tenderMinor,
         lines,
+        promotionCode,
+        customerId,
+        discountMinor,
         shift: {
           cashier: shift.cashierUserId,
           device: shift.deviceId,
@@ -135,6 +164,8 @@ export class FinalizeCashSaleAction extends Action({
         changeMinor: input.tenderMinor - prior.totalMinor,
         replayed: true,
         reprint: print.reprint || receipt.printFailed,
+        discountMinor: prior.discountMinor,
+        loyaltyPoints: 0,
       });
     }
     const sale = await this.sales.insert({
@@ -147,6 +178,9 @@ export class FinalizeCashSaleAction extends Action({
       deviceId: input.deviceId,
       cashierUserId: ctx.actor.id,
       receiptId: "",
+      customerId,
+      promotionCode,
+      discountMinor: planned.plan.discountMinor,
       state: "finalized",
     });
     for (const item of planned.plan.items) {
@@ -199,6 +233,20 @@ export class FinalizeCashSaleAction extends Action({
       printFailed: print.reprint,
     });
     await this.sales.update({ id: sale.id }, { receiptId: receipt.id });
+    let loyaltyPoints = 0;
+    if (customerId) {
+      const earned = Math.floor(planned.plan.total / this.settings.loyaltyMinorPerPoint);
+      if (earned > 0) {
+        let account = await this.loyalty.byCustomer(customerId as never);
+        if (!account) {
+          account = await this.loyalty.insert({ customerId: customerId as never, points: 0 });
+        }
+        const points = account.points + earned;
+        if (!Number.isSafeInteger(points)) throw SaleRejectedError.create();
+        await this.loyalty.update({ id: account.id }, { points });
+        loyaltyPoints = earned;
+      }
+    }
     await this.audits.insert({
       saleId: sale.id,
       actorUserId: ctx.actor.id,
@@ -217,6 +265,8 @@ export class FinalizeCashSaleAction extends Action({
       changeMinor: planned.plan.change,
       replayed: false,
       reprint: print.reprint,
+      discountMinor: planned.plan.discountMinor,
+      loyaltyPoints,
     });
   }
 }

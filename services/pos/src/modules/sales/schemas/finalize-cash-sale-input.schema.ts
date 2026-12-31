@@ -6,7 +6,7 @@
  * Governing contract: ADR 0294
  */
 import type { PublicId } from "@stackra/contracts";
-import { Int, List, Schema } from "@stackra/validation";
+import { Int, List, Schema, Str } from "@stackra/validation";
 import type { CashSaleLineInput } from "#modules/sales/schemas/cash-sale-line-input.schema";
 
 /** Finalize one cash sale. */
@@ -21,6 +21,14 @@ export class FinalizeCashSaleInput extends Schema {
     max: 100,
   })
   lines!: CashSaleLineInput[];
+
+  /** Optional promotion code applied on the server. */
+  @Str({ max: 32 })
+  promotionCode = "";
+
+  /** Optional customer attached to the sale. */
+  @Str({ max: 33 })
+  customerId = "";
 
   /** Store of the sale. */
   storeId!: PublicId<"sto">;

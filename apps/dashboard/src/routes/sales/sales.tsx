@@ -17,6 +17,7 @@ type SaleList = {
     receiptId: string;
     totalMinor: number;
     taxMinor: number;
+    discountMinor: number;
     state: string;
   }[];
 };
@@ -39,6 +40,7 @@ export function Sales() {
             sale.receiptId,
             String(sale.totalMinor),
             String(sale.taxMinor),
+            String(sale.discountMinor ?? 0),
             sale.state,
           ]),
         );
@@ -52,7 +54,7 @@ export function Sales() {
       {error ? <p role="alert">{error}</p> : null}
       <ResourceTable
         caption="Sales"
-        columns={["Sale", "Receipt", "Total", "Tax", "State"]}
+        columns={["Sale", "Receipt", "Total", "Tax", "Discount", "State"]}
         rows={rows}
         empty="No sales are posted for the selected store."
       />

@@ -1,6 +1,6 @@
 /**
  * Stackra file contract:
- * Purpose: cashier till renderer: scan a barcode, keep a basket and finalize a cash sale.
+ * Purpose: cashier till renderer: open a shift, scan a barcode, keep a basket and finalize a cash sale.
  * Boundary: talks to the local POS API only. No Node APIs.
  * Runtime: browser
  * Governing contract: ADR 0294
@@ -28,6 +28,28 @@ function renderBasket() {
     body.append(row);
   }
 }
+
+document.getElementById("shift-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const status = document.getElementById("status");
+  const response = await fetch(`${api}/app/shifts/open`, {
+    method: "POST",
+    headers: { ...tokenHeaders(), "idempotency-key": crypto.randomUUID() },
+    credentials: "include",
+    body: JSON.stringify({
+      storeId: document.getElementById("store-id").value,
+      deviceId: document.getElementById("device-id").value,
+      floatMinor: Number(document.getElementById("float").value),
+    }),
+  });
+  if (!response.ok) {
+    status.textContent = "Shift refused.";
+    return;
+  }
+  const shift = await response.json();
+  document.getElementById("shift-id").value = shift.shiftId;
+  status.textContent = `Shift ${shift.shiftId} is ${shift.state}.`;
+});
 
 document.getElementById("scan-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -68,6 +90,8 @@ document.getElementById("pay-form").addEventListener("submit", async (event) => 
       shiftId: document.getElementById("shift-id").value,
       deviceId: document.getElementById("device-id").value,
       tenderMinor: Number(document.getElementById("tender").value),
+      promotionCode: document.getElementById("promotion-code").value,
+      customerId: document.getElementById("customer-id").value,
       lines: basket.map((line) => ({ sku: line.sku, quantity: line.quantity })),
       printerOk: true,
     }),
@@ -79,5 +103,27 @@ document.getElementById("pay-form").addEventListener("submit", async (event) => 
   const sale = await response.json();
   basket.length = 0;
   renderBasket();
-  status.textContent = `Receipt ${sale.receiptNumber}. Change ${sale.changeMinor}.`;
+  status.textContent = `Receipt ${sale.receiptNumber}. Change ${sale.changeMinor}. Discount ${sale.discountMinor}.`;
+});
+
+document.getElementById("cash-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const status = document.getElementById("status");
+  const shiftId = document.getElementById("shift-id").value;
+  const response = await fetch(`${api}/app/shifts/${encodeURIComponent(shiftId)}/cash`, {
+    method: "PUT",
+    headers: { ...tokenHeaders(), "idempotency-key": crypto.randomUUID() },
+    credentials: "include",
+    body: JSON.stringify({
+      shiftId,
+      kind: document.getElementById("cash-kind").value,
+      amountMinor: Number(document.getElementById("cash-amount").value),
+    }),
+  });
+  if (!response.ok) {
+    status.textContent = "Drawer movement refused.";
+    return;
+  }
+  const drawer = await response.json();
+  status.textContent = `Drawer expected ${drawer.expectedMinor}.`;
 });

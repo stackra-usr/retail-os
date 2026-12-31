@@ -41,6 +41,8 @@ export class ListSalesQuery extends Query({
             totalMinor: row.totalMinor,
             taxMinor: row.taxMinor,
             state: row.state,
+            discountMinor: row.discountMinor,
+            customerId: row.customerId,
           }),
         ),
     });

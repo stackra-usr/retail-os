@@ -18,7 +18,7 @@ export class DrawerMovement extends Model.with(
   Timestamps,
   AppendOnly,
 ) {
-  /** `float`, `sale` or `refund`. */
+  /** `float`, `sale`, `refund`, `cash_in` or `cash_out`. */
   @Str({ max: 16 })
   kind!: string;
 

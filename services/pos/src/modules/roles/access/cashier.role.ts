@@ -34,6 +34,7 @@ export class CashierRole extends Role({
     ShiftPermissions.open,
     ShiftPermissions.close,
     ShiftPermissions.list,
+    ShiftPermissions.cash,
     SalePermissions.finalize,
     SalePermissions.list,
     SyncPermissions.apply,

@@ -234,6 +234,54 @@
         }
       }
     },
+    "/app/customers/{customerId}": {
+      "patch": {
+        "operationId": "customers_customer_update",
+        "summary": "UpdateCustomerMarketingAction",
+        "tags": ["customers"],
+        "x-stackra-action": "customers.customer.update@1",
+        "x-stackra-permission": "customers.customer.update",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["access_denied", "customer_rejected"],
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^cus_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/customers.UpdateCustomerMarketingInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/customers.UpdateCustomerMarketingOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/devices/enroll": {
       "post": {
         "operationId": "devices_device_enroll",
@@ -648,6 +696,43 @@
         }
       }
     },
+    "/app/loyalties/read": {
+      "get": {
+        "operationId": "loyalty_loyalty_read",
+        "summary": "ReadLoyaltyQuery",
+        "tags": ["loyalty"],
+        "x-stackra-action": "loyalty.loyalty.read@1",
+        "x-stackra-permission": "loyalty.loyalty.read",
+        "x-stackra-risk": "L0",
+        "x-stackra-refusals": ["loyalty_rejected"],
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^cus_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/loyalty.LoyaltyBalanceOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/organizations/bootstrap": {
       "post": {
         "operationId": "organizations_organization_bootstrap",
@@ -847,6 +932,41 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/purchasing.CreatePurchaseOrderOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      },
+      "get": {
+        "operationId": "purchasing_purchase_list",
+        "summary": "ListPurchaseOrdersQuery",
+        "tags": ["purchasing"],
+        "x-stackra-action": "purchasing.purchase.list@1",
+        "x-stackra-permission": "purchasing.purchase.list",
+        "x-stackra-risk": "L0",
+        "x-stackra-refusals": ["purchase_rejected"],
+        "parameters": [
+          {
+            "name": "storeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sto_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/purchasing.ListPurchaseOrdersOutput"
                 }
               }
             }
@@ -1211,6 +1331,54 @@
         }
       }
     },
+    "/app/shifts/{shiftId}/cash": {
+      "put": {
+        "operationId": "shifts_shift_cash",
+        "summary": "RecordDrawerCashAction",
+        "tags": ["shifts"],
+        "x-stackra-action": "shifts.shift.cash@1",
+        "x-stackra-permission": "shifts.shift.cash",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["shift_rejected"],
+        "parameters": [
+          {
+            "name": "shiftId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^shf_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/shifts.RecordDrawerCashInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/shifts.RecordDrawerCashOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/shifts": {
       "get": {
         "operationId": "shifts_shift_list",
@@ -1445,6 +1613,43 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/stocktakes.StartStocktakeOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/stocktakes": {
+      "get": {
+        "operationId": "stocktakes_stocktake_list",
+        "summary": "ListStocktakesQuery",
+        "tags": ["stocktakes"],
+        "x-stackra-action": "stocktakes.stocktake.list@1",
+        "x-stackra-permission": "stocktakes.stocktake.list",
+        "x-stackra-risk": "L0",
+        "x-stackra-refusals": ["stocktake_rejected"],
+        "parameters": [
+          {
+            "name": "storeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sto_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stocktakes.ListStocktakesOutput"
                 }
               }
             }
@@ -1760,6 +1965,41 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/transfers.CreateTransferOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      },
+      "get": {
+        "operationId": "transfers_transfer_list",
+        "summary": "ListTransfersQuery",
+        "tags": ["transfers"],
+        "x-stackra-action": "transfers.transfer.list@1",
+        "x-stackra-permission": "transfers.transfer.list",
+        "x-stackra-risk": "L0",
+        "x-stackra-refusals": ["transfer_rejected"],
+        "parameters": [
+          {
+            "name": "storeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sto_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transfers.ListTransfersOutput"
                 }
               }
             }
@@ -3091,6 +3331,32 @@
           }
         }
       },
+      "customers.UpdateCustomerMarketingInput": {
+        "type": "object",
+        "required": ["marketing", "customerId"],
+        "properties": {
+          "marketing": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "customerId": {
+            "type": "string",
+            "pattern": "^cus_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "customers.UpdateCustomerMarketingOutput": {
+        "type": "object",
+        "required": ["customerId", "marketing"],
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "marketing": {
+            "type": "string"
+          }
+        }
+      },
       "devices.Device": {
         "type": "object",
         "required": ["name", "secretHash", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
@@ -3619,6 +3885,16 @@
           }
         }
       },
+      "loyalty.ReadLoyaltyInput": {
+        "type": "object",
+        "required": ["customerId"],
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "pattern": "^cus_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
       "loyalty.RedeemLoyaltyInput": {
         "type": "object",
         "required": ["points", "customerId"],
@@ -4046,6 +4322,54 @@
           }
         }
       },
+      "purchasing.ListPurchaseOrdersInput": {
+        "type": "object",
+        "required": ["storeId"],
+        "properties": {
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "purchasing.ListPurchaseOrdersOutput": {
+        "type": "object",
+        "required": ["orders"],
+        "properties": {
+          "orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/purchasing.PurchaseOrderView"
+            }
+          }
+        }
+      },
+      "purchasing.PurchaseOrderView": {
+        "type": "object",
+        "required": ["ordered", "received", "orderId", "supplierId", "sku", "state"],
+        "properties": {
+          "ordered": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "received": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "supplierId": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
       "purchasing.ReceivePurchaseOrderInput": {
         "type": "object",
         "required": ["quantity", "orderId"],
@@ -4413,6 +4737,16 @@
             "minimum": 0,
             "default": 0
           },
+          "promotionCode": {
+            "type": "string",
+            "maxLength": 32,
+            "default": ""
+          },
+          "discountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
           "storeId": {
             "type": "string",
             "pattern": "^sto_[0-9A-Za-z]{26}$"
@@ -4430,6 +4764,10 @@
             "pattern": "^usr_[0-9A-Za-z]{26}$"
           },
           "receiptId": {
+            "type": "string",
+            "default": ""
+          },
+          "customerId": {
             "type": "string",
             "default": ""
           },
@@ -4485,6 +4823,16 @@
             "minItems": 1,
             "maxItems": 100
           },
+          "promotionCode": {
+            "type": "string",
+            "maxLength": 32,
+            "default": ""
+          },
+          "customerId": {
+            "type": "string",
+            "maxLength": 33,
+            "default": ""
+          },
           "storeId": {
             "type": "string",
             "pattern": "^sto_[0-9A-Za-z]{26}$"
@@ -4514,6 +4862,16 @@
           "changeMinor": {
             "type": "integer",
             "minimum": 0
+          },
+          "discountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "loyaltyPoints": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
           },
           "saleId": {
             "type": "string"
@@ -4565,6 +4923,11 @@
             "type": "integer",
             "minimum": 0
           },
+          "discountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
           "saleId": {
             "type": "string"
           },
@@ -4573,6 +4936,10 @@
           },
           "state": {
             "type": "string"
+          },
+          "customerId": {
+            "type": "string",
+            "default": ""
           }
         }
       },
@@ -4759,6 +5126,37 @@
             "type": "string"
           },
           "state": {
+            "type": "string"
+          }
+        }
+      },
+      "shifts.RecordDrawerCashInput": {
+        "type": "object",
+        "required": ["amountMinor", "kind", "shiftId"],
+        "properties": {
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "shiftId": {
+            "type": "string",
+            "pattern": "^shf_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "shifts.RecordDrawerCashOutput": {
+        "type": "object",
+        "required": ["expectedMinor", "shiftId"],
+        "properties": {
+          "expectedMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "shiftId": {
             "type": "string"
           }
         }
@@ -5072,6 +5470,28 @@
           }
         }
       },
+      "stocktakes.ListStocktakesInput": {
+        "type": "object",
+        "required": ["storeId"],
+        "properties": {
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "stocktakes.ListStocktakesOutput": {
+        "type": "object",
+        "required": ["stocktakes"],
+        "properties": {
+          "stocktakes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/stocktakes.StocktakeView"
+            }
+          }
+        }
+      },
       "stocktakes.PostStocktakeInput": {
         "type": "object",
         "required": ["stocktakeId"],
@@ -5114,6 +5534,21 @@
         "required": ["stocktakeId"],
         "properties": {
           "stocktakeId": {
+            "type": "string"
+          }
+        }
+      },
+      "stocktakes.StocktakeView": {
+        "type": "object",
+        "required": ["stocktakeId", "storeId", "state"],
+        "properties": {
+          "stocktakeId": {
+            "type": "string"
+          },
+          "storeId": {
+            "type": "string"
+          },
+          "state": {
             "type": "string"
           }
         }
@@ -5464,6 +5899,53 @@
         "required": ["transferId"],
         "properties": {
           "transferId": {
+            "type": "string"
+          }
+        }
+      },
+      "transfers.ListTransfersInput": {
+        "type": "object",
+        "required": ["storeId"],
+        "properties": {
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "transfers.ListTransfersOutput": {
+        "type": "object",
+        "required": ["transfers"],
+        "properties": {
+          "transfers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/transfers.TransferView"
+            }
+          }
+        }
+      },
+      "transfers.TransferView": {
+        "type": "object",
+        "required": ["quantity", "transferId", "fromStoreId", "toStoreId", "sku", "state"],
+        "properties": {
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "transferId": {
+            "type": "string"
+          },
+          "fromStoreId": {
+            "type": "string"
+          },
+          "toStoreId": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "state": {
             "type": "string"
           }
         }

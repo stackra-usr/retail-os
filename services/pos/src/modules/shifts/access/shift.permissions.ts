@@ -20,4 +20,7 @@ export class ShiftPermissions extends Permissions {
 
   /** Documents the ShiftPermissions list declaration in this file. */
   static readonly list = Permission.L0;
+
+  /** Documents the ShiftPermissions cash declaration in this file. */
+  static readonly cash = Permission.L2;
 }

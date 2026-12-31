@@ -17,9 +17,16 @@ import { Catalog } from "#src/routes/catalog/catalog";
 import { Customers } from "#src/routes/customers/customers";
 import { Home } from "#src/routes/home/home";
 import { Marketplace } from "#src/routes/marketplace/marketplace";
+import { Promotions } from "#src/routes/promotions/promotions";
+import { Purchases } from "#src/routes/purchases/purchases";
 import { Reports } from "#src/routes/reports/reports";
 import { Sales } from "#src/routes/sales/sales";
+import { Shifts } from "#src/routes/shifts/shifts";
+import { Stock } from "#src/routes/stock/stock";
+import { Stocktakes } from "#src/routes/stocktakes/stocktakes";
 import { Stores } from "#src/routes/stores/stores";
+import { Suppliers } from "#src/routes/suppliers/suppliers";
+import { Transfers } from "#src/routes/transfers/transfers";
 
 // shortcut: authored until stackra gen writes `.stackra/entry/browser.ts` and the route tree (STA-339); then delete
 // this file, and index.html with it (gen writes both).
@@ -30,8 +37,15 @@ const router = createBrowserRouter([
       { path: "/", element: <Home /> },
       { path: "/stores", element: <Stores /> },
       { path: "/catalog", element: <Catalog /> },
+      { path: "/stock", element: <Stock /> },
       { path: "/sales", element: <Sales /> },
       { path: "/customers", element: <Customers /> },
+      { path: "/promotions", element: <Promotions /> },
+      { path: "/suppliers", element: <Suppliers /> },
+      { path: "/purchases", element: <Purchases /> },
+      { path: "/transfers", element: <Transfers /> },
+      { path: "/stocktakes", element: <Stocktakes /> },
+      { path: "/shifts", element: <Shifts /> },
       { path: "/reports", element: <Reports /> },
       { path: "/marketplace", element: <Marketplace /> },
     ],

@@ -17,6 +17,14 @@ export class FinalizeCashSaleOutput extends Schema {
   @Int({ min: 0 })
   changeMinor!: number;
 
+  /** Promotion discount applied to the sale. */
+  @Int({ min: 0 })
+  discountMinor = 0;
+
+  /** Loyalty points earned by the attached customer. */
+  @Int({ min: 0 })
+  loyaltyPoints = 0;
+
   /** Documents the FinalizeCashSaleOutput saleId declaration in this file. */
   saleId!: string;
 

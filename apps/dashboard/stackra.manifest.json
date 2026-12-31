@@ -71,6 +71,16 @@
       "file": "src/routes/marketplace/marketplace.route.ts"
     },
     {
+      "key": "promotions",
+      "class": "PromotionsRoute",
+      "file": "src/routes/promotions/promotions.route.ts"
+    },
+    {
+      "key": "purchases",
+      "class": "PurchasesRoute",
+      "file": "src/routes/purchases/purchases.route.ts"
+    },
+    {
       "key": "reports",
       "class": "ReportsRoute",
       "file": "src/routes/reports/reports.route.ts"
@@ -81,9 +91,34 @@
       "file": "src/routes/sales/sales.route.ts"
     },
     {
+      "key": "shifts",
+      "class": "ShiftsRoute",
+      "file": "src/routes/shifts/shifts.route.ts"
+    },
+    {
+      "key": "stock",
+      "class": "StockRoute",
+      "file": "src/routes/stock/stock.route.ts"
+    },
+    {
+      "key": "stocktakes",
+      "class": "StocktakesRoute",
+      "file": "src/routes/stocktakes/stocktakes.route.ts"
+    },
+    {
       "key": "stores",
       "class": "StoresRoute",
       "file": "src/routes/stores/stores.route.ts"
+    },
+    {
+      "key": "suppliers",
+      "class": "SuppliersRoute",
+      "file": "src/routes/suppliers/suppliers.route.ts"
+    },
+    {
+      "key": "transfers",
+      "class": "TransfersRoute",
+      "file": "src/routes/transfers/transfers.route.ts"
     }
   ],
   "schemas": {}
