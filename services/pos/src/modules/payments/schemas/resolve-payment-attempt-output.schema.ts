@@ -7,9 +7,11 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Resolved attempt. */
+/** Documents the ResolvePaymentAttemptOutput declaration in this file. */
 export class ResolvePaymentAttemptOutput extends Schema {
+  /** Documents the ResolvePaymentAttemptOutput attemptId declaration in this file. */
   attemptId!: string;
 
+  /** Documents the ResolvePaymentAttemptOutput state declaration in this file. */
   state!: string;
 }

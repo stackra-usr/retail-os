@@ -31,6 +31,7 @@ export class ScanProductQuery extends Query({
     super();
   }
 
+  /** Documents the ScanProductQuery handle declaration in this file. */
   async handle(input: ScanProductInput, ctx: QueryContext): Promise<ScanProductOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw ProductRejectedError.create();
     await this.access.requireStore(ctx.actor, input.storeId);

@@ -28,6 +28,7 @@ export class SubmitListingAction extends Action({
     super();
   }
 
+  /** Documents the SubmitListingAction handle declaration in this file. */
   async handle(input: SubmitListingInput, ctx: ActionContext): Promise<SubmitListingOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw ListingRejectedError.create();
     const publisher = await this.publishers.findOne({ id: input.publisherId });

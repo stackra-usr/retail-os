@@ -13,7 +13,7 @@ import { Int, Str } from "@stackra/validation";
 @Index(["appKey", "major"], { unique: true })
 @Index(["status", "shelf"])
 export class Listing extends Model.global(HasPublicId("lst"), Timestamps) {
-  /** Major version. */
+  /** Documents the Listing major declaration in this file. */
   @Int({ min: 0 })
   major = 1;
 
@@ -21,7 +21,7 @@ export class Listing extends Model.global(HasPublicId("lst"), Timestamps) {
   @Str({ max: 64 })
   appKey!: string;
 
-  /** Display name. */
+  /** Documents the Listing name declaration in this file. */
   @Str({ max: 120 })
   name!: string;
 

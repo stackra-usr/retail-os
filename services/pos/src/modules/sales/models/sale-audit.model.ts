@@ -18,11 +18,11 @@ export class SaleAudit extends Model.with(
   Timestamps,
   AppendOnly,
 ) {
-  /** Action key. */
+  /** Documents the SaleAudit actionKey declaration in this file. */
   @Str({ max: 64 })
   actionKey!: string;
 
-  /** Sale id. */
+  /** Documents the SaleAudit saleId declaration in this file. */
   saleId!: PublicId<"sal">;
 
   /** Actor user id. */

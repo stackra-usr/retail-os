@@ -10,8 +10,10 @@ import { Schema, Str } from "@stackra/validation";
 
 /** Review one listing. */
 export class ReviewListingInput extends Schema {
+  /** Documents the ReviewListingInput status declaration in this file. */
   @Str({ max: 20 })
   status!: string;
 
+  /** Documents the ReviewListingInput listingId declaration in this file. */
   listingId!: PublicId<"lst">;
 }

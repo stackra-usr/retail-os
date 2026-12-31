@@ -12,8 +12,8 @@ by provider attempt ID.
 
 ## Implementation status
 
-The modules below have initial domain rules. Rules alone grant no access and persist no
-transactions. The identity adapter still requires a configured provider. Use the
+The modules below persist staff access, cash checkout, stock operations and marketplace consent. The
+identity adapter still requires a configured provider. Use the
 [staff release checks](pos/identity.md) before exposing business actions.
 
 | Stage       | POS modules                                                       | Next integration                                                                      |
@@ -23,7 +23,7 @@ transactions. The identity adapter still requires a configured provider. Use the
 | Basket      | catalog, pricing, promotions, tax, checkout                       | Resolve barcode, apply eligible offers and quote authoritative prices                 |
 | Stock       | inventory, transfers, stocktakes                                  | Lock variants, append movements and reconcile counts                                  |
 | Transaction | sales, payments, receipts, returns, finance                       | Post cash sales atomically, reconcile card attempts and preserve refund history       |
-| Operations  | sync, reporting, customers, loyalty, suppliers, purchasing        | Persist offline replay keys, read models, consent, balances and purchase orders       |
+| Operations  | sync, reporting, customers, loyalty, suppliers, purchasing        | Device cursors, net sales, customer consent, loyalty balances and purchase orders     |
 
 See the [marketplace service](integrations/README.md) for publishing, merchant connection flows and
 permission checks. A first partner should receive read-only sale events for one authorized store.

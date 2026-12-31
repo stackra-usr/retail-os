@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 import type { CredentialRef } from "@stackra/integrations/contracts";
+/** Documents the ConnectionService declaration in this file. */
 export class ConnectionService extends Service {
+  /** Documents the ConnectionService reference declaration in this file. */
   reference(
     connection: {
       organization: string;

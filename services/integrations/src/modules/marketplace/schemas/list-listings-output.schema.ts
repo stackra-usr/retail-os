@@ -8,7 +8,8 @@
 import { Schema } from "@stackra/validation";
 import type { ListingView } from "#modules/marketplace/schemas/listing-view.schema";
 
-/** Published listings. */
+/** Documents the ListListingsOutput declaration in this file. */
 export class ListListingsOutput extends Schema {
+  /** Documents the ListListingsOutput listings declaration in this file. */
   listings!: ListingView[];
 }

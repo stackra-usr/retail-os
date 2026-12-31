@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the SupplierService declaration in this file. */
 export class SupplierService extends Service {
+  /** Documents the SupplierService canOrder declaration in this file. */
   canOrder(
     organization: string,
     supplier: { organization: string; status: "pending" | "approved" | "blocked" },

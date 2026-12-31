@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates drawer movements. */
 export class CreateDrawerMovementsMigration extends Migration {
+  /** Documents the CreateDrawerMovementsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("drawer_movements", (t: Blueprint) => {
       t.hasPublicId("drm");

@@ -6,6 +6,15 @@
       "runtimeExecutable": "sh",
       "runtimeArgs": ["-c", "exec pnpm run dev"],
       "port": 4000
+    },
+    {
+      "name": "handbook",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "pnpm turbo run build --output-logs=errors-only --filter=@retail-os/handbook^... && exec pnpm --filter @retail-os/handbook run dev"
+      ],
+      "port": 3334
     }
   ]
 }

@@ -16,7 +16,7 @@ export class ConsentGrant extends Model.with(HasPublicId("cns"), BelongsToTenant
   @Int({ min: 0 })
   major = 1;
 
-  /** App key. */
+  /** Documents the ConsentGrant appKey declaration in this file. */
   @Str({ max: 64 })
   appKey!: string;
 

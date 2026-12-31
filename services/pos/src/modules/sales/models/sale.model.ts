@@ -30,6 +30,14 @@ export class Sale extends Model.with(HasPublicId("sal"), BelongsToTenant, Timest
   @Int({ min: 0 })
   taxMinor = 0;
 
+  /** Promotion code applied to the sale, or empty. */
+  @Str({ max: 32 })
+  promotionCode = "";
+
+  /** Promotion discount in minor units. */
+  @Int({ min: 0 })
+  discountMinor = 0;
+
   /** Store of the sale. */
   storeId!: PublicId<"sto">;
 
@@ -44,6 +52,9 @@ export class Sale extends Model.with(HasPublicId("sal"), BelongsToTenant, Timest
 
   /** Issued receipt id. */
   receiptId = "";
+
+  /** Customer attached to the sale, or empty. */
+  customerId = "";
 
   /** `finalized` after commit. */
   state = "finalized";

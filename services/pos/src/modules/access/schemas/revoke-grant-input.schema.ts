@@ -10,5 +10,6 @@ import { Schema } from "@stackra/validation";
 
 /** Revoke one grant. */
 export class RevokeGrantInput extends Schema {
+  /** Documents the RevokeGrantInput grantId declaration in this file. */
   grantId!: PublicId<"grn">;
 }

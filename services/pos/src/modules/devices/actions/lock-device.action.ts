@@ -26,6 +26,7 @@ export class LockDeviceAction extends Action({
     super();
   }
 
+  /** Documents the LockDeviceAction handle declaration in this file. */
   async handle(input: DeviceIdInput, ctx: ActionContext): Promise<DeviceStateOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw DeviceRejectedError.create();
     const device = await this.devices.findOneOrFail({ id: input.deviceId });

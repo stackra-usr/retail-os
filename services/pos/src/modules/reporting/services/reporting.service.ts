@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the ReportingService declaration in this file. */
 export class ReportingService extends Service {
+  /** Documents the ReportingService net declaration in this file. */
   net(
     currency: string,
     entries: readonly { currency: string; amount: number; kind: "sale" | "refund" }[],

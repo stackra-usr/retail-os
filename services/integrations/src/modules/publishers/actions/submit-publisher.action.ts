@@ -26,6 +26,7 @@ export class SubmitPublisherAction extends Action({
     super();
   }
 
+  /** Documents the SubmitPublisherAction handle declaration in this file. */
   async handle(input: SubmitPublisherInput, ctx: ActionContext): Promise<SubmitPublisherOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw PublisherRejectedError.create();
     if (!this.rules.canSubmit(ctx.actor.id, ctx.actor.id, true, false)) {

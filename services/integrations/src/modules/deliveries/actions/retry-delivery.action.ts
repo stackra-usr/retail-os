@@ -28,6 +28,7 @@ export class RetryDeliveryAction extends Action({
     super();
   }
 
+  /** Documents the RetryDeliveryAction handle declaration in this file. */
   async handle(input: RetryDeliveryInput, ctx: ActionContext): Promise<RecordDeliveryOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw DeliveryRejectedError.create();
     const delivery = await this.deliveries.byEventId(input.eventId);

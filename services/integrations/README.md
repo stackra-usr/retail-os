@@ -4,9 +4,10 @@ The integrations service owns how external software connects to Retail OS. It co
 events and calls authorized POS APIs. A provider outage must never prevent a cash transaction from
 committing.
 
-This is a Stackra service scaffold. The rules below operate on trusted server facts. No third-party
-installation, token exchange or webhook dispatch is active. The marketplace UI and publisher portal
-are pending.
+Publishers, reviewed listings, store consent, installations, live checks, revocation and webhook
+delivery retries are persisted. Credential references can be bound to an active installation.
+Installations can be listed. Live OAuth token exchange and vendor calls remain unbound. The merchant
+dashboard lists published apps and installations.
 
 ## Merchant experience
 

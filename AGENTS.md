@@ -13,9 +13,8 @@ Governing contract: Stackra ADR 0294 (as amended by programming model v3.1)
 Read [HANDOVER.md](HANDOVER.md) for the current architecture, verification record and next
 milestone.
 
-A [Stackra](https://docs.stackra.figentra.com) app: two services, and no web console yet (Stackra
-will serve the console from a published shell in a later version). It is yours: rename, replace or
-delete anything here.
+A [Stackra](https://docs.stackra.figentra.com) app: two services and four client members. It is
+yours: rename, replace or delete anything here.
 
 ## Where things are
 
@@ -23,6 +22,10 @@ delete anything here.
 | -------------------------- | ------------------------------------------------------------------------ |
 | `services/pos`             | Retail operations and staff access                                       |
 | `services/integrations`    | Marketplace, consent, connections and webhook delivery                   |
+| `apps/dashboard`           | Merchant dashboard                                                       |
+| `apps/till`                | Cashier till                                                             |
+| `apps/staff`               | Staff mobile app                                                         |
+| `apps/handbook`            | Product handbook                                                         |
 | `runway.yaml`              | the app's name, product key, dev ports and how it ships, with defaults   |
 | `pnpm-workspace.yaml`      | the members and the catalogs: every version is pinned there              |
 | `mise.toml`                | the toolchain: node, pnpm and the tools the hooks and the gate run       |

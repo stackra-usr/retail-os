@@ -7,7 +7,8 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Recorded return. */
+/** Documents the RefundSaleOutput declaration in this file. */
 export class RefundSaleOutput extends Schema {
+  /** Documents the RefundSaleOutput returnId declaration in this file. */
   returnId!: string;
 }

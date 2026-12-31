@@ -32,6 +32,7 @@ export class OpenShiftAction extends Action({
     super();
   }
 
+  /** Documents the OpenShiftAction handle declaration in this file. */
   async handle(input: OpenShiftInput, ctx: ActionContext): Promise<OpenShiftOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw ShiftRejectedError.create();
     await this.access.requireStore(ctx.actor, input.storeId);

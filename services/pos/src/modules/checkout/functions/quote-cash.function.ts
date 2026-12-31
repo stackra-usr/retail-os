@@ -2,9 +2,10 @@
  * Stackra file contract:
  * Purpose: calculate a cash receipt in integer minor units from trusted catalog rows.
  * Boundary: single currency and tax-inclusive prices. The caller commits stock atomically.
- * Runtime: worker, node
+ * Runtime: worker
  * Governing contract: ADR 0294
  */
+/** Documents the quoteCash declaration in this file. */
 export function quoteCash(
   lines: readonly { sku: string; quantity: number }[],
   tender: number,

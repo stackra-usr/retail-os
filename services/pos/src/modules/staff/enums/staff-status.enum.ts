@@ -9,8 +9,11 @@ import { Enum } from "@stackra/contracts";
 
 /** Staff membership status. */
 export const StaffStatus = Enum.of({
+  /** Documents the StaffStatus Active declaration in this file. */
   Active: "active",
+  /** Documents the StaffStatus Disabled declaration in this file. */
   Disabled: "disabled",
 });
 
+/** Documents the StaffStatus declaration in this file. */
 export type StaffStatus = Enum.Value<typeof StaffStatus>;

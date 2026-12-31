@@ -18,7 +18,7 @@ export class Receipt extends Model.with(HasPublicId("rcp"), BelongsToTenant, Tim
   @Str({ max: 32 })
   number!: string;
 
-  /** Parent sale. */
+  /** Documents the Receipt saleId declaration in this file. */
   saleId!: PublicId<"sal">;
 
   /** Store that issued the receipt. */

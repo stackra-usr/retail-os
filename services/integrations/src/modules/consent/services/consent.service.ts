@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the ConsentService declaration in this file. */
 export class ConsentService extends Service {
+  /** Documents the ConsentService decide declaration in this file. */
   decide(
     release: { app: string; major: number; scopes: readonly string[] },
     allowed: readonly string[],

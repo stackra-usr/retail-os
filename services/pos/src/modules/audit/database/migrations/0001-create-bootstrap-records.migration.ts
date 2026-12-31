@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates bootstrap records. */
 export class CreateBootstrapRecordsMigration extends Migration {
+  /** Documents the CreateBootstrapRecordsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("bootstrap_records", (t: Blueprint) => {
       t.hasPublicId("bts");

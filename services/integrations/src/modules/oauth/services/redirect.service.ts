@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the RedirectService declaration in this file. */
 export class RedirectService extends Service {
+  /** Documents the RedirectService registered declaration in this file. */
   registered(uri: string, approved: readonly string[]): boolean {
     if (!approved.includes(uri) || uri.includes("#")) return false;
     try {

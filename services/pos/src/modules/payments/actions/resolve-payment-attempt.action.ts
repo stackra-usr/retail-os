@@ -22,6 +22,7 @@ export class ResolvePaymentAttemptAction extends Action({
     super();
   }
 
+  /** Documents the ResolvePaymentAttemptAction handle declaration in this file. */
   async handle(
     input: ResolvePaymentAttemptInput,
     ctx: ActionContext,

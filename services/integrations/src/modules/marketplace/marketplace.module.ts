@@ -9,7 +9,7 @@ import { Module } from "@stackra/container";
 import { ListingRecordService } from "#modules/marketplace/services/listing-record.service";
 import { ListingService } from "#modules/marketplace/services/listing.service";
 
-/** Marketplace module. */
+/** Documents the MarketplaceModule declaration in this file. */
 export class MarketplaceModule extends Module({
   exports: [ListingService, ListingRecordService],
 }) {}

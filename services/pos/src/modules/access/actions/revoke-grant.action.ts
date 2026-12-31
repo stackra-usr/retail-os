@@ -23,6 +23,7 @@ export class RevokeGrantAction extends Action({
     super();
   }
 
+  /** Documents the RevokeGrantAction handle declaration in this file. */
   async handle(input: RevokeGrantInput, ctx: ActionContext): Promise<RevokeGrantOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw AccessDeniedError.create();
     const ownerGrants = await this.grants.activeFor(ctx.actor.id);

@@ -9,7 +9,7 @@ import { Module } from "@stackra/container";
 import { ReturnService } from "#modules/returns/services/return.service";
 import { SaleReturnRecordService } from "#modules/returns/services/sale-return-record.service";
 
-/** Returns module. */
+/** Documents the ReturnsModule declaration in this file. */
 export class ReturnsModule extends Module({
   exports: [ReturnService, SaleReturnRecordService],
 }) {}

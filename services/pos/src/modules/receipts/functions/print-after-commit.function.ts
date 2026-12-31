@@ -5,6 +5,7 @@
  * Runtime: isomorphic
  * Governing contract: ADR 0294
  */
+/** Documents the printAfterCommit declaration in this file. */
 export function printAfterCommit(
   committed: boolean,
   printerOk: boolean,

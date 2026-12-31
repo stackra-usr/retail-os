@@ -7,11 +7,14 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Recorded delivery. */
+/** Documents the RecordDeliveryOutput declaration in this file. */
 export class RecordDeliveryOutput extends Schema {
+  /** Documents the RecordDeliveryOutput deliveryId declaration in this file. */
   deliveryId!: string;
 
+  /** Documents the RecordDeliveryOutput eventId declaration in this file. */
   eventId!: string;
 
+  /** Documents the RecordDeliveryOutput state declaration in this file. */
   state!: string;
 }

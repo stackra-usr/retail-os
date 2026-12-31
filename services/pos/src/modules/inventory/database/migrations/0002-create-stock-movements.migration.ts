@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates stock movements. */
 export class CreateStockMovementsMigration extends Migration {
+  /** Documents the CreateStockMovementsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("stock_movements", (t: Blueprint) => {
       t.hasPublicId("smv");

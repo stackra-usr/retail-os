@@ -13,7 +13,7 @@ import { SaleOutboxRecordService } from "#modules/sales/services/sale-outbox-rec
 import { SaleRecordService } from "#modules/sales/services/sale-record.service";
 import { SaleService } from "#modules/sales/services/sale.service";
 
-/** Sales module. */
+/** Documents the SalesModule declaration in this file. */
 export class SalesModule extends Module({
   exports: [
     SaleService,

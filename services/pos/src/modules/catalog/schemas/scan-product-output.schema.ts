@@ -7,18 +7,23 @@
  */
 import { Int, Schema } from "@stackra/validation";
 
-/** Scanned product. */
+/** Documents the ScanProductOutput declaration in this file. */
 export class ScanProductOutput extends Schema {
+  /** Documents the ScanProductOutput priceMinor declaration in this file. */
   @Int({ min: 0 })
   priceMinor!: number;
 
+  /** Documents the ScanProductOutput taxMinor declaration in this file. */
   @Int({ min: 0 })
   taxMinor!: number;
 
+  /** Documents the ScanProductOutput onHand declaration in this file. */
   @Int({ min: 0 })
   onHand!: number;
 
+  /** Documents the ScanProductOutput sku declaration in this file. */
   sku!: string;
 
+  /** Documents the ScanProductOutput name declaration in this file. */
   name!: string;
 }

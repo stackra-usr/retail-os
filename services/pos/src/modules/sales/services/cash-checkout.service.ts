@@ -36,6 +36,8 @@ export class CashCheckoutService extends Service {
       deviceId: facts.deviceId,
       lines: facts.lines,
       tenderMinor: facts.tenderMinor,
+      promotionCode: facts.promotionCode ?? "",
+      customerId: facts.customerId ?? "",
     });
     const retry = this.sales.onRetry(fingerprint, facts.prior);
     if (retry === "replay" && facts.prior)
@@ -44,7 +46,7 @@ export class CashCheckoutService extends Service {
     if (!this.shifts.canTakePayment(facts.shift, facts.cashierUserId, facts.deviceId)) {
       throw new Error("shift_closed");
     }
-    const quote = quoteCash(facts.lines, facts.tenderMinor, (sku) => {
+    const quote = quoteCash(facts.lines, Number.MAX_SAFE_INTEGER, (sku) => {
       const product = facts.products.get(sku);
       const stock = facts.stock.get(sku);
       if (!product?.active || !stock) return undefined;
@@ -58,6 +60,15 @@ export class CashCheckoutService extends Service {
       tax += lineTax;
       return { ...item, tax: lineTax };
     });
+    const discountMinor = facts.discountMinor ?? 0;
+    if (!Number.isSafeInteger(discountMinor) || discountMinor < 0 || discountMinor > quote.total) {
+      throw new Error("invalid_discount");
+    }
+    const total = quote.total - discountMinor;
+    if (facts.tenderMinor < total) throw new Error("invalid_tender");
+    if (quote.total > 0 && discountMinor > 0) {
+      tax = Number((BigInt(tax) * BigInt(total)) / BigInt(quote.total));
+    }
     const stock = [...quote.items]
       .toSorted((a, b) => a.sku.localeCompare(b.sku))
       .map((item) => {
@@ -74,11 +85,12 @@ export class CashCheckoutService extends Service {
       plan: {
         fingerprint,
         items,
-        total: quote.total,
+        total,
         tax,
-        tender: quote.tender,
-        change: quote.change,
+        tender: facts.tenderMinor,
+        change: facts.tenderMinor - total,
         stock,
+        discountMinor,
       },
     };
   }

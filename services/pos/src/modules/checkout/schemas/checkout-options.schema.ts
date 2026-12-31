@@ -31,4 +31,8 @@ export class CheckoutOptions extends Schema {
   /** Launch jurisdiction whose inclusive half-up rounding this service uses. */
   @Str({ max: 8 })
   jurisdiction = "AE";
+
+  /** Minor units of sale total that earn one loyalty point. */
+  @Int({ min: 1 })
+  loyaltyMinorPerPoint = 100;
 }

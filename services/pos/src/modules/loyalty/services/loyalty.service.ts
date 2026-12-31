@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the LoyaltyService declaration in this file. */
 export class LoyaltyService extends Service {
+  /** Documents the LoyaltyService redeem declaration in this file. */
   redeem(available: number, points: number): number {
     if (
       !Number.isSafeInteger(available) ||

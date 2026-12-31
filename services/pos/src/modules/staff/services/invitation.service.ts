@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the InvitationService declaration in this file. */
 export class InvitationService extends Service {
+  /** Documents the InvitationService canAccept declaration in this file. */
   canAccept(
     invite: { recipient: string; expiresAt: number; status: "pending" | "used" | "revoked" },
     verifiedEmail: string,

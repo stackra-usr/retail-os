@@ -7,6 +7,7 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the InstallationService declaration in this file. */
 export class InstallationService extends Service {
   /** Revocation is terminal. A new install needs a new grant and ID. */
   transition(
@@ -29,6 +30,7 @@ export class InstallationService extends Service {
     return "active";
   }
 
+  /** Documents the InstallationService allows declaration in this file. */
   allows(
     installation: {
       id: string;

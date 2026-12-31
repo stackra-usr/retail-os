@@ -31,6 +31,7 @@ export class AcceptInvitationAction extends Action({
     super();
   }
 
+  /** Documents the AcceptInvitationAction handle declaration in this file. */
   async handle(input: AcceptInvitationInput, ctx: ActionContext): Promise<AcceptInvitationOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw InvitationRejectedError.create();
     const invitation = await this.invitations.lockByTokenHash(sha256Hex(input.token));

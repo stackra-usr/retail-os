@@ -7,8 +7,9 @@
  */
 import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database";
 
-/** Creates invitations. */
+/** Documents the CreateInvitationsMigration declaration in this file. */
 export class CreateInvitationsMigration extends Migration {
+  /** Documents the CreateInvitationsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("invitations", (t: Blueprint) => {
       t.hasPublicId("inv");

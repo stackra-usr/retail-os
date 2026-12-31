@@ -25,15 +25,15 @@ export class CreateProductInput extends Schema {
   @Int({ min: 0 })
   onHand!: number;
 
-  /** SKU. */
+  /** Documents the CreateProductInput sku declaration in this file. */
   @Str({ max: 64 })
   sku!: string;
 
-  /** Exact barcode. */
+  /** Documents the CreateProductInput barcode declaration in this file. */
   @Str({ max: 64 })
   barcode!: string;
 
-  /** Display name. */
+  /** Documents the CreateProductInput name declaration in this file. */
   @Str({ max: 120 })
   name!: string;
 

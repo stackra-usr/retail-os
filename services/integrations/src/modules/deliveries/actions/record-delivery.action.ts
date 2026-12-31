@@ -29,6 +29,7 @@ export class RecordDeliveryAction extends Action({
     super();
   }
 
+  /** Documents the RecordDeliveryAction handle declaration in this file. */
   async handle(input: RecordDeliveryInput, ctx: ActionContext): Promise<RecordDeliveryOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw DeliveryRejectedError.create();
     const existing = await this.deliveries.byEventId(input.eventId);

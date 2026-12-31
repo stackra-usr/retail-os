@@ -7,9 +7,11 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** Recorded attempt. */
+/** Documents the RecordPaymentAttemptOutput declaration in this file. */
 export class RecordPaymentAttemptOutput extends Schema {
+  /** Documents the RecordPaymentAttemptOutput attemptId declaration in this file. */
   attemptId!: string;
 
+  /** Documents the RecordPaymentAttemptOutput state declaration in this file. */
   state!: string;
 }

@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "@stackra/testing";
+import { parseIdentitySettings } from "#modules/identity/functions/parse-identity-settings.function";
 import { validateIdentitySettings } from "#modules/identity/functions/validate-identity-settings.function";
 import { validateIdentitySettingsPair } from "#modules/identity/functions/validate-identity-settings-pair.function";
 import type { IdentitySettings } from "#modules/identity/types/identity-settings.type";
@@ -16,28 +17,28 @@ import type { IdentitySettings } from "#modules/identity/types/identity-settings
 const identityDir = join(dirname(fileURLToPath(import.meta.url)), "../../../../../identity");
 
 function load(name: string): IdentitySettings {
-  return JSON.parse(readFileSync(join(identityDir, name), "utf8")) as IdentitySettings;
+  return parseIdentitySettings(readFileSync(join(identityDir, name), "utf8"));
 }
 
 describe("hosted identity settings", () => {
   it("accepts the committed staging and production placeholders", () => {
-    const staging = load("staging.settings.json");
-    const production = load("production.settings.json");
+    const staging = load("staging.settings.yaml");
+    const production = load("production.settings.yaml");
     expect(validateIdentitySettingsPair(staging, production, { allowPlaceholders: true })).toEqual(
       [],
     );
   });
 
   it("rejects leftover placeholders when completeness is required", () => {
-    const staging = load("staging.settings.json");
+    const staging = load("staging.settings.yaml");
     expect(validateIdentitySettings(staging).some((error) => error.includes("placeholders"))).toBe(
       true,
     );
   });
 
   it("rejects shared projects, open registration and secret values", () => {
-    const staging = load("staging.settings.json");
-    const production = { ...load("production.settings.json"), issuer: staging.issuer };
+    const staging = load("staging.settings.yaml");
+    const production = { ...load("production.settings.yaml"), issuer: staging.issuer };
     expect(
       validateIdentitySettingsPair(staging, production, { allowPlaceholders: true }),
     ).toContain("staging and production issuers must differ");

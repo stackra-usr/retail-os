@@ -13,13 +13,13 @@ import { Str } from "@stackra/validation";
 /** One sale outbox event. */
 @Index(["saleId"], { unique: true })
 export class SaleOutbox extends Model.with(HasPublicId("sox"), BelongsToTenant, Timestamps) {
-  /** Event name. */
+  /** Documents the SaleOutbox eventName declaration in this file. */
   @Str({ max: 64 })
   eventName = "sale.completed";
 
-  /** Sale id. */
+  /** Documents the SaleOutbox saleId declaration in this file. */
   saleId!: PublicId<"sal">;
 
-  /** Store id. */
+  /** Documents the SaleOutbox storeId declaration in this file. */
   storeId!: PublicId<"sto">;
 }

@@ -26,6 +26,7 @@ export class CreateStoreAction extends Action({
     super();
   }
 
+  /** Documents the CreateStoreAction handle declaration in this file. */
   async handle(input: CreateStoreInput, ctx: ActionContext): Promise<CreateStoreOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw AccessDeniedError.create();
     const member = await this.staff.byUser(ctx.actor.id);

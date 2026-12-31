@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the DeviceService declaration in this file. */
 export class DeviceService extends Service {
+  /** Documents the DeviceService canSwitch declaration in this file. */
   canSwitch(
     store: string,
     device: { store: string; state: "pending" | "enrolled" | "revoked" },

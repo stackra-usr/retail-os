@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the PromotionService declaration in this file. */
 export class PromotionService extends Service {
+  /** Documents the PromotionService active declaration in this file. */
   active(start: number, end: number, now: number): boolean {
     return [start, end, now].every(Number.isSafeInteger) && start <= now && now < end;
   }

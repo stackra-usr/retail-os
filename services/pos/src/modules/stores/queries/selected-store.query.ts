@@ -27,6 +27,7 @@ export class SelectedStoreQuery extends Query({
     super();
   }
 
+  /** Documents the SelectedStoreQuery handle declaration in this file. */
   async handle(_input: SelectedStoreInput, ctx: QueryContext): Promise<SelectedStoreOutput> {
     if (ctx.actor.kind !== ActorKind.User) return SelectedStoreOutput.create({ store: null });
     const selection = await this.selections.byUser(ctx.actor.id);

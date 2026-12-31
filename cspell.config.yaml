@@ -70,11 +70,13 @@ words:
   - gitleaks
   - heroui
   - idempotency
+  - katex
   - knip
   - lefthook
   - maestro
   - mikro
   - mikroorm
+  - modelcontextprotocol
   - mise
   - monorepo
   - oxc
@@ -115,12 +117,15 @@ words:
   - cyclonedx
   - deployable
   - docblocks
+  - domutils
   - encoredev
   - esac
   - esbuild
   - fflate
   - figentra
   - frontmatter
+  - fumadocs
+  - gearshape
   - getenv
   - gorhom
   - hsts
@@ -129,6 +134,7 @@ words:
   - isbot
   - jsdom
   - keystyle
+  - keytar
   - lhci
   - libxmljs
   - llms
@@ -136,12 +142,14 @@ words:
   - mapfile
   - mcpjson
   - mediaday
+  - metatags
   - minimatch
   - mmkv
   - modeline
   - netrc
   - nobypassrls
   - nologin
+  - nsis
   - nspname
   - oneline
   - opencode
@@ -157,6 +165,8 @@ words:
   - pnpmfile
   - posthog
   - precaching
+  - prerender
+  - prerendered
   - procinfo
   - protobufjs
   - provenanced
@@ -165,13 +175,16 @@ words:
   - regclass
   - relforcerowsecurity
   - relrowsecurity
+  - retailos
   - retryable
   - rolname
   - sbdchd
   - sbom
   - sentryclirc
+  - shippingbox
   - smol
   - startswith
+  - skus
   - stocktakes
   - stmts
   - stylesheet
@@ -184,7 +197,9 @@ words:
   - valkey
   - varchar
   - vite
+  - vitejs
   - Vulns
+  - winstaller
   - worklets
   - worktrees
   - ZDOTDIR

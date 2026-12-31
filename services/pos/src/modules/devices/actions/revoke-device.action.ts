@@ -29,6 +29,7 @@ export class RevokeDeviceAction extends Action({
     super();
   }
 
+  /** Documents the RevokeDeviceAction handle declaration in this file. */
   async handle(input: DeviceIdInput, ctx: ActionContext): Promise<DeviceStateOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw DeviceRejectedError.create();
     const device = await this.devices.lock({ id: input.deviceId });

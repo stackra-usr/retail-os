@@ -7,8 +7,9 @@
  */
 import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database";
 
-/** Creates tenders. */
+/** Documents the CreateTendersMigration declaration in this file. */
 export class CreateTendersMigration extends Migration {
+  /** Documents the CreateTendersMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("tenders", (t: Blueprint) => {
       t.hasPublicId("tnd");

@@ -33,6 +33,7 @@ export class GrantConsentAction extends Action({
     super();
   }
 
+  /** Documents the GrantConsentAction handle declaration in this file. */
   async handle(input: GrantConsentInput, ctx: ActionContext): Promise<GrantConsentOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw ConsentRejectedError.create();
     const listing = await this.listings.byApp(input.appKey, input.major);

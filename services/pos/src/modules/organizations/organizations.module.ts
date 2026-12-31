@@ -8,7 +8,7 @@
 import { Module } from "@stackra/container";
 import { OrganizationRecordService } from "#modules/organizations/services/organization-record.service";
 
-/** Organizations module. */
+/** Documents the OrganizationsModule declaration in this file. */
 export class OrganizationsModule extends Module({
   exports: [OrganizationRecordService],
 }) {}

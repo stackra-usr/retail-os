@@ -19,8 +19,9 @@ A retail point-of-sale prototype built from the
 [App marketplace](services/integrations/README.md)
 
 Run `pnpm install`, `pnpm gen`, `pnpm test` and `pnpm typecheck` with the pinned toolchain. Start
-with [staff sign-in and access requirements](services/pos/identity.md). The checkout module
-calculates cash quotes. No sale or payment is persisted yet.
+with [staff sign-in and access requirements](services/pos/identity.md). Cash sales, receipts and
+store operations persist in the POS service. The dashboard, till, staff app and handbook are the
+client members.
 
 <!-- Built with Stackra: start. Delete from here to the end marker to drop this block. -->
 
@@ -70,23 +71,29 @@ pnpm dev                     # the API on this machine
 In a fresh clone of this repository, run `pnpm install` instead of the lefthook line: it installs
 the dependencies, the git hooks and `.mcp.json`.
 
-This app has no web console yet: Stackra will serve the console from a published shell in a later
-version. Until then `pnpm dev` serves the API: every service behind <http://localhost:4000>
-(`runway.yaml`, `environments.dev.infra.gateway`), and it signs you in on this machine with a local
-token.
+`pnpm dev` serves the API behind <http://localhost:4000> (`runway.yaml`,
+`environments.dev.infra.gateway`) and signs you in on this machine with a local token. The merchant
+dashboard runs with `pnpm --filter @retail-os/dashboard dev` on port 3710. The cashier till runs
+with `pnpm --filter @retail-os/till dev`. The staff app runs with
+`pnpm --filter @retail-os/staff dev`. The handbook runs with `pnpm --filter @retail-os/handbook dev`
+on port 3334.
 
 ## What is here
 
-| Path                       | What it is                                                             |
-| -------------------------- | ---------------------------------------------------------------------- |
-| `services/pos`             | Staff, stores, inventory, checkout and financial operations            |
-| `services/integrations`    | App marketplace, merchant consent and connections                      |
-| `runway.yaml`              | the app's name, product key, dev ports and how it ships, with defaults |
-| `pnpm-workspace.yaml`      | the members and the catalogs: every version is pinned there            |
-| `mise.toml`                | the toolchain: node, pnpm and the tools the hooks and the gate run     |
-| `AGENTS.md`                | what a coding agent reads first: this app's facts, commands and rules  |
-| `.mcp.yaml`                | the Stackra MCP server for coding agents                               |
-| `.github/workflows/ci.yml` | the Quality Gate, on every pull request and every push to `main`       |
+| Path                       | What it is                                                               |
+| -------------------------- | ------------------------------------------------------------------------ |
+| `services/pos`             | Staff, stores, inventory, checkout and financial operations              |
+| `services/integrations`    | App marketplace, merchant consent and connections                        |
+| `apps/dashboard`           | Merchant dashboard for stores, catalog, sales, customers and marketplace |
+| `apps/till`                | Cashier till for barcode scan and cash checkout                          |
+| `apps/staff`               | Staff mobile app for store lists                                         |
+| `apps/handbook`            | Product handbook                                                         |
+| `runway.yaml`              | the app's name, product key, dev ports and how it ships, with defaults   |
+| `pnpm-workspace.yaml`      | the members and the catalogs: every version is pinned there              |
+| `mise.toml`                | the toolchain: node, pnpm and the tools the hooks and the gate run       |
+| `AGENTS.md`                | what a coding agent reads first: this app's facts, commands and rules    |
+| `.mcp.yaml`                | the Stackra MCP server for coding agents                                 |
+| `.github/workflows/ci.yml` | the Quality Gate, on every pull request and every push to `main`         |
 
 ## Commands
 

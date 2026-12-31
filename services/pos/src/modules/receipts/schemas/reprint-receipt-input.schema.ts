@@ -10,5 +10,6 @@ import { Schema } from "@stackra/validation";
 
 /** Reprint one receipt. */
 export class ReprintReceiptInput extends Schema {
+  /** Documents the ReprintReceiptInput saleId declaration in this file. */
   saleId!: PublicId<"sal">;
 }

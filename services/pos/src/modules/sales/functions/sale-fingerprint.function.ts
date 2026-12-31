@@ -14,6 +14,8 @@ export function saleFingerprint(input: {
   deviceId: string;
   lines: readonly { sku: string; quantity: number }[];
   tenderMinor: number;
+  promotionCode?: string | undefined;
+  customerId?: string | undefined;
 }): string {
   const lines = [...input.lines]
     .map((line) => ({ sku: line.sku, quantity: line.quantity }))
@@ -25,6 +27,8 @@ export function saleFingerprint(input: {
       deviceId: input.deviceId,
       lines,
       tenderMinor: input.tenderMinor,
+      promotionCode: input.promotionCode ?? "",
+      customerId: input.customerId ?? "",
     }),
   );
 }

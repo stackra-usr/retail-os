@@ -8,7 +8,7 @@
 import { CrudService } from "@stackra/database";
 import type { Listing } from "#modules/marketplace/models/listing.model";
 
-/** Listing rows. */
+/** Documents the ListingRecordService declaration in this file. */
 export class ListingRecordService extends CrudService<Listing> {
   /** Listing for an app major version. */
   byApp(appKey: string, major: number): Promise<Listing | null> {

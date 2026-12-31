@@ -66,6 +66,14 @@
       "command": "exec pnpm run dev",
       "isBackground": true,
       "problemMatcher": []
+    },
+    {
+      "label": "dev: handbook",
+      "detail": "Start handbook on http://localhost:3334 (written by stackra gen from the runways)",
+      "type": "shell",
+      "command": "pnpm turbo run build --output-logs=errors-only --filter=@retail-os/handbook^... && exec pnpm --filter @retail-os/handbook run dev",
+      "isBackground": true,
+      "problemMatcher": []
     }
   ]
 }

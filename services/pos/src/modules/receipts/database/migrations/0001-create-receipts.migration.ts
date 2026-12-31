@@ -7,8 +7,9 @@
  */
 import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database";
 
-/** Creates receipts. */
+/** Documents the CreateReceiptsMigration declaration in this file. */
 export class CreateReceiptsMigration extends Migration {
+  /** Documents the CreateReceiptsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("receipts", (t: Blueprint) => {
       t.hasPublicId("rcp");

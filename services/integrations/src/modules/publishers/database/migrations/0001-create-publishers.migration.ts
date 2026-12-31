@@ -7,8 +7,9 @@
  */
 import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database";
 
-/** Creates publishers. */
+/** Documents the CreatePublishersMigration declaration in this file. */
 export class CreatePublishersMigration extends Migration {
+  /** Documents the CreatePublishersMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("publishers", (t: Blueprint) => {
       t.hasPublicId("pub");

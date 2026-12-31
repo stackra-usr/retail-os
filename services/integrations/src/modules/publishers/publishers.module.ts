@@ -9,7 +9,7 @@ import { Module } from "@stackra/container";
 import { PublisherRecordService } from "#modules/publishers/services/publisher-record.service";
 import { PublisherService } from "#modules/publishers/services/publisher.service";
 
-/** Publishers module. */
+/** Documents the PublishersModule declaration in this file. */
 export class PublishersModule extends Module({
   exports: [PublisherService, PublisherRecordService],
 }) {}

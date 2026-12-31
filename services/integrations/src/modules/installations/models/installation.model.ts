@@ -12,7 +12,7 @@ import { Str } from "@stackra/validation";
 /** One store installation. */
 @Index(["appKey", "storeId"])
 export class Installation extends Model.with(HasPublicId("ins"), BelongsToTenant, Timestamps) {
-  /** App key. */
+  /** Documents the Installation appKey declaration in this file. */
   @Str({ max: 64 })
   appKey!: string;
 

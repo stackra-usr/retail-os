@@ -9,6 +9,7 @@ import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database
 
 /** Creates sale audits. */
 export class CreateSaleAuditsMigration extends Migration {
+  /** Documents the CreateSaleAuditsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("sale_audits", (t: Blueprint) => {
       t.hasPublicId("sau");

@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the SyncService declaration in this file. */
 export class SyncService extends Service {
+  /** Documents the SyncService classify declaration in this file. */
   classify(last: number, incoming: number): "gap" | "check_replay" | "apply" {
     if (!Number.isSafeInteger(last) || last < 0 || !Number.isSafeInteger(incoming) || incoming < 1)
       throw new RangeError("invalid_sequence");

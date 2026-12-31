@@ -13,8 +13,10 @@
     },
     {
       "key": "connections",
-      "exports": [],
-      "dependsOn": []
+      "class": "ConnectionsModule",
+      "file": "src/modules/connections/connections.module.ts",
+      "exports": ["ConnectionService", "VendorConnectionRecordService"],
+      "dependsOn": ["installations"]
     },
     {
       "key": "consent",
@@ -70,7 +72,7 @@
       "key": "subscriptions",
       "class": "SubscriptionsModule",
       "file": "src/modules/subscriptions/subscriptions.module.ts",
-      "exports": ["SubscriptionService"],
+      "exports": ["SubscriptionService", "EventSubscriptionRecordService"],
       "dependsOn": []
     }
   ],
@@ -84,6 +86,31 @@
     }
   ],
   "actions": [
+    {
+      "key": "connections.connection.bind@1",
+      "kind": "action",
+      "module": "connections",
+      "class": "BindConnectionAction",
+      "file": "src/modules/connections/actions/bind-connection.action.ts",
+      "permission": "connections.connection.bind",
+      "risk": "L3",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/connections/bind",
+        "derived": true
+      },
+      "toolOff": "risk L3: not a tool unless the action says `tool: true` with a reason",
+      "input": {
+        "$ref": "#/schemas/connections.BindConnectionInput"
+      },
+      "output": {
+        "$ref": "#/schemas/connections.BindConnectionOutput"
+      },
+      "refusals": ["connection_rejected"]
+    },
     {
       "key": "consent.consent.grant@1",
       "kind": "action",
@@ -257,6 +284,38 @@
       },
       "output": {
         "$ref": "#/schemas/installations.CheckInstallationOutput"
+      }
+    },
+    {
+      "key": "installations.installation.list@1",
+      "kind": "query",
+      "module": "installations",
+      "class": "ListInstallationsQuery",
+      "file": "src/modules/installations/queries/list-installations.query.ts",
+      "permission": "installations.installation.list",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/installations",
+        "derived": true
+      },
+      "tool": {
+        "name": "installations_installation_list",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/installations.ListInstallationsInput"
+      },
+      "output": {
+        "$ref": "#/schemas/installations.ListInstallationsOutput"
       }
     },
     {
@@ -543,6 +602,14 @@
   ],
   "permissions": [
     {
+      "key": "connections.connection.bind",
+      "risk": "L3",
+      "class": "ConnectionPermissions",
+      "module": "connections",
+      "member": "bind",
+      "file": "src/modules/connections/access/connection.permissions.ts"
+    },
+    {
       "key": "consent.consent.grant",
       "risk": "L3",
       "class": "ConsentPermissions",
@@ -572,6 +639,14 @@
       "class": "InstallationPermissions",
       "module": "installations",
       "member": "check",
+      "file": "src/modules/installations/access/installation.permissions.ts"
+    },
+    {
+      "key": "installations.installation.list",
+      "risk": "L0",
+      "class": "InstallationPermissions",
+      "module": "installations",
+      "member": "list",
       "file": "src/modules/installations/access/installation.permissions.ts"
     },
     {
@@ -653,6 +728,13 @@
     }
   ],
   "errors": [
+    {
+      "code": "connection_rejected",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "connections",
+      "class": "ConnectionRejectedError"
+    },
     {
       "code": "consent_rejected",
       "kind": "failed_precondition",
@@ -1395,6 +1477,82 @@
   ],
   "models": [
     {
+      "key": "connections.vendor_connection",
+      "class": "VendorConnection",
+      "file": "src/modules/connections/models/vendor-connection.model.ts",
+      "table": "connections.vendor_connections",
+      "publicId": "vcn",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps"],
+      "entity": {
+        "module": "connections",
+        "fields": [
+          {
+            "name": "credentialRef",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "installationId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "ins"
+            }
+          },
+          {
+            "name": "enabled",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "boolean"
+            },
+            "default": true
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "vcn"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "enabled", "id", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
       "key": "consent.consent_grant",
       "class": "ConsentGrant",
       "file": "src/modules/consent/models/consent-grant.model.ts",
@@ -1858,6 +2016,82 @@
         ],
         "relations": [],
         "optional": ["createdAt", "id", "suspended", "updatedAt", "verified"],
+        "computed": []
+      }
+    },
+    {
+      "key": "subscriptions.event_subscription",
+      "class": "EventSubscription",
+      "file": "src/modules/subscriptions/models/event-subscription.model.ts",
+      "table": "subscriptions.event_subscriptions",
+      "publicId": "sub",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps"],
+      "entity": {
+        "module": "subscriptions",
+        "fields": [
+          {
+            "name": "eventName",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "installationId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "ins"
+            }
+          },
+          {
+            "name": "active",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "boolean"
+            },
+            "default": true
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "sub"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["active", "createdAt", "id", "tenantId", "updatedAt"],
         "computed": []
       }
     },
@@ -5259,6 +5493,63 @@
     ]
   },
   "schemas": {
+    "connections.VendorConnection": {
+      "type": "object",
+      "required": ["credentialRef", "installationId", "id", "createdAt", "updatedAt", "tenantId"],
+      "properties": {
+        "credentialRef": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "installationId": {
+          "type": "string",
+          "pattern": "^ins_[0-9A-Za-z]{26}$"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^vcn_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "connections.BindConnectionInput": {
+      "type": "object",
+      "required": ["credentialRef", "installationId"],
+      "properties": {
+        "credentialRef": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "installationId": {
+          "type": "string",
+          "pattern": "^ins_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "connections.BindConnectionOutput": {
+      "type": "object",
+      "required": ["connectionId"],
+      "properties": {
+        "connectionId": {
+          "type": "string"
+        }
+      }
+    },
     "consent.ConsentGrant": {
       "type": "object",
       "required": ["appKey", "scopes", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
@@ -5538,6 +5829,43 @@
         }
       }
     },
+    "installations.InstallationView": {
+      "type": "object",
+      "required": ["installationId", "appKey", "storeId", "scopes", "state"],
+      "properties": {
+        "installationId": {
+          "type": "string"
+        },
+        "appKey": {
+          "type": "string"
+        },
+        "storeId": {
+          "type": "string"
+        },
+        "scopes": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      }
+    },
+    "installations.ListInstallationsInput": {
+      "type": "object",
+      "properties": {}
+    },
+    "installations.ListInstallationsOutput": {
+      "type": "object",
+      "required": ["installations"],
+      "properties": {
+        "installations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/schemas/installations.InstallationView"
+          }
+        }
+      }
+    },
     "installations.RevokeInstallationInput": {
       "type": "object",
       "required": ["installationId"],
@@ -5755,6 +6083,40 @@
           "default": false
         }
       }
+    },
+    "subscriptions.EventSubscription": {
+      "type": "object",
+      "required": ["eventName", "installationId", "id", "createdAt", "updatedAt", "tenantId"],
+      "properties": {
+        "eventName": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "installationId": {
+          "type": "string",
+          "pattern": "^ins_[0-9A-Za-z]{26}$"
+        },
+        "active": {
+          "type": "boolean",
+          "default": true
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^sub_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
     }
   },
   "migrations": [
@@ -5869,6 +6231,14 @@
     {
       "id": "deliveries.0001_create_webhook_deliveries",
       "sha256": "fe011759bf85e6dad102fc67f179aed15f604af329dc342128b775563e8adc6e"
+    },
+    {
+      "id": "connections.0001_create_vendor_connections",
+      "sha256": "d8bcdd011ab6d999755b57dcc8c4ef5e5a7c70789396cd71ba6d24d4aec14201"
+    },
+    {
+      "id": "subscriptions.0001_create_event_subscriptions",
+      "sha256": "c771d621909477571b20961c2d2bc9e4bcff45e46c1cc91840a7a149c7d50bad"
     }
   ]
 }

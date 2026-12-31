@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Retail OS Staff",
+    "slug": "staff",
+    "scheme": "staff",
+    "version": "0.0.1",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/app-icon-ios-1024.png",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.retailos.staff",
+      "config": { "usesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "com.retailos.staff",
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app-icon-android-foreground-1024.png",
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "plugins": [
+      "react-native-bottom-tabs",
+      ["expo-build-properties", { "ios": { "enableSceneSupport": true } }],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/st-tile-light-256.png",
+          "imageWidth": 96,
+          "backgroundColor": "#F5F6F3",
+          "dark": {
+            "image": "./assets/st-tile-dark-256.png",
+            "backgroundColor": "#0B0D0F"
+          }
+        }
+      ]
+    ]
+  }
+}

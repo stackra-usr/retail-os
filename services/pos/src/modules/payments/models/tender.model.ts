@@ -10,7 +10,7 @@ import { HasPublicId, Index, Model, Timestamps } from "@stackra/model";
 import { BelongsToTenant } from "@stackra/tenancy/node";
 import { Int, Str } from "@stackra/validation";
 
-/** One tender. */
+/** Documents the Tender declaration in this file. */
 @Index(["saleId"])
 export class Tender extends Model.with(HasPublicId("tnd"), BelongsToTenant, Timestamps) {
   /** Tender method. Cash only in this milestone. */
@@ -25,6 +25,6 @@ export class Tender extends Model.with(HasPublicId("tnd"), BelongsToTenant, Time
   @Int({ min: 0 })
   changeMinor = 0;
 
-  /** Parent sale. */
+  /** Documents the Tender saleId declaration in this file. */
   saleId!: PublicId<"sal">;
 }

@@ -10,9 +10,12 @@ import { Schema } from "@stackra/validation";
 
 /** Enrol a PIN after individual sign-in. */
 export class EnrollPinInput extends Schema {
+  /** Documents the EnrollPinInput deviceId declaration in this file. */
   deviceId!: PublicId<"dev">;
 
+  /** Documents the EnrollPinInput secret declaration in this file. */
   secret!: string;
 
+  /** Documents the EnrollPinInput pin declaration in this file. */
   pin!: string;
 }

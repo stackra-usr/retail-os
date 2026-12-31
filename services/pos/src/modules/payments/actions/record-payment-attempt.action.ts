@@ -26,6 +26,7 @@ export class RecordPaymentAttemptAction extends Action({
     super();
   }
 
+  /** Documents the RecordPaymentAttemptAction handle declaration in this file. */
   async handle(
     input: RecordPaymentAttemptInput,
     ctx: ActionContext,

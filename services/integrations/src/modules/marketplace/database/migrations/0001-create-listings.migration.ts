@@ -7,8 +7,9 @@
  */
 import { type Blueprint, Migration, type SchemaBuilder } from "@stackra/database";
 
-/** Creates listings. */
+/** Documents the CreateListingsMigration declaration in this file. */
 export class CreateListingsMigration extends Migration {
+  /** Documents the CreateListingsMigration up declaration in this file. */
   up(schema: SchemaBuilder): void {
     schema.create("listings", (t: Blueprint) => {
       t.hasPublicId("lst");

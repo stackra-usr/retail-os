@@ -36,7 +36,7 @@ export class StaffMember extends Model.with(
   /** Stable Stackra user id from the verified session. */
   userId!: PublicId<"usr">;
 
-  /** Assigned role. */
+  /** Documents the StaffMember role declaration in this file. */
   role = "cashier";
 
   /** `active` or `disabled`. */

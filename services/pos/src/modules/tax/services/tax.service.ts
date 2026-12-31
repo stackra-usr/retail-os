@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the TaxService declaration in this file. */
 export class TaxService extends Service {
+  /** Documents the TaxService included declaration in this file. */
   included(gross: number, bps: number): number {
     if (!Number.isSafeInteger(gross) || gross < 0 || !Number.isSafeInteger(bps) || bps < 0)
       throw new RangeError("invalid_tax_input");

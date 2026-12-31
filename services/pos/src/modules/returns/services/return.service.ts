@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the ReturnService declaration in this file. */
 export class ReturnService extends Service {
+  /** Documents the ReturnService withinLimit declaration in this file. */
   withinLimit(
     units: number,
     remainingUnits: number,

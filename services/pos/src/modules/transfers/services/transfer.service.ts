@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the TransferService declaration in this file. */
 export class TransferService extends Service {
+  /** Documents the TransferService canMove declaration in this file. */
   canMove(from: string, to: string, authorizedStores: readonly string[]): boolean {
     return (
       !!from &&

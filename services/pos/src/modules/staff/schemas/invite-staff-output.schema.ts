@@ -7,12 +7,15 @@
  */
 import { Schema, ShownOnce } from "@stackra/validation";
 
-/** Created invitation. */
+/** Documents the InviteStaffOutput declaration in this file. */
 export class InviteStaffOutput extends Schema {
+  /** Documents the InviteStaffOutput token declaration in this file. */
   @ShownOnce
   token!: string;
 
+  /** Documents the InviteStaffOutput invitationId declaration in this file. */
   invitationId!: string;
 
+  /** Documents the InviteStaffOutput expiresAt declaration in this file. */
   expiresAt!: Date;
 }

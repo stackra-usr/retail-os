@@ -33,6 +33,7 @@ export class BootstrapOwnerAction extends Action({
     super();
   }
 
+  /** Documents the BootstrapOwnerAction handle declaration in this file. */
   async handle(input: BootstrapOwnerInput, ctx: ActionContext): Promise<BootstrapOwnerOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw BootstrapRejectedError.create();
     const existing = await this.bootstrap.findOne({});

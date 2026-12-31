@@ -7,9 +7,11 @@
  */
 import { Schema } from "@stackra/validation";
 
-/** PIN enrolled. */
+/** Documents the EnrollPinOutput declaration in this file. */
 export class EnrollPinOutput extends Schema {
+  /** Documents the EnrollPinOutput deviceId declaration in this file. */
   deviceId!: string;
 
+  /** Documents the EnrollPinOutput enrolled declaration in this file. */
   enrolled!: boolean;
 }

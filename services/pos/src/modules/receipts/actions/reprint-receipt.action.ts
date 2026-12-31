@@ -28,6 +28,7 @@ export class ReprintReceiptAction extends Action({
     super();
   }
 
+  /** Documents the ReprintReceiptAction handle declaration in this file. */
   async handle(input: ReprintReceiptInput, ctx: ActionContext): Promise<ReprintReceiptOutput> {
     if (ctx.actor.kind !== ActorKind.User) throw ReceiptRejectedError.create();
     const receipt = await this.receipts.bySale(input.saleId);

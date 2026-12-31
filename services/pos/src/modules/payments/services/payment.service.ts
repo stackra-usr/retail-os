@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the PaymentService declaration in this file. */
 export class PaymentService extends Service {
+  /** Documents the PaymentService next declaration in this file. */
   next(
     state: "new" | "pending" | "unknown" | "captured" | "declined",
   ): "submit" | "receipt" | "new_attempt_required" | "reconcile" {

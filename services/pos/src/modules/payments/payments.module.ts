@@ -10,7 +10,7 @@ import { PaymentAttemptRecordService } from "#modules/payments/services/payment-
 import { PaymentService } from "#modules/payments/services/payment.service";
 import { TenderRecordService } from "#modules/payments/services/tender-record.service";
 
-/** Payments module. */
+/** Documents the PaymentsModule declaration in this file. */
 export class PaymentsModule extends Module({
   exports: [PaymentService, TenderRecordService, PaymentAttemptRecordService],
 }) {}

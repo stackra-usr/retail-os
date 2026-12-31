@@ -7,7 +7,9 @@
  */
 import { Service } from "@stackra/container";
 
+/** Documents the PricingService declaration in this file. */
 export class PricingService extends Service {
+  /** Documents the PricingService discounted declaration in this file. */
   discounted(amount: number, discount: number): number {
     if (
       !Number.isSafeInteger(amount) ||

@@ -9,15 +9,23 @@ import { Int, Schema } from "@stackra/validation";
 
 /** Finalized cash sale. */
 export class FinalizeCashSaleOutput extends Schema {
-  /** Tax-inclusive total. */
+  /** Documents the FinalizeCashSaleOutput totalMinor declaration in this file. */
   @Int({ min: 0 })
   totalMinor!: number;
 
-  /** Change returned. */
+  /** Documents the FinalizeCashSaleOutput changeMinor declaration in this file. */
   @Int({ min: 0 })
   changeMinor!: number;
 
-  /** Sale id. */
+  /** Promotion discount applied to the sale. */
+  @Int({ min: 0 })
+  discountMinor = 0;
+
+  /** Loyalty points earned by the attached customer. */
+  @Int({ min: 0 })
+  loyaltyPoints = 0;
+
+  /** Documents the FinalizeCashSaleOutput saleId declaration in this file. */
   saleId!: string;
 
   /** Issued receipt number. */
