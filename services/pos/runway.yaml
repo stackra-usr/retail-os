@@ -13,24 +13,8 @@ version: 3
 # drops it.
 environments: {}
 
-# Everything not written here comes from the root runway's defaults and from what `stackra gen`
-# derives: every service gets its Postgres database without an entry, for example. When this
-# service needs more, add only that. An example: a dedicated cache with its reason, one secret
-# (its name only, never its value) and bigger production sizes. `stackra validate` refuses a
-# `valkey` requirement unless some environment's `config.cache.driver` is `valkey`.
-#
-# requires:
-#   cache:
-#     engine: valkey
-#     dedicated: true
-#     reason: price snapshots need their own eviction policy
-# secrets:
-#   - PRICING_API_KEY
-# environments:
-#   production:
-#     database:
-#       poolBudget: 40
-#       extensions: [pg_trgm]
-#     cache:
-#       memoryMb: 2048
-#       eviction: allkeys-lru
+# Hosted identity secrets. Names only: values live in the deployment secret store.
+secrets:
+  - IDENTITY_BFF_CLIENT_SECRET
+  - IDENTITY_BFF_COOKIE_KEY
+  - IDENTITY_IDP_ADMIN_TOKEN

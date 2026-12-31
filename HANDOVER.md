@@ -4,10 +4,11 @@
 · **Reviewed code**
 [f914d65](https://github.com/stackra-usr/retail-os/commit/f914d65dcb6981ae22a5bb2d9efb0fbb651d51de)
 
-**Start here.** Retail OS has two Stackra backend services and 38 modules. It is a tested scaffold.
-No merchant can yet sign in against a verified live provider, run a real sale or install an app
-through this product. The next milestone is an invited staff member signing in to one authorized
-store, losing that grant and being denied on the next request.
+**Start here.** Retail OS has two Stackra backend services. Milestone 1 added persisted staff
+access, tenant-owned tables and till enrollment rules. No merchant can yet sign in against a
+verified live provider, run a real sale or install an app through this product. The next observable
+outcome is an invited staff member signing in to one authorized store, losing that grant and being
+denied on the next request.
 
 ## Product direction and decisions
 
@@ -36,9 +37,9 @@ its own Runway file, package declaration, generated manifest and OpenAPI project
 
 | Modules                                                    | Current evidence                                                                                                                                                         | Missing for production                                                                                       |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| identity, compliance                                       | [Browser controller](services/pos/src/modules/identity/raw/auth.controller.ts), session tests with synthetic issuer, privacy and hold drivers                            | Hosted configuration, real invitations, session revocation, tenant isolation and retention checks            |
-| organizations, stores, staff, access, audit                | Active membership, store status, invitation eligibility, grant checks and independent approval rules                                                                     | Persistent organizations, invitations and grants, verified IAM decisions and durable audit trail             |
-| devices, shifts, reconciliation                            | Enrolled-device checks, cashier and drawer matching, variance classification                                                                                             | Hardware binding, PIN enrollment and lockout, float, cash movements, closing and independent sign-off        |
+| identity, compliance                                       | [Browser controller](services/pos/src/modules/identity/raw/auth.controller.ts), session tests with synthetic issuer, public staging/production settings and a validator  | Live ZITADEL projects, secret-store values, session revocation and retention checks                          |
+| organizations, stores, staff, access, audit                | Tenant-owned models, invitations, grants, store list/selection, owner bootstrap action and fail-closed access rules                                                      | Live IAM snapshots, non-owner RLS proof on Postgres, and verified session-to-staff binding                   |
+| devices, shifts, reconciliation                            | Device enrollment after sign-in, hashed device secrets, idle lock, explicit switch and revocation rules                                                                  | StaffPinService persistence, hardware binding, float, cash movements, closing and independent sign-off       |
 | catalog, pricing, promotions, tax, checkout                | Barcode resolution, fixed discounts, eligibility windows, inclusive tax arithmetic and [cash quotes](services/pos/src/modules/checkout/functions/quote-cash.function.ts) | Trusted catalog and pricing data, location-specific tax policy and one authoritative quote pipeline          |
 | inventory, transfers, stocktakes                           | Version checks, negative-stock rejection, dual-store access and stale counts                                                                                             | Locked database rows, movement history, receiving and transfers                                              |
 | sales, payments, receipts, returns, finance                | Replay classification, uncertain tender handling, receipt numbering, refund limits and journal balance rules                                                             | Persistent transactions, payment provider, fiscal receipts, reversals, reconciliation and accounting exports |
@@ -68,6 +69,26 @@ release requires fresh consent.
   and bound retries, and audit rotation and revocation.
 - Keep partner code outside backend processes. Third-party apps run externally. UI extensions need a
   real isolated renderer. No partner portal or marketplace UI exists yet.
+
+## Milestone 1 status
+
+Shipped in this branch, with unit evidence only:
+
+- Separate staging and production public identity settings, secret names, and
+  `scripts/validate-identity-settings.mjs`. Placeholders remain until a human with provider access
+  fills them.
+- Tenant-owned organizations, stores, staff, invitations, grants, selections, devices, till sessions
+  and bootstrap records, with forced row policies in compiled SQL.
+- Authenticated store list and store selection actions/queries that re-read live grants.
+- Shared-till enrollment after individual sign-in, hashed device secrets, idle lock, explicit
+  switching and revocation rules.
+
+Not verified: live ZITADEL, `pnpm test:int` (no Docker in this environment), non-owner RLS on a real
+Postgres, StaffPinService hash persistence, and end-to-end HTTP calls against a running service.
+
+Human steps still required: create the two ZITADEL projects, disable self-registration, require MFA,
+register callback/logout URLs, store the three identity secrets, replace placeholders, then
+bootstrap the first owner.
 
 ## Next implementation sequence
 
@@ -161,6 +182,11 @@ tests passed** (26 POS, 7 integrations). Source lint was clean in the targeted r
 production build, PostgreSQL isolation suite, live provider authentication, Cloudflare deployment,
 device tests or real payments were verified in that pass.
 
+On the milestone 1 branch, `pnpm gen`, `pnpm gen:check`, `pnpm typecheck`, `pnpm test` and
+`pnpm lint` passed. Unit tests: **42 passed** (35 POS, 7 integrations).
+`node scripts/validate-identity-settings.mjs` accepted the placeholder settings. `pnpm test:int`
+could not run: Testcontainers reported no working container runtime. Live ZITADEL was not contacted.
+
 The owner identified
 [Academorix Legacy](https://github.com/academorix/academorix-legacy/tree/c0e828e) as the production
 reference. We inventoried 54 services and inspected selected source paths.
@@ -177,6 +203,7 @@ independently in Retail OS.
 | 2d55bcd  | Academorix workflow analysis                        |
 | 273d051  | Stackra browser identity boundary                   |
 | f914d65  | Two services, 38 modules and marketplace rules      |
+| pending  | Milestone 1 staff access, tenancy and till rules    |
 
 Update this handover after each milestone with the reviewed commit, tests actually run, remaining
 risks and the next observable outcome. Keep plans separate from shipped capabilities.

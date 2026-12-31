@@ -7,6 +7,526 @@
     "x-stackra-member": "pos"
   },
   "paths": {
+    "/app/grants/{grantId}/revoke": {
+      "put": {
+        "operationId": "access_grant_revoke",
+        "summary": "RevokeGrantAction",
+        "tags": ["access"],
+        "x-stackra-action": "access.grant.revoke@1",
+        "x-stackra-permission": "access.grant.revoke",
+        "x-stackra-risk": "L3",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["access_denied"],
+        "parameters": [
+          {
+            "name": "grantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^grn_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/access.RevokeGrantInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/access.RevokeGrantOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/devices/enroll": {
+      "post": {
+        "operationId": "devices_device_enroll",
+        "summary": "EnrollDeviceAction",
+        "tags": ["devices"],
+        "x-stackra-action": "devices.device.enroll@1",
+        "x-stackra-permission": "devices.device.enroll",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["device_rejected"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/devices.EnrollDeviceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/devices.EnrollDeviceOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/devices/{deviceId}/enroll-pin": {
+      "put": {
+        "operationId": "devices_device_enroll_pin",
+        "summary": "EnrollPinAction",
+        "tags": ["devices"],
+        "x-stackra-action": "devices.device.enroll_pin@1",
+        "x-stackra-permission": "devices.device.enroll_pin",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["device_rejected"],
+        "parameters": [
+          {
+            "name": "deviceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^dev_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/devices.EnrollPinInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/devices.EnrollPinOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/devices/{deviceId}/lock": {
+      "put": {
+        "operationId": "devices_device_lock",
+        "summary": "LockDeviceAction",
+        "tags": ["devices"],
+        "x-stackra-action": "devices.device.lock@1",
+        "x-stackra-permission": "devices.device.lock",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["device_rejected"],
+        "parameters": [
+          {
+            "name": "deviceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^dev_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/devices.DeviceIdInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/devices.DeviceStateOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/devices/{deviceId}/revoke": {
+      "put": {
+        "operationId": "devices_device_revoke",
+        "summary": "RevokeDeviceAction",
+        "tags": ["devices"],
+        "x-stackra-action": "devices.device.revoke@1",
+        "x-stackra-permission": "devices.device.revoke",
+        "x-stackra-risk": "L3",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["device_rejected"],
+        "parameters": [
+          {
+            "name": "deviceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^dev_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/devices.DeviceIdInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/devices.DeviceStateOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/devices/{deviceId}/switch": {
+      "put": {
+        "operationId": "devices_device_switch",
+        "summary": "SwitchStaffAction",
+        "tags": ["devices"],
+        "x-stackra-action": "devices.device.switch@1",
+        "x-stackra-permission": "devices.device.switch",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["device_rejected"],
+        "parameters": [
+          {
+            "name": "deviceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^dev_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/devices.SwitchStaffInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/devices.SwitchStaffOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/organizations/bootstrap": {
+      "post": {
+        "operationId": "organizations_organization_bootstrap",
+        "summary": "BootstrapOwnerAction",
+        "tags": ["organizations"],
+        "x-stackra-action": "organizations.organization.bootstrap@1",
+        "x-stackra-permission": "organizations.organization.bootstrap",
+        "x-stackra-risk": "L3",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["bootstrap_rejected"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/organizations.BootstrapOwnerInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/organizations.BootstrapOwnerOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/invitations/accept": {
+      "post": {
+        "operationId": "staff_invitation_accept",
+        "summary": "AcceptInvitationAction",
+        "tags": ["staff"],
+        "x-stackra-action": "staff.invitation.accept@1",
+        "x-stackra-permission": "staff.invitation.accept",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["invitation_rejected"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/staff.AcceptInvitationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/staff.AcceptInvitationOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/invitations": {
+      "post": {
+        "operationId": "staff_invitation_create",
+        "summary": "InviteStaffAction",
+        "tags": ["staff"],
+        "x-stackra-action": "staff.invitation.create@1",
+        "x-stackra-permission": "staff.invitation.create",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["access_denied"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/staff.InviteStaffInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/staff.InviteStaffOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/stores": {
+      "post": {
+        "operationId": "stores_store_create",
+        "summary": "CreateStoreAction",
+        "tags": ["stores"],
+        "x-stackra-action": "stores.store.create@1",
+        "x-stackra-permission": "stores.store.create",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["access_denied"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/stores.CreateStoreInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stores.CreateStoreOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      },
+      "get": {
+        "operationId": "stores_store_list",
+        "summary": "ListStoresQuery",
+        "tags": ["stores"],
+        "x-stackra-action": "stores.store.list@1",
+        "x-stackra-permission": "stores.store.list",
+        "x-stackra-risk": "L0",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stores.ListStoresOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/stores/{storeId}/select": {
+      "put": {
+        "operationId": "stores_store_select",
+        "summary": "SelectStoreAction",
+        "tags": ["stores"],
+        "x-stackra-action": "stores.store.select@1",
+        "x-stackra-permission": "stores.store.select",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "required",
+        "parameters": [
+          {
+            "name": "storeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sto_[0-9A-Za-z]{26}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/stores.SelectStoreInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stores.StoreView"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/stores/selected": {
+      "get": {
+        "operationId": "stores_store_selected",
+        "summary": "SelectedStoreQuery",
+        "tags": ["stores"],
+        "x-stackra-action": "stores.store.selected@1",
+        "x-stackra-permission": "stores.store.selected",
+        "x-stackra-risk": "L0",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stores.SelectedStoreOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/audit-log-entries/export": {
       "post": {
         "operationId": "access_log_audit_log_entry_export",
@@ -858,7 +1378,731 @@
     }
   },
   "components": {
-    "schemas": {},
+    "schemas": {
+      "devices.DeviceState": {
+        "type": "string",
+        "enum": ["pending", "enrolled", "revoked"]
+      },
+      "organizations.OrganizationStatus": {
+        "type": "string",
+        "enum": ["active", "suspended"]
+      },
+      "staff.InvitationStatus": {
+        "type": "string",
+        "enum": ["pending", "used", "revoked"]
+      },
+      "staff.StaffRole": {
+        "type": "string",
+        "enum": ["owner", "store_manager", "cashier", "auditor"]
+      },
+      "staff.StaffStatus": {
+        "type": "string",
+        "enum": ["active", "disabled"]
+      },
+      "stores.StoreStatus": {
+        "type": "string",
+        "enum": ["open", "closed", "suspended"]
+      },
+      "access.StoreGrant": {
+        "type": "object",
+        "required": ["userId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "userId": {
+            "type": "string",
+            "pattern": "^usr_[0-9A-Za-z]{26}$"
+          },
+          "storeId": {
+            "type": "string",
+            "default": ""
+          },
+          "role": {
+            "type": "string",
+            "default": "cashier"
+          },
+          "active": {
+            "type": "boolean",
+            "default": true
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^grn_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "access.StoreSelection": {
+        "type": "object",
+        "required": ["userId", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "userId": {
+            "type": "string",
+            "pattern": "^usr_[0-9A-Za-z]{26}$"
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^sel_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "access.RevokeGrantInput": {
+        "type": "object",
+        "required": ["grantId"],
+        "properties": {
+          "grantId": {
+            "type": "string",
+            "pattern": "^grn_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "access.RevokeGrantOutput": {
+        "type": "object",
+        "required": ["grantId", "active"],
+        "properties": {
+          "grantId": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      },
+      "audit.BootstrapRecord": {
+        "type": "object",
+        "required": [
+          "ownerEmail",
+          "issuer",
+          "subject",
+          "ownerUserId",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "ownerEmail": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "issuer": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "ownerUserId": {
+            "type": "string",
+            "pattern": "^usr_[0-9A-Za-z]{26}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^bts_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "devices.Device": {
+        "type": "object",
+        "required": ["name", "secretHash", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "secretHash": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "state": {
+            "type": "string",
+            "default": "pending"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^dev_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "devices.TillSession": {
+        "type": "object",
+        "required": ["deviceId", "lastActivityAt", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "deviceId": {
+            "type": "string",
+            "pattern": "^dev_[0-9A-Za-z]{26}$"
+          },
+          "staffUserId": {
+            "type": "string",
+            "default": ""
+          },
+          "locked": {
+            "type": "boolean",
+            "default": true
+          },
+          "lastActivityAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^tls_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "devices.DeviceIdInput": {
+        "type": "object",
+        "required": ["deviceId"],
+        "properties": {
+          "deviceId": {
+            "type": "string",
+            "pattern": "^dev_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "devices.DeviceStateOutput": {
+        "type": "object",
+        "required": ["deviceId", "state", "locked"],
+        "properties": {
+          "deviceId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "devices.EnrollDeviceInput": {
+        "type": "object",
+        "required": ["name", "storeId"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "devices.EnrollDeviceOutput": {
+        "type": "object",
+        "required": ["secret", "deviceId"],
+        "properties": {
+          "secret": {
+            "type": "string"
+          },
+          "deviceId": {
+            "type": "string"
+          }
+        }
+      },
+      "devices.EnrollPinInput": {
+        "type": "object",
+        "required": ["deviceId", "secret", "pin"],
+        "properties": {
+          "deviceId": {
+            "type": "string",
+            "pattern": "^dev_[0-9A-Za-z]{26}$"
+          },
+          "secret": {
+            "type": "string"
+          },
+          "pin": {
+            "type": "string"
+          }
+        }
+      },
+      "devices.EnrollPinOutput": {
+        "type": "object",
+        "required": ["deviceId", "enrolled"],
+        "properties": {
+          "deviceId": {
+            "type": "string"
+          },
+          "enrolled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "devices.SwitchStaffInput": {
+        "type": "object",
+        "required": ["deviceId", "secret", "staffUserId", "pin"],
+        "properties": {
+          "deviceId": {
+            "type": "string",
+            "pattern": "^dev_[0-9A-Za-z]{26}$"
+          },
+          "secret": {
+            "type": "string"
+          },
+          "staffUserId": {
+            "type": "string",
+            "pattern": "^usr_[0-9A-Za-z]{26}$"
+          },
+          "pin": {
+            "type": "string"
+          }
+        }
+      },
+      "devices.SwitchStaffOutput": {
+        "type": "object",
+        "required": ["deviceId", "staffUserId", "locked"],
+        "properties": {
+          "deviceId": {
+            "type": "string"
+          },
+          "staffUserId": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "organizations.Organization": {
+        "type": "object",
+        "required": ["name", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "status": {
+            "type": "string",
+            "default": "active"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^org_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "organizations.BootstrapOwnerInput": {
+        "type": "object",
+        "required": ["organizationName", "storeName", "issuer", "subject", "email"],
+        "properties": {
+          "organizationName": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "storeName": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "issuer": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "organizations.BootstrapOwnerOutput": {
+        "type": "object",
+        "required": ["organizationId", "storeId", "staffId"],
+        "properties": {
+          "organizationId": {
+            "type": "string"
+          },
+          "storeId": {
+            "type": "string"
+          },
+          "staffId": {
+            "type": "string"
+          }
+        }
+      },
+      "staff.Invitation": {
+        "type": "object",
+        "required": [
+          "recipient",
+          "tokenHash",
+          "expiresAt",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "recipient": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "tokenHash": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "role": {
+            "type": "string",
+            "default": "cashier"
+          },
+          "storeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "status": {
+            "type": "string",
+            "default": "pending"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^inv_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "staff.StaffMember": {
+        "type": "object",
+        "required": [
+          "issuer",
+          "subject",
+          "email",
+          "userId",
+          "id",
+          "createdAt",
+          "updatedAt",
+          "tenantId"
+        ],
+        "properties": {
+          "issuer": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "userId": {
+            "type": "string",
+            "pattern": "^usr_[0-9A-Za-z]{26}$"
+          },
+          "role": {
+            "type": "string",
+            "default": "cashier"
+          },
+          "status": {
+            "type": "string",
+            "default": "active"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^stf_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "staff.AcceptInvitationInput": {
+        "type": "object",
+        "required": ["email", "issuer", "subject", "token"],
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "issuer": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "staff.AcceptInvitationOutput": {
+        "type": "object",
+        "required": ["staffId", "role"],
+        "properties": {
+          "staffId": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      },
+      "staff.InviteStaffInput": {
+        "type": "object",
+        "required": ["recipient", "expiresInHours", "role", "storeIds"],
+        "properties": {
+          "recipient": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "expiresInHours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 168
+          },
+          "role": {
+            "type": "string"
+          },
+          "storeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "staff.InviteStaffOutput": {
+        "type": "object",
+        "required": ["token", "invitationId", "expiresAt"],
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "invitationId": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "stores.RetailStore": {
+        "type": "object",
+        "required": ["name", "id", "createdAt", "updatedAt", "tenantId"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "status": {
+            "type": "string",
+            "default": "open"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenantId": {
+            "type": "string",
+            "pattern": "^scp_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "stores.CreateStoreInput": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "stores.CreateStoreOutput": {
+        "type": "object",
+        "required": ["id", "name", "status"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "stores.ListStoresInput": {
+        "type": "object",
+        "properties": {}
+      },
+      "stores.ListStoresOutput": {
+        "type": "object",
+        "required": ["stores"],
+        "properties": {
+          "stores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/stores.StoreView"
+            }
+          }
+        }
+      },
+      "stores.SelectStoreInput": {
+        "type": "object",
+        "required": ["storeId"],
+        "properties": {
+          "storeId": {
+            "type": "string",
+            "pattern": "^sto_[0-9A-Za-z]{26}$"
+          }
+        }
+      },
+      "stores.SelectedStoreInput": {
+        "type": "object",
+        "properties": {}
+      },
+      "stores.SelectedStoreOutput": {
+        "type": "object",
+        "required": ["store"],
+        "properties": {
+          "store": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/stores.StoreView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "stores.StoreView": {
+        "type": "object",
+        "required": ["id", "name", "status"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "responses": {
       "Refusal": {
         "description": "The call was refused; `code` names the refusal and `category` its kind.",

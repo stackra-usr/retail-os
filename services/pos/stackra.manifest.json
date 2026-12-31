@@ -7,12 +7,16 @@
   "modules": [
     {
       "key": "access",
-      "exports": [],
+      "class": "AccessModule",
+      "file": "src/modules/access/access.module.ts",
+      "exports": ["StaffAccessService", "StoreGrantRecordService", "StoreSelectionRecordService"],
       "dependsOn": []
     },
     {
       "key": "audit",
-      "exports": [],
+      "class": "AuditModule",
+      "file": "src/modules/audit/audit.module.ts",
+      "exports": ["BootstrapRecordService"],
       "dependsOn": []
     },
     {
@@ -37,8 +41,10 @@
     },
     {
       "key": "devices",
-      "exports": [],
-      "dependsOn": []
+      "class": "DevicesModule",
+      "file": "src/modules/devices/devices.module.ts",
+      "exports": ["DeviceRecordService", "TillSessionRecordService", "TillAccessService"],
+      "dependsOn": ["staff", "stores"]
     },
     {
       "key": "finance",
@@ -62,8 +68,10 @@
     },
     {
       "key": "organizations",
-      "exports": [],
-      "dependsOn": []
+      "class": "OrganizationsModule",
+      "file": "src/modules/organizations/organizations.module.ts",
+      "exports": ["OrganizationRecordService"],
+      "dependsOn": ["access", "audit", "staff", "stores"]
     },
     {
       "key": "payments",
@@ -106,6 +114,11 @@
       "dependsOn": []
     },
     {
+      "key": "roles",
+      "exports": [],
+      "dependsOn": []
+    },
+    {
       "key": "sales",
       "exports": [],
       "dependsOn": []
@@ -117,8 +130,15 @@
     },
     {
       "key": "staff",
-      "exports": [],
-      "dependsOn": []
+      "class": "StaffModule",
+      "file": "src/modules/staff/staff.module.ts",
+      "exports": [
+        "StaffMemberRecordService",
+        "InvitationRecordService",
+        "InvitationLifecycleService",
+        "InvitationService"
+      ],
+      "dependsOn": ["access"]
     },
     {
       "key": "stocktakes",
@@ -127,8 +147,10 @@
     },
     {
       "key": "stores",
-      "exports": [],
-      "dependsOn": []
+      "class": "StoresModule",
+      "file": "src/modules/stores/stores.module.ts",
+      "exports": ["StoreRecordService", "StaffAccessLoaderService"],
+      "dependsOn": ["access", "staff"]
     },
     {
       "key": "suppliers",
@@ -152,6 +174,13 @@
     }
   ],
   "facets": [
+    {
+      "name": "Index",
+      "kind": "index",
+      "target": "class",
+      "from": "@stackra/model",
+      "targets": []
+    },
     {
       "name": "Replaces",
       "kind": "replaces",
@@ -181,6 +210,416 @@
     }
   ],
   "actions": [
+    {
+      "key": "access.grant.revoke@1",
+      "kind": "action",
+      "module": "access",
+      "class": "RevokeGrantAction",
+      "file": "src/modules/access/actions/revoke-grant.action.ts",
+      "permission": "access.grant.revoke",
+      "risk": "L3",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/grants/:grantId/revoke",
+        "derived": true
+      },
+      "toolOff": "risk L3: not a tool unless the action says `tool: true` with a reason",
+      "input": {
+        "$ref": "#/schemas/access.RevokeGrantInput"
+      },
+      "output": {
+        "$ref": "#/schemas/access.RevokeGrantOutput"
+      },
+      "refusals": ["access_denied"]
+    },
+    {
+      "key": "devices.device.enroll@1",
+      "kind": "action",
+      "module": "devices",
+      "class": "EnrollDeviceAction",
+      "file": "src/modules/devices/actions/enroll-device.action.ts",
+      "permission": "devices.device.enroll",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/devices/enroll",
+        "derived": true
+      },
+      "tool": {
+        "name": "devices_device_enroll",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/devices.EnrollDeviceInput"
+      },
+      "output": {
+        "$ref": "#/schemas/devices.EnrollDeviceOutput"
+      },
+      "refusals": ["device_rejected"]
+    },
+    {
+      "key": "devices.device.enroll_pin@1",
+      "kind": "action",
+      "module": "devices",
+      "class": "EnrollPinAction",
+      "file": "src/modules/devices/actions/enroll-pin.action.ts",
+      "permission": "devices.device.enroll_pin",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/devices/:deviceId/enroll-pin",
+        "derived": true
+      },
+      "tool": {
+        "name": "devices_device_enroll_pin",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/devices.EnrollPinInput"
+      },
+      "output": {
+        "$ref": "#/schemas/devices.EnrollPinOutput"
+      },
+      "refusals": ["device_rejected"]
+    },
+    {
+      "key": "devices.device.lock@1",
+      "kind": "action",
+      "module": "devices",
+      "class": "LockDeviceAction",
+      "file": "src/modules/devices/actions/lock-device.action.ts",
+      "permission": "devices.device.lock",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/devices/:deviceId/lock",
+        "derived": true
+      },
+      "tool": {
+        "name": "devices_device_lock",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/devices.DeviceIdInput"
+      },
+      "output": {
+        "$ref": "#/schemas/devices.DeviceStateOutput"
+      },
+      "refusals": ["device_rejected"]
+    },
+    {
+      "key": "devices.device.revoke@1",
+      "kind": "action",
+      "module": "devices",
+      "class": "RevokeDeviceAction",
+      "file": "src/modules/devices/actions/revoke-device.action.ts",
+      "permission": "devices.device.revoke",
+      "risk": "L3",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/devices/:deviceId/revoke",
+        "derived": true
+      },
+      "toolOff": "risk L3: not a tool unless the action says `tool: true` with a reason",
+      "input": {
+        "$ref": "#/schemas/devices.DeviceIdInput"
+      },
+      "output": {
+        "$ref": "#/schemas/devices.DeviceStateOutput"
+      },
+      "refusals": ["device_rejected"]
+    },
+    {
+      "key": "devices.device.switch@1",
+      "kind": "action",
+      "module": "devices",
+      "class": "SwitchStaffAction",
+      "file": "src/modules/devices/actions/switch-staff.action.ts",
+      "permission": "devices.device.switch",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/devices/:deviceId/switch",
+        "derived": true
+      },
+      "tool": {
+        "name": "devices_device_switch",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/devices.SwitchStaffInput"
+      },
+      "output": {
+        "$ref": "#/schemas/devices.SwitchStaffOutput"
+      },
+      "refusals": ["device_rejected"]
+    },
+    {
+      "key": "organizations.organization.bootstrap@1",
+      "kind": "action",
+      "module": "organizations",
+      "class": "BootstrapOwnerAction",
+      "file": "src/modules/organizations/actions/bootstrap-owner.action.ts",
+      "permission": "organizations.organization.bootstrap",
+      "risk": "L3",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/organizations/bootstrap",
+        "derived": true
+      },
+      "toolOff": "risk L3: not a tool unless the action says `tool: true` with a reason",
+      "input": {
+        "$ref": "#/schemas/organizations.BootstrapOwnerInput"
+      },
+      "output": {
+        "$ref": "#/schemas/organizations.BootstrapOwnerOutput"
+      },
+      "refusals": ["bootstrap_rejected"]
+    },
+    {
+      "key": "staff.invitation.accept@1",
+      "kind": "action",
+      "module": "staff",
+      "class": "AcceptInvitationAction",
+      "file": "src/modules/staff/actions/accept-invitation.action.ts",
+      "permission": "staff.invitation.accept",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/invitations/accept",
+        "derived": true
+      },
+      "tool": {
+        "name": "staff_invitation_accept",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/staff.AcceptInvitationInput"
+      },
+      "output": {
+        "$ref": "#/schemas/staff.AcceptInvitationOutput"
+      },
+      "refusals": ["invitation_rejected"]
+    },
+    {
+      "key": "staff.invitation.create@1",
+      "kind": "action",
+      "module": "staff",
+      "class": "InviteStaffAction",
+      "file": "src/modules/staff/actions/invite-staff.action.ts",
+      "permission": "staff.invitation.create",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/invitations",
+        "derived": true
+      },
+      "tool": {
+        "name": "staff_invitation_create",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/staff.InviteStaffInput"
+      },
+      "output": {
+        "$ref": "#/schemas/staff.InviteStaffOutput"
+      },
+      "refusals": ["access_denied"]
+    },
+    {
+      "key": "stores.store.create@1",
+      "kind": "action",
+      "module": "stores",
+      "class": "CreateStoreAction",
+      "file": "src/modules/stores/actions/create-store.action.ts",
+      "permission": "stores.store.create",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/stores",
+        "derived": true
+      },
+      "tool": {
+        "name": "stores_store_create",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/stores.CreateStoreInput"
+      },
+      "output": {
+        "$ref": "#/schemas/stores.CreateStoreOutput"
+      },
+      "refusals": ["access_denied"]
+    },
+    {
+      "key": "stores.store.select@1",
+      "kind": "action",
+      "module": "stores",
+      "class": "SelectStoreAction",
+      "file": "src/modules/stores/actions/select-store.action.ts",
+      "permission": "stores.store.select",
+      "risk": "L2",
+      "actors": ["user"],
+      "idempotency": "required",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/stores/:storeId/select",
+        "derived": true
+      },
+      "tool": {
+        "name": "stores_store_select",
+        "default": true,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/stores.SelectStoreInput"
+      },
+      "output": {
+        "$ref": "#/schemas/stores.StoreView"
+      }
+    },
+    {
+      "key": "stores.store.list@1",
+      "kind": "query",
+      "module": "stores",
+      "class": "ListStoresQuery",
+      "file": "src/modules/stores/queries/list-stores.query.ts",
+      "permission": "stores.store.list",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/stores",
+        "derived": true
+      },
+      "tool": {
+        "name": "stores_store_list",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/stores.ListStoresInput"
+      },
+      "output": {
+        "$ref": "#/schemas/stores.ListStoresOutput"
+      }
+    },
+    {
+      "key": "stores.store.selected@1",
+      "kind": "query",
+      "module": "stores",
+      "class": "SelectedStoreQuery",
+      "file": "src/modules/stores/queries/selected-store.query.ts",
+      "permission": "stores.store.selected",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/stores/selected",
+        "derived": true
+      },
+      "tool": {
+        "name": "stores_store_selected",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "#/schemas/stores.SelectedStoreInput"
+      },
+      "output": {
+        "$ref": "#/schemas/stores.SelectedStoreOutput"
+      }
+    },
     {
       "key": "access_log.audit_log_entry.export@1",
       "kind": "action",
@@ -1375,6 +1814,126 @@
   ],
   "permissions": [
     {
+      "key": "access.grant.revoke",
+      "risk": "L3",
+      "class": "GrantPermissions",
+      "module": "access",
+      "member": "revoke",
+      "file": "src/modules/access/access/grant.permissions.ts"
+    },
+    {
+      "key": "devices.device.enroll",
+      "risk": "L2",
+      "class": "DevicePermissions",
+      "module": "devices",
+      "member": "enroll",
+      "file": "src/modules/devices/access/device.permissions.ts"
+    },
+    {
+      "key": "devices.device.enroll_pin",
+      "risk": "L2",
+      "class": "DevicePermissions",
+      "module": "devices",
+      "member": "enroll_pin",
+      "file": "src/modules/devices/access/device.permissions.ts"
+    },
+    {
+      "key": "devices.device.switch",
+      "risk": "L2",
+      "class": "DevicePermissions",
+      "module": "devices",
+      "member": "switch",
+      "file": "src/modules/devices/access/device.permissions.ts"
+    },
+    {
+      "key": "devices.device.lock",
+      "risk": "L2",
+      "class": "DevicePermissions",
+      "module": "devices",
+      "member": "lock",
+      "file": "src/modules/devices/access/device.permissions.ts"
+    },
+    {
+      "key": "devices.device.revoke",
+      "risk": "L3",
+      "class": "DevicePermissions",
+      "module": "devices",
+      "member": "revoke",
+      "file": "src/modules/devices/access/device.permissions.ts"
+    },
+    {
+      "key": "organizations.organization.bootstrap",
+      "risk": "L3",
+      "class": "OrganizationPermissions",
+      "module": "organizations",
+      "member": "bootstrap",
+      "file": "src/modules/organizations/access/organization.permissions.ts"
+    },
+    {
+      "key": "staff.invitation.create",
+      "risk": "L2",
+      "class": "InvitationPermissions",
+      "module": "staff",
+      "member": "create",
+      "file": "src/modules/staff/access/invitation.permissions.ts"
+    },
+    {
+      "key": "staff.invitation.accept",
+      "risk": "L2",
+      "class": "InvitationPermissions",
+      "module": "staff",
+      "member": "accept",
+      "file": "src/modules/staff/access/invitation.permissions.ts"
+    },
+    {
+      "key": "staff.pin.enroll",
+      "risk": "L2",
+      "class": "PinPermissions",
+      "module": "staff",
+      "member": "enroll",
+      "file": "src/modules/staff/access/pin.permissions.ts"
+    },
+    {
+      "key": "stores.store.read",
+      "risk": "L0",
+      "class": "StorePermissions",
+      "module": "stores",
+      "member": "read",
+      "file": "src/modules/stores/access/store.permissions.ts"
+    },
+    {
+      "key": "stores.store.list",
+      "risk": "L0",
+      "class": "StorePermissions",
+      "module": "stores",
+      "member": "list",
+      "file": "src/modules/stores/access/store.permissions.ts"
+    },
+    {
+      "key": "stores.store.selected",
+      "risk": "L0",
+      "class": "StorePermissions",
+      "module": "stores",
+      "member": "selected",
+      "file": "src/modules/stores/access/store.permissions.ts"
+    },
+    {
+      "key": "stores.store.create",
+      "risk": "L2",
+      "class": "StorePermissions",
+      "module": "stores",
+      "member": "create",
+      "file": "src/modules/stores/access/store.permissions.ts"
+    },
+    {
+      "key": "stores.store.select",
+      "risk": "L2",
+      "class": "StorePermissions",
+      "module": "stores",
+      "member": "select",
+      "file": "src/modules/stores/access/store.permissions.ts"
+    },
+    {
       "key": "access_log.access_log_entry.purge",
       "risk": "L4",
       "class": "AccessLogEntryPermissions",
@@ -1733,6 +2292,34 @@
     }
   ],
   "errors": [
+    {
+      "code": "access_denied",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "access",
+      "class": "AccessDeniedError"
+    },
+    {
+      "code": "device_rejected",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "devices",
+      "class": "DeviceRejectedError"
+    },
+    {
+      "code": "bootstrap_rejected",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "organizations",
+      "class": "BootstrapRejectedError"
+    },
+    {
+      "code": "invitation_rejected",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "staff",
+      "class": "InvitationRejectedError"
+    },
     {
       "code": "access_log_write_failed",
       "kind": "unavailable",
@@ -2607,6 +3194,750 @@
     }
   ],
   "models": [
+    {
+      "key": "access.store_grant",
+      "class": "StoreGrant",
+      "file": "src/modules/access/models/store-grant.model.ts",
+      "table": "access.store_grants",
+      "publicId": "grn",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps", "Retention"],
+      "entity": {
+        "module": "access",
+        "fields": [
+          {
+            "name": "userId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "usr"
+            }
+          },
+          {
+            "name": "storeId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": ""
+          },
+          {
+            "name": "role",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "cashier"
+          },
+          {
+            "name": "active",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "boolean"
+            },
+            "default": true
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "grn"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["active", "createdAt", "id", "role", "storeId", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "access.store_selection",
+      "class": "StoreSelection",
+      "file": "src/modules/access/models/store-selection.model.ts",
+      "table": "access.store_selections",
+      "publicId": "sel",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps"],
+      "entity": {
+        "module": "access",
+        "fields": [
+          {
+            "name": "userId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "usr"
+            }
+          },
+          {
+            "name": "storeId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "sto"
+            }
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "sel"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "id", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "audit.bootstrap_record",
+      "class": "BootstrapRecord",
+      "file": "src/modules/audit/models/bootstrap-record.model.ts",
+      "table": "audit.bootstrap_records",
+      "publicId": "bts",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps", "AppendOnly"],
+      "entity": {
+        "module": "audit",
+        "fields": [
+          {
+            "name": "ownerEmail",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "issuer",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "subject",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "ownerUserId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "usr"
+            }
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "bts"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "id", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "devices.device",
+      "class": "Device",
+      "file": "src/modules/devices/models/device.model.ts",
+      "table": "devices.devices",
+      "publicId": "dev",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps", "Retention"],
+      "entity": {
+        "module": "devices",
+        "fields": [
+          {
+            "name": "name",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "secretHash",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "storeId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "sto"
+            }
+          },
+          {
+            "name": "state",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "pending"
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "dev"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "id", "state", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "devices.till_session",
+      "class": "TillSession",
+      "file": "src/modules/devices/models/till-session.model.ts",
+      "table": "devices.till_sessions",
+      "publicId": "tls",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps"],
+      "entity": {
+        "module": "devices",
+        "fields": [
+          {
+            "name": "deviceId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "dev"
+            }
+          },
+          {
+            "name": "staffUserId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": ""
+          },
+          {
+            "name": "locked",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "boolean"
+            },
+            "default": true
+          },
+          {
+            "name": "lastActivityAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "tls"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "id", "locked", "staffUserId", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "organizations.organization",
+      "class": "Organization",
+      "file": "src/modules/organizations/models/organization.model.ts",
+      "table": "organizations.organizations",
+      "publicId": "org",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps", "Retention"],
+      "entity": {
+        "module": "organizations",
+        "fields": [
+          {
+            "name": "name",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "status",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "active"
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "org"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "id", "status", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "staff.invitation",
+      "class": "Invitation",
+      "file": "src/modules/staff/models/invitation.model.ts",
+      "table": "staff.invitations",
+      "publicId": "inv",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps", "Retention"],
+      "entity": {
+        "module": "staff",
+        "fields": [
+          {
+            "name": "recipient",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "tokenHash",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "role",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "cashier"
+          },
+          {
+            "name": "storeIds",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "string"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "pending"
+          },
+          {
+            "name": "expiresAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "inv"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "id", "role", "status", "storeIds", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "staff.staff_member",
+      "class": "StaffMember",
+      "file": "src/modules/staff/models/staff-member.model.ts",
+      "table": "staff.staff_members",
+      "publicId": "stf",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps", "Retention"],
+      "entity": {
+        "module": "staff",
+        "fields": [
+          {
+            "name": "issuer",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "subject",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "email",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "usr"
+            }
+          },
+          {
+            "name": "role",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "cashier"
+          },
+          {
+            "name": "status",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "active"
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "stf"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "id", "role", "status", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
+    {
+      "key": "stores.retail_store",
+      "class": "RetailStore",
+      "file": "src/modules/stores/models/retail-store.model.ts",
+      "table": "stores.retail_stores",
+      "publicId": "sto",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps", "Retention"],
+      "entity": {
+        "module": "stores",
+        "fields": [
+          {
+            "name": "name",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "status",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "open"
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "sto"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": ["createdAt", "id", "status", "tenantId", "updatedAt"],
+        "computed": []
+      }
+    },
     {
       "key": "access_log.access_log_entry",
       "class": "AccessLogEntry",
@@ -6796,7 +8127,32 @@
       "from": "@stackra/scope"
     }
   ],
-  "roles": [],
+  "roles": [
+    {
+      "key": "roles.auditor",
+      "class": "AuditorRole",
+      "module": "roles",
+      "file": "src/modules/roles/access/auditor.role.ts"
+    },
+    {
+      "key": "roles.cashier",
+      "class": "CashierRole",
+      "module": "roles",
+      "file": "src/modules/roles/access/cashier.role.ts"
+    },
+    {
+      "key": "roles.owner",
+      "class": "OwnerRole",
+      "module": "roles",
+      "file": "src/modules/roles/access/owner.role.ts"
+    },
+    {
+      "key": "roles.store_manager",
+      "class": "StoreManagerRole",
+      "module": "roles",
+      "file": "src/modules/roles/access/store-manager.role.ts"
+    }
+  ],
   "env": [
     {
       "name": "ACCESS_LOG_EXPORT_TOKEN",
@@ -7307,7 +8663,731 @@
       }
     ]
   },
-  "schemas": {},
+  "schemas": {
+    "devices.DeviceState": {
+      "type": "string",
+      "enum": ["pending", "enrolled", "revoked"]
+    },
+    "organizations.OrganizationStatus": {
+      "type": "string",
+      "enum": ["active", "suspended"]
+    },
+    "staff.InvitationStatus": {
+      "type": "string",
+      "enum": ["pending", "used", "revoked"]
+    },
+    "staff.StaffRole": {
+      "type": "string",
+      "enum": ["owner", "store_manager", "cashier", "auditor"]
+    },
+    "staff.StaffStatus": {
+      "type": "string",
+      "enum": ["active", "disabled"]
+    },
+    "stores.StoreStatus": {
+      "type": "string",
+      "enum": ["open", "closed", "suspended"]
+    },
+    "access.StoreGrant": {
+      "type": "object",
+      "required": ["userId", "id", "createdAt", "updatedAt", "tenantId"],
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^usr_[0-9A-Za-z]{26}$"
+        },
+        "storeId": {
+          "type": "string",
+          "default": ""
+        },
+        "role": {
+          "type": "string",
+          "default": "cashier"
+        },
+        "active": {
+          "type": "boolean",
+          "default": true
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^grn_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "access.StoreSelection": {
+      "type": "object",
+      "required": ["userId", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^usr_[0-9A-Za-z]{26}$"
+        },
+        "storeId": {
+          "type": "string",
+          "pattern": "^sto_[0-9A-Za-z]{26}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^sel_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "access.RevokeGrantInput": {
+      "type": "object",
+      "required": ["grantId"],
+      "properties": {
+        "grantId": {
+          "type": "string",
+          "pattern": "^grn_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "access.RevokeGrantOutput": {
+      "type": "object",
+      "required": ["grantId", "active"],
+      "properties": {
+        "grantId": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        }
+      }
+    },
+    "audit.BootstrapRecord": {
+      "type": "object",
+      "required": [
+        "ownerEmail",
+        "issuer",
+        "subject",
+        "ownerUserId",
+        "id",
+        "createdAt",
+        "updatedAt",
+        "tenantId"
+      ],
+      "properties": {
+        "ownerEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "issuer": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "ownerUserId": {
+          "type": "string",
+          "pattern": "^usr_[0-9A-Za-z]{26}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^bts_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "devices.Device": {
+      "type": "object",
+      "required": ["name", "secretHash", "storeId", "id", "createdAt", "updatedAt", "tenantId"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "secretHash": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "storeId": {
+          "type": "string",
+          "pattern": "^sto_[0-9A-Za-z]{26}$"
+        },
+        "state": {
+          "type": "string",
+          "default": "pending"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^dev_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "devices.TillSession": {
+      "type": "object",
+      "required": ["deviceId", "lastActivityAt", "id", "createdAt", "updatedAt", "tenantId"],
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "pattern": "^dev_[0-9A-Za-z]{26}$"
+        },
+        "staffUserId": {
+          "type": "string",
+          "default": ""
+        },
+        "locked": {
+          "type": "boolean",
+          "default": true
+        },
+        "lastActivityAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^tls_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "devices.DeviceIdInput": {
+      "type": "object",
+      "required": ["deviceId"],
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "pattern": "^dev_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "devices.DeviceStateOutput": {
+      "type": "object",
+      "required": ["deviceId", "state", "locked"],
+      "properties": {
+        "deviceId": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "devices.EnrollDeviceInput": {
+      "type": "object",
+      "required": ["name", "storeId"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "storeId": {
+          "type": "string",
+          "pattern": "^sto_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "devices.EnrollDeviceOutput": {
+      "type": "object",
+      "required": ["secret", "deviceId"],
+      "properties": {
+        "secret": {
+          "type": "string"
+        },
+        "deviceId": {
+          "type": "string"
+        }
+      }
+    },
+    "devices.EnrollPinInput": {
+      "type": "object",
+      "required": ["deviceId", "secret", "pin"],
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "pattern": "^dev_[0-9A-Za-z]{26}$"
+        },
+        "secret": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        }
+      }
+    },
+    "devices.EnrollPinOutput": {
+      "type": "object",
+      "required": ["deviceId", "enrolled"],
+      "properties": {
+        "deviceId": {
+          "type": "string"
+        },
+        "enrolled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "devices.SwitchStaffInput": {
+      "type": "object",
+      "required": ["deviceId", "secret", "staffUserId", "pin"],
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "pattern": "^dev_[0-9A-Za-z]{26}$"
+        },
+        "secret": {
+          "type": "string"
+        },
+        "staffUserId": {
+          "type": "string",
+          "pattern": "^usr_[0-9A-Za-z]{26}$"
+        },
+        "pin": {
+          "type": "string"
+        }
+      }
+    },
+    "devices.SwitchStaffOutput": {
+      "type": "object",
+      "required": ["deviceId", "staffUserId", "locked"],
+      "properties": {
+        "deviceId": {
+          "type": "string"
+        },
+        "staffUserId": {
+          "type": "string"
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "organizations.Organization": {
+      "type": "object",
+      "required": ["name", "id", "createdAt", "updatedAt", "tenantId"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "default": "active"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^org_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "organizations.BootstrapOwnerInput": {
+      "type": "object",
+      "required": ["organizationName", "storeName", "issuer", "subject", "email"],
+      "properties": {
+        "organizationName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "storeName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "issuer": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "organizations.BootstrapOwnerOutput": {
+      "type": "object",
+      "required": ["organizationId", "storeId", "staffId"],
+      "properties": {
+        "organizationId": {
+          "type": "string"
+        },
+        "storeId": {
+          "type": "string"
+        },
+        "staffId": {
+          "type": "string"
+        }
+      }
+    },
+    "staff.Invitation": {
+      "type": "object",
+      "required": [
+        "recipient",
+        "tokenHash",
+        "expiresAt",
+        "id",
+        "createdAt",
+        "updatedAt",
+        "tenantId"
+      ],
+      "properties": {
+        "recipient": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "tokenHash": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "role": {
+          "type": "string",
+          "default": "cashier"
+        },
+        "storeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "status": {
+          "type": "string",
+          "default": "pending"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^inv_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "staff.StaffMember": {
+      "type": "object",
+      "required": [
+        "issuer",
+        "subject",
+        "email",
+        "userId",
+        "id",
+        "createdAt",
+        "updatedAt",
+        "tenantId"
+      ],
+      "properties": {
+        "issuer": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^usr_[0-9A-Za-z]{26}$"
+        },
+        "role": {
+          "type": "string",
+          "default": "cashier"
+        },
+        "status": {
+          "type": "string",
+          "default": "active"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^stf_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "staff.AcceptInvitationInput": {
+      "type": "object",
+      "required": ["email", "issuer", "subject", "token"],
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "issuer": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "token": {
+          "type": "string"
+        }
+      }
+    },
+    "staff.AcceptInvitationOutput": {
+      "type": "object",
+      "required": ["staffId", "role"],
+      "properties": {
+        "staffId": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      }
+    },
+    "staff.InviteStaffInput": {
+      "type": "object",
+      "required": ["recipient", "expiresInHours", "role", "storeIds"],
+      "properties": {
+        "recipient": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "expiresInHours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 168
+        },
+        "role": {
+          "type": "string"
+        },
+        "storeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "staff.InviteStaffOutput": {
+      "type": "object",
+      "required": ["token", "invitationId", "expiresAt"],
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "invitationId": {
+          "type": "string"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "stores.RetailStore": {
+      "type": "object",
+      "required": ["name", "id", "createdAt", "updatedAt", "tenantId"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "default": "open"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^sto_[0-9A-Za-z]{26}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string",
+          "pattern": "^scp_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "stores.CreateStoreInput": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "stores.CreateStoreOutput": {
+      "type": "object",
+      "required": ["id", "name", "status"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "stores.ListStoresInput": {
+      "type": "object",
+      "properties": {}
+    },
+    "stores.ListStoresOutput": {
+      "type": "object",
+      "required": ["stores"],
+      "properties": {
+        "stores": {
+          "type": "array",
+          "items": {
+            "$ref": "#/schemas/stores.StoreView"
+          }
+        }
+      }
+    },
+    "stores.SelectStoreInput": {
+      "type": "object",
+      "required": ["storeId"],
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "pattern": "^sto_[0-9A-Za-z]{26}$"
+        }
+      }
+    },
+    "stores.SelectedStoreInput": {
+      "type": "object",
+      "properties": {}
+    },
+    "stores.SelectedStoreOutput": {
+      "type": "object",
+      "required": ["store"],
+      "properties": {
+        "store": {
+          "anyOf": [
+            {
+              "$ref": "#/schemas/stores.StoreView"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "stores.StoreView": {
+      "type": "object",
+      "required": ["id", "name", "status"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    }
+  },
   "migrations": [
     {
       "id": "database.0001_create_sequence_tables",
@@ -7424,6 +9504,42 @@
     {
       "id": "identity.0001_create_account_deletions",
       "sha256": "66a1e9617e2ac23042d9fa36efe0e645b852701026c2c76a276f5c72acfee64d"
+    },
+    {
+      "id": "access.0001_create_store_grants",
+      "sha256": "2990c738cdca4d4ba530765261dba5f2e1fdbc8a3766f6078de4b1e0108f7206"
+    },
+    {
+      "id": "access.0002_create_store_selections",
+      "sha256": "d2b3655940309b666d80861801f2062538805dcd4a0e988e8399e756667b044a"
+    },
+    {
+      "id": "audit.0001_create_bootstrap_records",
+      "sha256": "b1d73bee278ad033797082670c81fa4e91157d6c3a8ad92bf9735df0ca281e3a"
+    },
+    {
+      "id": "staff.0001_create_staff_members",
+      "sha256": "cd9b9dfbae98b58b6ee8c00bfbdbe8f251c7adaed658c61d3d25795dbd4be5c4"
+    },
+    {
+      "id": "staff.0002_create_invitations",
+      "sha256": "065f70f8bbef4ebc697a42e77510c24b0806b316be2c93c0e8773fb0afdcb3af"
+    },
+    {
+      "id": "stores.0001_create_stores",
+      "sha256": "5e3edf9f477b93df9c52569ee10fc9e22008bcaa4b8a80d04a8b6897d70f319b"
+    },
+    {
+      "id": "devices.0001_create_devices",
+      "sha256": "5e501bc450550ea390abc3beff4428c2720a9bb6f718232e6fd264c2b8b6675b"
+    },
+    {
+      "id": "devices.0002_create_till_sessions",
+      "sha256": "1fe712108bbe89c042ab159da94dba7a46c1916c6e64e2182f22184d8900e6bc"
+    },
+    {
+      "id": "organizations.0001_create_organizations",
+      "sha256": "a556dbb1434da410b8bac8560785ca413fff0305355c000c4973baae5d7e913f"
     }
   ]
 }

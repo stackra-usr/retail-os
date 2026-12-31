@@ -186,17 +186,6 @@
       "from": "@stackra/actions"
     },
     {
-      "name": "tenancy.tenant_data_key_minted",
-      "module": "tenancy",
-      "class": "TenantDataKeyMinted",
-      "file": "src/core/events/tenant-data-key-minted.event.ts",
-      "kind": "domain",
-      "fields": {
-        "$ref": "@stackra/tenancy#/schemas/tenancy.TenantDataKeyMinted"
-      },
-      "from": "@stackra/tenancy"
-    },
-    {
       "name": "scope.node.moved.v1",
       "module": "scope",
       "class": "ScopeMoved",
@@ -207,6 +196,17 @@
         "$ref": "@stackra/scope#/schemas/scope.ScopeMoved"
       },
       "from": "@stackra/scope"
+    },
+    {
+      "name": "tenancy.tenant_data_key_minted",
+      "module": "tenancy",
+      "class": "TenantDataKeyMinted",
+      "file": "src/core/events/tenant-data-key-minted.event.ts",
+      "kind": "domain",
+      "fields": {
+        "$ref": "@stackra/tenancy#/schemas/tenancy.TenantDataKeyMinted"
+      },
+      "from": "@stackra/tenancy"
     }
   ],
   "permissions": [
@@ -602,126 +602,6 @@
       "from": "@stackra/entitlements"
     },
     {
-      "code": "custom_hostname_invalid",
-      "kind": "validation",
-      "category": "validation",
-      "module": "tenancy",
-      "class": "CustomHostnameInvalidError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "custom_hostname_taken",
-      "kind": "conflict",
-      "category": "conflict",
-      "module": "tenancy",
-      "class": "CustomHostnameTakenError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "custom_hostnames_unavailable",
-      "kind": "unavailable",
-      "category": "unavailable",
-      "module": "tenancy",
-      "class": "CustomHostnamesUnavailableError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "external_role_not_allowed",
-      "kind": "failed_precondition",
-      "category": "precondition_failed",
-      "module": "tenancy",
-      "class": "ExternalRoleNotAllowedError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "last_owner_refused",
-      "kind": "failed_precondition",
-      "category": "precondition_failed",
-      "module": "tenancy",
-      "class": "LastOwnerRefusedError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "region_mismatch",
-      "kind": "failed_precondition",
-      "category": "precondition_failed",
-      "module": "tenancy",
-      "class": "RegionMismatchError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "sandbox_not_found",
-      "kind": "not_found",
-      "category": "not_found",
-      "module": "tenancy",
-      "class": "SandboxNotFoundError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "share_transition_invalid",
-      "kind": "failed_precondition",
-      "category": "precondition_failed",
-      "module": "tenancy",
-      "class": "ShareTransitionInvalidError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "tenant_membership_missing",
-      "kind": "forbidden",
-      "category": "forbidden",
-      "module": "tenancy",
-      "class": "TenantMembershipMissingError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "tenant_required",
-      "kind": "failed_precondition",
-      "category": "precondition_failed",
-      "module": "tenancy",
-      "class": "TenantRequiredError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "tenant_scope_mismatch",
-      "kind": "forbidden",
-      "category": "forbidden",
-      "module": "tenancy",
-      "class": "TenantScopeMismatchError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "tenant_scope_unresolved",
-      "kind": "failed_precondition",
-      "category": "precondition_failed",
-      "module": "tenancy",
-      "class": "TenantScopeUnresolvedError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "tenant_switch_refused",
-      "kind": "failed_precondition",
-      "category": "precondition_failed",
-      "module": "tenancy",
-      "class": "TenantSwitchRefusedError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "transfer_refused",
-      "kind": "forbidden",
-      "category": "forbidden",
-      "module": "tenancy",
-      "class": "TransferRefusedError",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "code": "webhook_delivery_failed",
-      "kind": "unavailable",
-      "category": "unavailable",
-      "module": "webhooks",
-      "class": "WebhookDeliveryFailedError",
-      "from": "@stackra/webhooks"
-    },
-    {
       "code": "job_claim_not_loaded",
       "kind": "internal",
       "category": "internal",
@@ -864,9 +744,196 @@
       "module": "scope",
       "class": "ScopeUnresolvedError",
       "from": "@stackra/scope"
+    },
+    {
+      "code": "custom_hostname_invalid",
+      "kind": "validation",
+      "category": "validation",
+      "module": "tenancy",
+      "class": "CustomHostnameInvalidError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "custom_hostname_taken",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "tenancy",
+      "class": "CustomHostnameTakenError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "custom_hostnames_unavailable",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "tenancy",
+      "class": "CustomHostnamesUnavailableError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "external_role_not_allowed",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "tenancy",
+      "class": "ExternalRoleNotAllowedError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "last_owner_refused",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "tenancy",
+      "class": "LastOwnerRefusedError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "region_mismatch",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "tenancy",
+      "class": "RegionMismatchError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "sandbox_not_found",
+      "kind": "not_found",
+      "category": "not_found",
+      "module": "tenancy",
+      "class": "SandboxNotFoundError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "share_transition_invalid",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "tenancy",
+      "class": "ShareTransitionInvalidError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "tenant_membership_missing",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "tenancy",
+      "class": "TenantMembershipMissingError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "tenant_required",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "tenancy",
+      "class": "TenantRequiredError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "tenant_scope_mismatch",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "tenancy",
+      "class": "TenantScopeMismatchError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "tenant_scope_unresolved",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "tenancy",
+      "class": "TenantScopeUnresolvedError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "tenant_switch_refused",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "tenancy",
+      "class": "TenantSwitchRefusedError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "transfer_refused",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "tenancy",
+      "class": "TransferRefusedError",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "code": "webhook_delivery_failed",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "webhooks",
+      "class": "WebhookDeliveryFailedError",
+      "from": "@stackra/webhooks"
     }
   ],
   "models": [
+    {
+      "key": "scope.scope_node",
+      "class": "ScopeNode",
+      "file": "src/node/models/scope-node.model.ts",
+      "table": "scope.scope_nodes",
+      "publicId": "scp",
+      "traits": ["HasPublicId", "Timestamps"],
+      "global": true,
+      "entity": {
+        "module": "scope",
+        "fields": [
+          {
+            "name": "level",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "scopePath",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "name",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": [],
+        "computed": []
+      },
+      "from": "@stackra/scope"
+    },
     {
       "key": "tenancy.approval_binding",
       "class": "ApprovalBinding",
@@ -1314,73 +1381,6 @@
         "computed": []
       },
       "from": "@stackra/webhooks"
-    },
-    {
-      "key": "scope.scope_node",
-      "class": "ScopeNode",
-      "file": "src/node/models/scope-node.model.ts",
-      "table": "scope.scope_nodes",
-      "publicId": "scp",
-      "traits": ["HasPublicId", "Timestamps"],
-      "global": true,
-      "entity": {
-        "module": "scope",
-        "fields": [
-          {
-            "name": "level",
-            "optional": false,
-            "nullable": false,
-            "type": {
-              "kind": "string"
-            }
-          },
-          {
-            "name": "scopePath",
-            "optional": false,
-            "nullable": false,
-            "type": {
-              "kind": "string"
-            }
-          },
-          {
-            "name": "name",
-            "optional": false,
-            "nullable": false,
-            "type": {
-              "kind": "string"
-            }
-          },
-          {
-            "name": "id",
-            "optional": false,
-            "nullable": false,
-            "type": {
-              "kind": "public_id",
-              "prefix": "scp"
-            }
-          },
-          {
-            "name": "createdAt",
-            "optional": false,
-            "nullable": false,
-            "type": {
-              "kind": "date"
-            }
-          },
-          {
-            "name": "updatedAt",
-            "optional": false,
-            "nullable": false,
-            "type": {
-              "kind": "date"
-            }
-          }
-        ],
-        "relations": [],
-        "optional": [],
-        "computed": []
-      },
-      "from": "@stackra/scope"
     }
   ],
   "drivers": [
@@ -2991,6 +2991,446 @@
       "from": "@stackra/iam"
     },
     {
+      "port": "BrokerPublisher",
+      "key": "queue.BrokerPublisher",
+      "candidates": ["memory", "topic", "valkey", "cloudflare_queues"],
+      "classes": {
+        "memory": {
+          "class": "MemoryBrokerPublisherDriver",
+          "from": "@stackra/queue"
+        },
+        "topic": {
+          "class": "TopicBrokerPublisherDriver",
+          "from": "@stackra/queue"
+        },
+        "valkey": {
+          "class": "ValkeyBrokerPublisherDriver",
+          "from": "@stackra/queue/node",
+          "deps": [
+            {
+              "class": {
+                "name": "BrokerConfig",
+                "from": "@stackra/queue"
+              }
+            }
+          ]
+        },
+        "cloudflare_queues": {
+          "class": "CloudflareQueuesBrokerPublisherDriver",
+          "from": "@stackra/queue/worker",
+          "deps": [
+            {
+              "class": {
+                "name": "BrokerConfig",
+                "from": "@stackra/queue"
+              }
+            }
+          ]
+        }
+      },
+      "selectedBy": "config:queue.broker.driver",
+      "config": {
+        "class": "BrokerConfig",
+        "from": "@stackra/queue"
+      },
+      "from": "@stackra/queue"
+    },
+    {
+      "port": "QueueDriver",
+      "key": "queue.QueueDriver",
+      "candidates": ["memory", "broker", "postgres", "cloudflare_queues"],
+      "classes": {
+        "memory": {
+          "class": "MemoryQueueDriver",
+          "from": "@stackra/queue"
+        },
+        "broker": {
+          "class": "BrokerQueueDriver",
+          "from": "@stackra/queue/node",
+          "deps": [
+            {
+              "class": {
+                "name": "BrokerPublisher",
+                "from": "@stackra/queue/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ]
+        },
+        "postgres": {
+          "class": "PostgresQueueDriver",
+          "from": "@stackra/queue/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ]
+        },
+        "cloudflare_queues": {
+          "class": "CloudflareQueuesQueueDriver",
+          "from": "@stackra/queue/worker",
+          "deps": [
+            {
+              "class": {
+                "name": "BrokerPublisher",
+                "from": "@stackra/queue/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "QueueConfig",
+                "from": "@stackra/queue"
+              }
+            }
+          ]
+        }
+      },
+      "selectedBy": "config:queue.driver",
+      "config": {
+        "class": "QueueConfig",
+        "from": "@stackra/queue"
+      },
+      "from": "@stackra/queue"
+    },
+    {
+      "port": "HealthIndicator",
+      "key": "contracts.HealthIndicator",
+      "candidates": ["queue"],
+      "classes": {
+        "queue": {
+          "class": "QueueHealthIndicatorDriver",
+          "from": "@stackra/queue",
+          "deps": [
+            {
+              "class": {
+                "name": "QueueDriver",
+                "from": "@stackra/queue/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "QueueConfig",
+                "from": "@stackra/queue"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/queue"
+    },
+    {
+      "port": "JobDispatcher",
+      "key": "actions.JobDispatcher",
+      "candidates": ["queue"],
+      "classes": {
+        "queue": {
+          "class": "QueueJobDispatcherDriver",
+          "from": "@stackra/queue",
+          "deps": [
+            {
+              "class": {
+                "name": "QueueService",
+                "from": "@stackra/queue"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/queue"
+    },
+    {
+      "port": "CronScopes",
+      "key": "scheduler.CronScopes",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryCronScopesDriver",
+          "from": "@stackra/scheduler"
+        }
+      },
+      "from": "@stackra/scheduler"
+    },
+    {
+      "port": "ScheduleDriver",
+      "key": "scheduler.ScheduleDriver",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemoryScheduleDriver",
+          "from": "@stackra/scheduler"
+        },
+        "postgres": {
+          "class": "PostgresScheduleDriver",
+          "from": "@stackra/scheduler/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "selectedBy": "config:scheduler.driver",
+      "config": {
+        "class": "SchedulerConfig",
+        "from": "@stackra/scheduler"
+      },
+      "from": "@stackra/scheduler"
+    },
+    {
+      "port": "ScopeResolver",
+      "key": "scope.ScopeResolver",
+      "candidates": ["chain", "claim", "grant", "header", "memory", "root"],
+      "classes": {
+        "chain": {
+          "class": "ChainScopeResolverDriver",
+          "from": "@stackra/scope",
+          "deps": [
+            {
+              "class": {
+                "name": "ScopeTree",
+                "from": "@stackra/scope/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "GrantedScopes",
+                "from": "@stackra/scope/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "ScopeConfig",
+                "from": "@stackra/scope"
+              }
+            }
+          ]
+        },
+        "claim": {
+          "class": "ClaimScopeResolverDriver",
+          "from": "@stackra/scope",
+          "deps": [
+            {
+              "class": {
+                "name": "ScopeTree",
+                "from": "@stackra/scope/contracts"
+              }
+            }
+          ]
+        },
+        "grant": {
+          "class": "GrantScopeResolverDriver",
+          "from": "@stackra/scope",
+          "deps": [
+            {
+              "class": {
+                "name": "GrantedScopes",
+                "from": "@stackra/scope/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "ScopeTree",
+                "from": "@stackra/scope/contracts"
+              }
+            }
+          ]
+        },
+        "header": {
+          "class": "HeaderScopeResolverDriver",
+          "from": "@stackra/scope",
+          "deps": [
+            {
+              "class": {
+                "name": "ScopeTree",
+                "from": "@stackra/scope/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "GrantedScopes",
+                "from": "@stackra/scope/contracts"
+              }
+            }
+          ]
+        },
+        "memory": {
+          "class": "MemoryScopeResolverDriver",
+          "from": "@stackra/scope",
+          "deps": [
+            {
+              "class": {
+                "name": "ScopeTree",
+                "from": "@stackra/scope/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "ScopeConfig",
+                "from": "@stackra/scope"
+              }
+            }
+          ]
+        },
+        "root": {
+          "class": "RootScopeResolverDriver",
+          "from": "@stackra/scope",
+          "deps": [
+            {
+              "class": {
+                "name": "ScopeTree",
+                "from": "@stackra/scope/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "ScopeConfig",
+                "from": "@stackra/scope"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/scope"
+    },
+    {
+      "port": "ScopeTree",
+      "key": "scope.ScopeTree",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemoryScopeTreeDriver",
+          "from": "@stackra/scope"
+        },
+        "postgres": {
+          "class": "PostgresScopeTreeDriver",
+          "from": "@stackra/scope/node",
+          "deps": [
+            {
+              "class": {
+                "name": "ScopeNodeService",
+                "from": "@stackra/scope/node"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "from": "@stackra/scope"
+    },
+    {
+      "port": "CacheNamespace",
+      "key": "cache.CacheNamespace",
+      "candidates": ["scope"],
+      "classes": {
+        "scope": {
+          "class": "ScopeCacheNamespaceDriver",
+          "from": "@stackra/scope",
+          "deps": [
+            {
+              "class": {
+                "name": "ContextStorage",
+                "from": "@stackra/actions/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/scope"
+    },
+    {
+      "port": "Storage",
+      "key": "storage.Storage",
+      "candidates": ["web", "memory", "native"],
+      "classes": {
+        "web": {
+          "class": "WebStorageDriver",
+          "from": "@stackra/storage/browser"
+        },
+        "memory": {
+          "class": "MemoryStorageDriver",
+          "from": "@stackra/storage"
+        },
+        "native": {
+          "class": "NativeStorageDriver",
+          "from": "@stackra/storage/native"
+        }
+      },
+      "selectedBy": "config:storage.driver",
+      "config": {
+        "class": "StorageConfig",
+        "from": "@stackra/storage"
+      },
+      "from": "@stackra/storage"
+    },
+    {
+      "port": "PayloadSeal",
+      "key": "storage.PayloadSeal",
+      "candidates": ["memory", "web_crypto", "safe_storage"],
+      "classes": {
+        "memory": {
+          "class": "MemoryPayloadSealDriver",
+          "from": "@stackra/storage",
+          "deps": [
+            {
+              "class": {
+                "name": "Storage",
+                "from": "@stackra/storage/contracts"
+              }
+            }
+          ]
+        },
+        "web_crypto": {
+          "class": "WebCryptoPayloadSealDriver",
+          "from": "@stackra/storage",
+          "deps": [
+            {
+              "class": {
+                "name": "Storage",
+                "from": "@stackra/storage/contracts"
+              }
+            }
+          ]
+        },
+        "safe_storage": {
+          "class": "SafeStoragePayloadSealDriver",
+          "from": "@stackra/storage/desktop",
+          "deps": [
+            {
+              "class": {
+                "name": "Storage",
+                "from": "@stackra/storage/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/storage"
+    },
+    {
       "port": "CustomHostnames",
       "key": "tenancy.CustomHostnames",
       "candidates": ["cloudflare", "memory"],
@@ -3449,446 +3889,6 @@
         }
       },
       "from": "@stackra/webhooks"
-    },
-    {
-      "port": "BrokerPublisher",
-      "key": "queue.BrokerPublisher",
-      "candidates": ["memory", "topic", "valkey", "cloudflare_queues"],
-      "classes": {
-        "memory": {
-          "class": "MemoryBrokerPublisherDriver",
-          "from": "@stackra/queue"
-        },
-        "topic": {
-          "class": "TopicBrokerPublisherDriver",
-          "from": "@stackra/queue"
-        },
-        "valkey": {
-          "class": "ValkeyBrokerPublisherDriver",
-          "from": "@stackra/queue/node",
-          "deps": [
-            {
-              "class": {
-                "name": "BrokerConfig",
-                "from": "@stackra/queue"
-              }
-            }
-          ]
-        },
-        "cloudflare_queues": {
-          "class": "CloudflareQueuesBrokerPublisherDriver",
-          "from": "@stackra/queue/worker",
-          "deps": [
-            {
-              "class": {
-                "name": "BrokerConfig",
-                "from": "@stackra/queue"
-              }
-            }
-          ]
-        }
-      },
-      "selectedBy": "config:queue.broker.driver",
-      "config": {
-        "class": "BrokerConfig",
-        "from": "@stackra/queue"
-      },
-      "from": "@stackra/queue"
-    },
-    {
-      "port": "QueueDriver",
-      "key": "queue.QueueDriver",
-      "candidates": ["memory", "broker", "postgres", "cloudflare_queues"],
-      "classes": {
-        "memory": {
-          "class": "MemoryQueueDriver",
-          "from": "@stackra/queue"
-        },
-        "broker": {
-          "class": "BrokerQueueDriver",
-          "from": "@stackra/queue/node",
-          "deps": [
-            {
-              "class": {
-                "name": "BrokerPublisher",
-                "from": "@stackra/queue/contracts"
-              }
-            },
-            {
-              "class": {
-                "name": "Database",
-                "from": "@stackra/database"
-              }
-            }
-          ]
-        },
-        "postgres": {
-          "class": "PostgresQueueDriver",
-          "from": "@stackra/queue/node",
-          "deps": [
-            {
-              "class": {
-                "name": "Database",
-                "from": "@stackra/database"
-              }
-            }
-          ]
-        },
-        "cloudflare_queues": {
-          "class": "CloudflareQueuesQueueDriver",
-          "from": "@stackra/queue/worker",
-          "deps": [
-            {
-              "class": {
-                "name": "BrokerPublisher",
-                "from": "@stackra/queue/contracts"
-              }
-            },
-            {
-              "class": {
-                "name": "Database",
-                "from": "@stackra/database"
-              }
-            },
-            {
-              "class": {
-                "name": "Clock",
-                "from": "@stackra/contracts"
-              }
-            },
-            {
-              "class": {
-                "name": "QueueConfig",
-                "from": "@stackra/queue"
-              }
-            }
-          ]
-        }
-      },
-      "selectedBy": "config:queue.driver",
-      "config": {
-        "class": "QueueConfig",
-        "from": "@stackra/queue"
-      },
-      "from": "@stackra/queue"
-    },
-    {
-      "port": "HealthIndicator",
-      "key": "contracts.HealthIndicator",
-      "candidates": ["queue"],
-      "classes": {
-        "queue": {
-          "class": "QueueHealthIndicatorDriver",
-          "from": "@stackra/queue",
-          "deps": [
-            {
-              "class": {
-                "name": "QueueDriver",
-                "from": "@stackra/queue/contracts"
-              }
-            },
-            {
-              "class": {
-                "name": "QueueConfig",
-                "from": "@stackra/queue"
-              }
-            }
-          ]
-        }
-      },
-      "from": "@stackra/queue"
-    },
-    {
-      "port": "JobDispatcher",
-      "key": "actions.JobDispatcher",
-      "candidates": ["queue"],
-      "classes": {
-        "queue": {
-          "class": "QueueJobDispatcherDriver",
-          "from": "@stackra/queue",
-          "deps": [
-            {
-              "class": {
-                "name": "QueueService",
-                "from": "@stackra/queue"
-              }
-            }
-          ]
-        }
-      },
-      "from": "@stackra/queue"
-    },
-    {
-      "port": "CronScopes",
-      "key": "scheduler.CronScopes",
-      "candidates": ["memory"],
-      "classes": {
-        "memory": {
-          "class": "MemoryCronScopesDriver",
-          "from": "@stackra/scheduler"
-        }
-      },
-      "from": "@stackra/scheduler"
-    },
-    {
-      "port": "ScheduleDriver",
-      "key": "scheduler.ScheduleDriver",
-      "candidates": ["memory", "postgres"],
-      "classes": {
-        "memory": {
-          "class": "MemoryScheduleDriver",
-          "from": "@stackra/scheduler"
-        },
-        "postgres": {
-          "class": "PostgresScheduleDriver",
-          "from": "@stackra/scheduler/node",
-          "deps": [
-            {
-              "class": {
-                "name": "Database",
-                "from": "@stackra/database"
-              }
-            }
-          ],
-          "runtimes": ["node", "worker"]
-        }
-      },
-      "selectedBy": "config:scheduler.driver",
-      "config": {
-        "class": "SchedulerConfig",
-        "from": "@stackra/scheduler"
-      },
-      "from": "@stackra/scheduler"
-    },
-    {
-      "port": "ScopeResolver",
-      "key": "scope.ScopeResolver",
-      "candidates": ["chain", "claim", "grant", "header", "memory", "root"],
-      "classes": {
-        "chain": {
-          "class": "ChainScopeResolverDriver",
-          "from": "@stackra/scope",
-          "deps": [
-            {
-              "class": {
-                "name": "ScopeTree",
-                "from": "@stackra/scope/contracts"
-              }
-            },
-            {
-              "class": {
-                "name": "GrantedScopes",
-                "from": "@stackra/scope/contracts"
-              }
-            },
-            {
-              "class": {
-                "name": "ScopeConfig",
-                "from": "@stackra/scope"
-              }
-            }
-          ]
-        },
-        "claim": {
-          "class": "ClaimScopeResolverDriver",
-          "from": "@stackra/scope",
-          "deps": [
-            {
-              "class": {
-                "name": "ScopeTree",
-                "from": "@stackra/scope/contracts"
-              }
-            }
-          ]
-        },
-        "grant": {
-          "class": "GrantScopeResolverDriver",
-          "from": "@stackra/scope",
-          "deps": [
-            {
-              "class": {
-                "name": "GrantedScopes",
-                "from": "@stackra/scope/contracts"
-              }
-            },
-            {
-              "class": {
-                "name": "ScopeTree",
-                "from": "@stackra/scope/contracts"
-              }
-            }
-          ]
-        },
-        "header": {
-          "class": "HeaderScopeResolverDriver",
-          "from": "@stackra/scope",
-          "deps": [
-            {
-              "class": {
-                "name": "ScopeTree",
-                "from": "@stackra/scope/contracts"
-              }
-            },
-            {
-              "class": {
-                "name": "GrantedScopes",
-                "from": "@stackra/scope/contracts"
-              }
-            }
-          ]
-        },
-        "memory": {
-          "class": "MemoryScopeResolverDriver",
-          "from": "@stackra/scope",
-          "deps": [
-            {
-              "class": {
-                "name": "ScopeTree",
-                "from": "@stackra/scope/contracts"
-              }
-            },
-            {
-              "class": {
-                "name": "ScopeConfig",
-                "from": "@stackra/scope"
-              }
-            }
-          ]
-        },
-        "root": {
-          "class": "RootScopeResolverDriver",
-          "from": "@stackra/scope",
-          "deps": [
-            {
-              "class": {
-                "name": "ScopeTree",
-                "from": "@stackra/scope/contracts"
-              }
-            },
-            {
-              "class": {
-                "name": "ScopeConfig",
-                "from": "@stackra/scope"
-              }
-            }
-          ]
-        }
-      },
-      "from": "@stackra/scope"
-    },
-    {
-      "port": "ScopeTree",
-      "key": "scope.ScopeTree",
-      "candidates": ["memory", "postgres"],
-      "classes": {
-        "memory": {
-          "class": "MemoryScopeTreeDriver",
-          "from": "@stackra/scope"
-        },
-        "postgres": {
-          "class": "PostgresScopeTreeDriver",
-          "from": "@stackra/scope/node",
-          "deps": [
-            {
-              "class": {
-                "name": "ScopeNodeService",
-                "from": "@stackra/scope/node"
-              }
-            }
-          ],
-          "runtimes": ["node", "worker"]
-        }
-      },
-      "from": "@stackra/scope"
-    },
-    {
-      "port": "CacheNamespace",
-      "key": "cache.CacheNamespace",
-      "candidates": ["scope"],
-      "classes": {
-        "scope": {
-          "class": "ScopeCacheNamespaceDriver",
-          "from": "@stackra/scope",
-          "deps": [
-            {
-              "class": {
-                "name": "ContextStorage",
-                "from": "@stackra/actions/contracts"
-              }
-            }
-          ]
-        }
-      },
-      "from": "@stackra/scope"
-    },
-    {
-      "port": "Storage",
-      "key": "storage.Storage",
-      "candidates": ["web", "memory", "native"],
-      "classes": {
-        "web": {
-          "class": "WebStorageDriver",
-          "from": "@stackra/storage/browser"
-        },
-        "memory": {
-          "class": "MemoryStorageDriver",
-          "from": "@stackra/storage"
-        },
-        "native": {
-          "class": "NativeStorageDriver",
-          "from": "@stackra/storage/native"
-        }
-      },
-      "selectedBy": "config:storage.driver",
-      "config": {
-        "class": "StorageConfig",
-        "from": "@stackra/storage"
-      },
-      "from": "@stackra/storage"
-    },
-    {
-      "port": "PayloadSeal",
-      "key": "storage.PayloadSeal",
-      "candidates": ["memory", "web_crypto", "safe_storage"],
-      "classes": {
-        "memory": {
-          "class": "MemoryPayloadSealDriver",
-          "from": "@stackra/storage",
-          "deps": [
-            {
-              "class": {
-                "name": "Storage",
-                "from": "@stackra/storage/contracts"
-              }
-            }
-          ]
-        },
-        "web_crypto": {
-          "class": "WebCryptoPayloadSealDriver",
-          "from": "@stackra/storage",
-          "deps": [
-            {
-              "class": {
-                "name": "Storage",
-                "from": "@stackra/storage/contracts"
-              }
-            }
-          ]
-        },
-        "safe_storage": {
-          "class": "SafeStoragePayloadSealDriver",
-          "from": "@stackra/storage/desktop",
-          "deps": [
-            {
-              "class": {
-                "name": "Storage",
-                "from": "@stackra/storage/contracts"
-              }
-            }
-          ]
-        }
-      },
-      "from": "@stackra/storage"
     }
   ],
   "integrations": [],
@@ -4099,28 +4099,6 @@
       "from": "@stackra/database"
     },
     {
-      "name": "tenant:create",
-      "aliases": [],
-      "hidden": false,
-      "audit": true,
-      "bin": false,
-      "class": "TenantCreateCommand",
-      "file": "src/node/commands/tenant-create.command.ts",
-      "entry": "node",
-      "from": "@stackra/tenancy"
-    },
-    {
-      "name": "tenant:list",
-      "aliases": [],
-      "hidden": false,
-      "audit": true,
-      "bin": false,
-      "class": "TenantListCommand",
-      "file": "src/node/commands/tenant-list.command.ts",
-      "entry": "node",
-      "from": "@stackra/tenancy"
-    },
-    {
       "name": "queue:failed",
       "aliases": [],
       "hidden": false,
@@ -4152,6 +4130,28 @@
       "file": "src/node/commands/queue-work.command.ts",
       "entry": "node",
       "from": "@stackra/queue"
+    },
+    {
+      "name": "tenant:create",
+      "aliases": [],
+      "hidden": false,
+      "audit": true,
+      "bin": false,
+      "class": "TenantCreateCommand",
+      "file": "src/node/commands/tenant-create.command.ts",
+      "entry": "node",
+      "from": "@stackra/tenancy"
+    },
+    {
+      "name": "tenant:list",
+      "aliases": [],
+      "hidden": false,
+      "audit": true,
+      "bin": false,
+      "class": "TenantListCommand",
+      "file": "src/node/commands/tenant-list.command.ts",
+      "entry": "node",
+      "from": "@stackra/tenancy"
     }
   ],
   "encore": {
