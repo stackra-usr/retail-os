@@ -16,6 +16,7 @@ Start with **one deployed Stackra service**, [pos](pos/README.md). Dashboard, de
 Use Stackra's identity, tenancy, permissions, audit, queues and storage adapters where configured. Verify access on each action. Start with one store and one currency. Decide fiscal receipt requirements for the launch jurisdiction before collecting real payments. Add card terminals only with provider reconciliation and a tested recovery path for unknown outcomes.
 
 ## Evidence from Academorix
+[Production workflows and acceptance scenarios](production-reference.md)
 
 Reviewed the [Encore service tree](https://github.com/academorix/academorix-legacy/tree/c0e828e61fee2196a499d6aa780fdd88cc03bcff/services), its service summaries and selected transaction code and tests. This is an architectural comparison. No Academorix code or data is included.
 
