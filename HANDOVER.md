@@ -1,8 +1,7 @@
 # Retail OS handover
 
 **Repository** [stackra-usr/retail-os](https://github.com/stackra-usr/retail-os) · **Branch** `main`
-· **Reviewed code** [1cdca76](https://github.com/stackra-usr/retail-os/commit/1cdca76) plus
-Milestone 3 on `main`
+· **Reviewed code** [8ee4363](https://github.com/stackra-usr/retail-os/commit/8ee4363)
 
 **Start here.** Retail OS has two Stackra backend services. Milestone 1 added persisted staff
 access. Milestone 2 added the first cash transaction path. Milestone 3 persists marketplace
@@ -254,7 +253,7 @@ independently in Retail OS.
 | f914d65     | Two services, 38 modules and marketplace rules      |
 | 2f0cf85     | Milestone 1 staff access, tenancy and till rules    |
 | 1cdca76     | Milestone 2 cash shift, sale, receipt and refund    |
-| this commit | Milestone 3 marketplace consent, install and revoke |
+| 8ee4363     | Milestone 3 marketplace consent, install and revoke |
 
 Update this handover after each milestone with the reviewed commit, tests actually run, remaining
 risks and the next observable outcome. Keep plans separate from shipped capabilities.
