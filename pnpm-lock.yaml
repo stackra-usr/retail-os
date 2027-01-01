@@ -195,7 +195,19 @@ catalogs:
     '@mikro-orm/pglite':
       specifier: 7.2.5
       version: 7.2.5
+    '@stackra/clients':
+      specifier: 0.37.1
+      version: 0.37.1
     '@stackra/devices':
+      specifier: 0.37.1
+      version: 0.37.1
+    '@stackra/documents':
+      specifier: 0.37.1
+      version: 0.37.1
+    '@stackra/fiscal':
+      specifier: 0.37.1
+      version: 0.37.1
+    '@stackra/integrations':
       specifier: 0.37.1
       version: 0.37.1
     '@stackra/ledger':
@@ -1204,6 +1216,9 @@ importers:
       '@stackra/cache':
         specifier: catalog:stackra
         version: 0.37.1(@types/react@19.3.0)(cac@7.1.1)(commander@15.1.0)(react-devtools-core@6.1.5)(react@19.3.0)(supports-color@8.1.1)
+      '@stackra/clients':
+        specifier: 'catalog:'
+        version: 0.37.1(a7354cdebc204f34431276349c57be29)
       '@stackra/config':
         specifier: catalog:stackra
         version: 0.37.1(react@19.3.0)
@@ -1225,6 +1240,9 @@ importers:
       '@stackra/devices':
         specifier: 'catalog:'
         version: 0.37.1(1bdf7e94f8c021b08bb782f6752e2158)
+      '@stackra/documents':
+        specifier: 'catalog:'
+        version: 0.37.1(fcf25a92d272bc518c2baec7db3cec99)
       '@stackra/entitlements':
         specifier: catalog:stackra
         version: 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(@types/react@19.3.0)(cac@7.1.1)(commander@15.1.0)(react-devtools-core@6.1.5)(react@19.3.0)(supports-color@8.1.1)
@@ -1237,12 +1255,18 @@ importers:
       '@stackra/filesystem':
         specifier: catalog:stackra
         version: 0.37.1(43d04ef32267635cefd550d998976c3b)
+      '@stackra/fiscal':
+        specifier: 'catalog:'
+        version: 0.37.1(43d04ef32267635cefd550d998976c3b)
       '@stackra/iam':
         specifier: catalog:stackra
         version: 0.37.1(301bdaa1e25112a9532641994e6b0a0d)
       '@stackra/identity':
         specifier: catalog:stackra
         version: 0.37.1(44b0b4e92ecdfb7e1940bc71ff79217b)
+      '@stackra/integrations':
+        specifier: 'catalog:'
+        version: 0.37.1(a7354cdebc204f34431276349c57be29)
       '@stackra/ledger':
         specifier: 'catalog:'
         version: 0.37.1(925537c49715fc6809761055914aa5cd)
@@ -4275,6 +4299,15 @@ packages:
       electron:
         optional: true
       expo-file-system:
+        optional: true
+
+  '@stackra/fiscal@0.37.1':
+    resolution: {integrity: sha512-jpPuxufm64WDJWU3mnguzWagM/28SB0n2/4KYgwKQ4+8QTl5WU7Jzpecx+ON+bw3D+VVtMmOpWCORCl+yC0Ypw==}
+    engines: {node: '>=24.0.0'}
+    peerDependencies:
+      '@stackra/testing': 0.37.1
+    peerDependenciesMeta:
+      '@stackra/testing':
         optional: true
 
   '@stackra/gen@0.37.1':
@@ -17131,6 +17164,25 @@ snapshots:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
       - '@stackra/testing'
+      - react
+      - supports-color
+
+  '@stackra/fiscal@0.37.1(43d04ef32267635cefd550d998976c3b)':
+    dependencies:
+      '@stackra/container': 0.37.1(react@19.3.0)
+      '@stackra/contracts': 0.37.1
+      '@stackra/errors': 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/market-packs': 0.37.1(43d04ef32267635cefd550d998976c3b)
+      '@stackra/money': 0.37.1(react@19.3.0)
+      '@stackra/validation': 0.37.1(react@19.3.0)
+      zod: 4.6.7
+    optionalDependencies:
+      '@stackra/testing': 0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5)
+    transitivePeerDependencies:
+      - '@aws-sdk/client-kms'
+      - '@aws-sdk/client-secrets-manager'
+      - electron
+      - expo-file-system
       - react
       - supports-color
 

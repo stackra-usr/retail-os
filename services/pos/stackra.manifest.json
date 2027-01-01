@@ -5090,6 +5090,22 @@
       "from": "@stackra/app"
     },
     {
+      "code": "server_refusal",
+      "kind": "internal",
+      "category": "internal",
+      "module": "clients",
+      "class": "ServerRefusalError",
+      "from": "@stackra/clients"
+    },
+    {
+      "code": "transport",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "clients",
+      "class": "TransportError",
+      "from": "@stackra/clients"
+    },
+    {
       "code": "append_only_write",
       "kind": "failed_precondition",
       "category": "precondition_failed",
@@ -5232,6 +5248,70 @@
       "module": "devices",
       "class": "PairingCodeInvalidError",
       "from": "@stackra/devices"
+    },
+    {
+      "code": "amount_words_unavailable",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "documents",
+      "class": "AmountWordsUnavailableError",
+      "from": "@stackra/documents"
+    },
+    {
+      "code": "document_value",
+      "kind": "validation",
+      "category": "validation",
+      "module": "documents",
+      "class": "DocumentValueError",
+      "from": "@stackra/documents"
+    },
+    {
+      "code": "invalid_document_template",
+      "kind": "validation",
+      "category": "validation",
+      "module": "documents",
+      "class": "InvalidDocumentTemplateError",
+      "from": "@stackra/documents"
+    },
+    {
+      "code": "pdf_engine_failed",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "documents",
+      "class": "PdfEngineFailedError",
+      "from": "@stackra/documents"
+    },
+    {
+      "code": "signature_envelope_closed",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "documents",
+      "class": "SignatureEnvelopeClosedError",
+      "from": "@stackra/documents"
+    },
+    {
+      "code": "signature_envelope_not_found",
+      "kind": "not_found",
+      "category": "not_found",
+      "module": "documents",
+      "class": "SignatureEnvelopeNotFoundError",
+      "from": "@stackra/documents"
+    },
+    {
+      "code": "signature_not_complete",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "documents",
+      "class": "SignatureNotCompleteError",
+      "from": "@stackra/documents"
+    },
+    {
+      "code": "signature_signer_unreachable",
+      "kind": "validation",
+      "category": "validation",
+      "module": "documents",
+      "class": "SignatureSignerUnreachableError",
+      "from": "@stackra/documents"
     },
     {
       "code": "catalogue_change_backdated",
@@ -5536,6 +5616,86 @@
       "module": "identity",
       "class": "WaitlistClosedError",
       "from": "@stackra/identity"
+    },
+    {
+      "code": "unmapped_account",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "integrations",
+      "class": "UnmappedAccountError",
+      "from": "@stackra/integrations"
+    },
+    {
+      "code": "malformed_edi",
+      "kind": "validation",
+      "category": "validation",
+      "module": "integrations",
+      "class": "MalformedEdiError",
+      "from": "@stackra/integrations"
+    },
+    {
+      "code": "connection_ambiguous",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "integrations",
+      "class": "ConnectionAmbiguousError",
+      "from": "@stackra/integrations"
+    },
+    {
+      "code": "connection_check_failed",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "integrations",
+      "class": "ConnectionCheckFailedError",
+      "from": "@stackra/integrations"
+    },
+    {
+      "code": "invalid_signature",
+      "kind": "unauthenticated",
+      "category": "unauthenticated",
+      "module": "integrations",
+      "class": "InvalidSignatureError",
+      "from": "@stackra/integrations"
+    },
+    {
+      "code": "no_provider",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "integrations",
+      "class": "NoProviderError",
+      "from": "@stackra/integrations"
+    },
+    {
+      "code": "provider_refused",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "integrations",
+      "class": "ProviderRefusedError",
+      "from": "@stackra/integrations"
+    },
+    {
+      "code": "provider_unavailable",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "integrations",
+      "class": "ProviderUnavailableError",
+      "from": "@stackra/integrations"
+    },
+    {
+      "code": "unbalanced_journal",
+      "kind": "validation",
+      "category": "validation",
+      "module": "integrations",
+      "class": "UnbalancedJournalError",
+      "from": "@stackra/integrations"
+    },
+    {
+      "code": "webhook_event_id_missing",
+      "kind": "validation",
+      "category": "validation",
+      "module": "integrations",
+      "class": "WebhookEventIdMissingError",
+      "from": "@stackra/integrations"
     },
     {
       "code": "unbalanced_posting",
@@ -11983,6 +12143,132 @@
       "from": "@stackra/cache"
     },
     {
+      "port": "AcknowledgementReader",
+      "key": "query.AcknowledgementReader",
+      "candidates": ["client"],
+      "classes": {
+        "client": {
+          "class": "ClientAcknowledgementReaderDriver",
+          "from": "@stackra/clients",
+          "deps": [
+            {
+              "class": {
+                "name": "ClientTransport",
+                "from": "@stackra/clients/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/clients"
+    },
+    {
+      "port": "MutationSender",
+      "key": "query.MutationSender",
+      "candidates": ["client"],
+      "classes": {
+        "client": {
+          "class": "ClientMutationSenderDriver",
+          "from": "@stackra/clients",
+          "deps": [
+            {
+              "class": {
+                "name": "ClientTransport",
+                "from": "@stackra/clients/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/clients"
+    },
+    {
+      "port": "ReplicaSource",
+      "key": "query.ReplicaSource",
+      "candidates": ["client"],
+      "classes": {
+        "client": {
+          "class": "ClientReplicaSourceDriver",
+          "from": "@stackra/clients",
+          "deps": [
+            {
+              "class": {
+                "name": "ClientTransport",
+                "from": "@stackra/clients/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/clients"
+    },
+    {
+      "port": "ClientTransport",
+      "key": "clients.ClientTransport",
+      "candidates": ["http"],
+      "classes": {
+        "http": {
+          "class": "HttpClientTransportDriver",
+          "from": "@stackra/clients",
+          "deps": [
+            {
+              "class": {
+                "name": "ClientsConfig",
+                "from": "@stackra/clients"
+              }
+            },
+            {
+              "class": {
+                "name": "ClientSession",
+                "from": "@stackra/clients/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/clients"
+    },
+    {
+      "port": "MeterServiceChannel",
+      "key": "entitlements.MeterServiceChannel",
+      "candidates": ["transport"],
+      "classes": {
+        "transport": {
+          "class": "TransportMeterServiceChannelDriver",
+          "from": "@stackra/clients",
+          "deps": [
+            {
+              "class": {
+                "name": "ClientTransport",
+                "from": "@stackra/clients/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/clients"
+    },
+    {
+      "port": "PlanServiceChannel",
+      "key": "entitlements.PlanServiceChannel",
+      "candidates": ["transport"],
+      "classes": {
+        "transport": {
+          "class": "TransportPlanServiceChannelDriver",
+          "from": "@stackra/clients",
+          "deps": [
+            {
+              "class": {
+                "name": "ClientTransport",
+                "from": "@stackra/clients/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/clients"
+    },
+    {
       "port": "SecretStore",
       "key": "config.SecretStore",
       "candidates": ["encore", "memory", "aws_secrets_manager", "file", "gcp_secret_manager"],
@@ -12641,6 +12927,70 @@
         }
       },
       "from": "@stackra/devices"
+    },
+    {
+      "port": "ESignatureProvider",
+      "key": "documents.ESignatureProvider",
+      "candidates": ["connection_e_signature", "memory_e_signature"],
+      "classes": {
+        "connection_e_signature": {
+          "class": "ConnectionESignatureDriver",
+          "from": "@stackra/documents",
+          "deps": [
+            {
+              "class": {
+                "name": "ProviderResolver",
+                "from": "@stackra/integrations"
+              }
+            }
+          ]
+        },
+        "memory_e_signature": {
+          "class": "MemoryESignatureDriver",
+          "from": "@stackra/documents"
+        }
+      },
+      "from": "@stackra/documents"
+    },
+    {
+      "port": "PdfAssembler",
+      "key": "documents.PdfAssembler",
+      "candidates": ["gotenberg"],
+      "classes": {
+        "gotenberg": {
+          "class": "GotenbergPdfAssemblerDriver",
+          "from": "@stackra/documents",
+          "deps": [
+            {
+              "class": {
+                "name": "DocumentsConfig",
+                "from": "@stackra/documents"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/documents"
+    },
+    {
+      "port": "PdfEngine",
+      "key": "documents.PdfEngine",
+      "candidates": ["gotenberg"],
+      "classes": {
+        "gotenberg": {
+          "class": "GotenbergPdfEngineDriver",
+          "from": "@stackra/documents",
+          "deps": [
+            {
+              "class": {
+                "name": "DocumentsConfig",
+                "from": "@stackra/documents"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/documents"
     },
     {
       "port": "RateLimitBudget",
@@ -13902,6 +14252,188 @@
         }
       },
       "from": "@stackra/identity"
+    },
+    {
+      "port": "ConnectionStore",
+      "key": "integrations.ConnectionStore",
+      "candidates": ["hosted", "local", "memory"],
+      "classes": {
+        "hosted": {
+          "class": "HostedConnectionStoreDriver",
+          "from": "@stackra/integrations",
+          "deps": [
+            {
+              "class": {
+                "name": "ConnectionContext",
+                "from": "@stackra/integrations/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "IntegrationRuntime",
+                "from": "@stackra/integrations"
+              }
+            },
+            {
+              "class": {
+                "name": "ConnectionHost",
+                "from": "@stackra/integrations"
+              }
+            }
+          ]
+        },
+        "local": {
+          "class": "LocalConnectionStoreDriver",
+          "from": "@stackra/integrations",
+          "deps": [
+            {
+              "class": {
+                "name": "ConnectionContext",
+                "from": "@stackra/integrations/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "IntegrationRuntime",
+                "from": "@stackra/integrations"
+              }
+            }
+          ]
+        },
+        "memory": {
+          "class": "MemoryConnectionStoreDriver",
+          "from": "@stackra/integrations",
+          "deps": [
+            {
+              "class": {
+                "name": "ConnectionContext",
+                "from": "@stackra/integrations/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "IntegrationRuntime",
+                "from": "@stackra/integrations"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/integrations"
+    },
+    {
+      "port": "ProviderDefaults",
+      "key": "integrations.ProviderDefaults",
+      "candidates": ["market_pack"],
+      "classes": {
+        "market_pack": {
+          "class": "MarketPackProviderDefaultsDriver",
+          "from": "@stackra/integrations",
+          "deps": [
+            {
+              "class": {
+                "name": "ProviderPackSource",
+                "from": "@stackra/integrations"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/integrations"
+    },
+    {
+      "port": "ManagedProvisioning",
+      "key": "integrations.ManagedProvisioning",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryManagedProvisioningDriver",
+          "from": "@stackra/integrations",
+          "deps": [
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/integrations"
+    },
+    {
+      "port": "ConnectionContext",
+      "key": "integrations.ConnectionContext",
+      "candidates": ["request"],
+      "classes": {
+        "request": {
+          "class": "RequestConnectionContextDriver",
+          "from": "@stackra/integrations",
+          "deps": [
+            {
+              "class": {
+                "name": "RequestContext",
+                "from": "@stackra/actions"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/integrations"
+    },
+    {
+      "port": "EdiMailbox",
+      "key": "integrations.EdiMailbox",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryEdiMailboxDriver",
+          "from": "@stackra/integrations"
+        }
+      },
+      "from": "@stackra/integrations"
+    },
+    {
+      "port": "AudioDevice",
+      "key": "integrations.AudioDevice",
+      "candidates": ["memory", "rtp"],
+      "classes": {
+        "memory": {
+          "class": "MemoryAudioDeviceDriver",
+          "from": "@stackra/integrations"
+        },
+        "rtp": {
+          "class": "RtpAudioDeviceDriver",
+          "from": "@stackra/integrations/node"
+        }
+      },
+      "from": "@stackra/integrations"
+    },
+    {
+      "port": "CmsSigner",
+      "key": "integrations.CmsSigner",
+      "candidates": ["pkijs"],
+      "classes": {
+        "pkijs": {
+          "class": "PkijsCmsSignerDriver",
+          "from": "@stackra/integrations/node",
+          "deps": [
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/integrations"
     },
     {
       "port": "CacheLock",
@@ -16118,7 +16650,22 @@
       "from": "@stackra/tenancy"
     }
   ],
-  "integrations": [],
+  "integrations": [
+    {
+      "key": "documents.documenso",
+      "class": "DocumensoIntegration",
+      "module": "documents",
+      "file": "src/core/drivers/documenso.integration.ts",
+      "connection": "DocumensoConnection",
+      "connectionFile": "src/core/drivers/documenso.connection.ts",
+      "roles": ["driver"],
+      "egress": {
+        "origin": "https://{host}",
+        "fields": ["host"]
+      },
+      "from": "@stackra/documents"
+    }
+  ],
   "sequences": [],
   "outcomes": [],
   "agents": [],
@@ -16199,6 +16746,16 @@
       "class": "CacheConfig",
       "field": "valkeyUrl",
       "from": "@stackra/cache"
+    },
+    {
+      "name": "DOCUMENTS_GOTENBERG_AUTHORIZATION",
+      "kind": "secret",
+      "type": "string",
+      "required": false,
+      "config": "documents",
+      "class": "DocumentsConfig",
+      "field": "gotenbergAuthorization",
+      "from": "@stackra/documents"
     },
     {
       "name": "IDENTITY_BFF_CLIENT_SECRET",

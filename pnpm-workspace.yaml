@@ -216,6 +216,10 @@ catalogs:
     '@stackra/devices': 0.37.1
     '@stackra/outbox': 0.37.1
     '@stackra/market-packs': 0.37.1
+    '@stackra/documents': 0.37.1
+    '@stackra/fiscal': 0.37.1
+    '@stackra/clients': 0.37.1
+    '@stackra/integrations': 0.37.1
   # HeroUI's design-system stylesheet (web and desktop).
   ui:
     react-aria-components: 1.22.1
