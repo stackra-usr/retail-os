@@ -2911,6 +2911,254 @@
         }
       }
     },
+    "/app/loyalty/redemptions/{reference}/confirm": {
+      "put": {
+        "operationId": "loyalty_kit_points_confirm_redemption",
+        "summary": "ConfirmRedemptionAction",
+        "tags": ["loyalty_kit"],
+        "x-stackra-action": "loyalty_kit.points.confirm_redemption@1",
+        "x-stackra-permission": "loyalty_kit.loyalty_account.redeem",
+        "x-stackra-risk": "L3",
+        "x-stackra-idempotency": "optional",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.ConfirmRedemptionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.ConfirmRedemptionOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/loyalty/accounts/{accountId}": {
+      "put": {
+        "operationId": "loyalty_kit_account_enroll",
+        "summary": "EnrollMemberAction",
+        "tags": ["loyalty_kit"],
+        "x-stackra-action": "loyalty_kit.account.enroll@1",
+        "x-stackra-permission": "loyalty_kit.loyalty_account.enroll",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "optional",
+        "x-stackra-refusals": ["not_own_principal"],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.EnrollMemberInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.EnrollMemberOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/loyalty/accounts/{accountId}/freeze": {
+      "put": {
+        "operationId": "loyalty_kit_account_freeze",
+        "summary": "FreezeAccountAction",
+        "tags": ["loyalty_kit"],
+        "x-stackra-action": "loyalty_kit.account.freeze@1",
+        "x-stackra-permission": "loyalty_kit.loyalty_account.freeze",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "optional",
+        "x-stackra-refusals": ["forbidden"],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.FreezeAccountInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.FreezeAccountOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/loyalty/redemptions": {
+      "post": {
+        "operationId": "loyalty_kit_points_redeem",
+        "summary": "RedeemPointsAction",
+        "tags": ["loyalty_kit"],
+        "x-stackra-action": "loyalty_kit.points.redeem@1",
+        "x-stackra-permission": "loyalty_kit.loyalty_account.redeem",
+        "x-stackra-risk": "L3",
+        "x-stackra-idempotency": "required",
+        "x-stackra-refusals": ["rate_limited"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.RedeemPointsInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.RedeemPointsOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/loyalty/accounts/{accountId}/balance": {
+      "get": {
+        "operationId": "loyalty_kit_points_balance",
+        "summary": "GetBalanceQuery",
+        "tags": ["loyalty_kit"],
+        "x-stackra-action": "loyalty_kit.points.balance@1",
+        "x-stackra-permission": "loyalty_kit.loyalty_account.read",
+        "x-stackra-risk": "L0",
+        "x-stackra-cache": {
+          "ttl": "1m",
+          "invalidateOn": [
+            "loyalty_kit.points.earned.v2",
+            "loyalty_kit.points.redeemed.v1",
+            "loyalty_kit.points.expired.v1",
+            "loyalty_kit.points.taken_back.v1",
+            "loyalty_kit.points.imported.v1"
+          ]
+        },
+        "x-stackra-refusals": ["forbidden"],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.BalanceView"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/loyalty-accounts/search": {
+      "get": {
+        "operationId": "loyalty_kit_loyalty_account_search",
+        "summary": "SearchLoyaltyAccountQuery",
+        "tags": ["loyalty_kit"],
+        "x-stackra-action": "loyalty_kit.loyalty_account.search@1",
+        "x-stackra-permission": "loyalty_kit.loyalty_account.read",
+        "x-stackra-risk": "L0",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.SearchQueryOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/holds/place": {
       "post": {
         "operationId": "privacy_hold_place",

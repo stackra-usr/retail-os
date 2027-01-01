@@ -85,7 +85,7 @@
       "class": "LoyaltyModule",
       "file": "src/modules/loyalty/loyalty.module.ts",
       "exports": ["LoyaltyService", "LoyaltyAccountRecordService"],
-      "dependsOn": []
+      "dependsOn": ["customers"]
     },
     {
       "key": "organizations",
@@ -257,7 +257,12 @@
       "kind": "replaces",
       "target": "class",
       "from": "@stackra/container",
-      "targets": []
+      "targets": [
+        "WorkerRerankerDriver.rerank",
+        "WorkerSearchQueryLogDriver.record",
+        "WorkerSearchQueryLogDriver.popular",
+        "WorkerSynonymSourceDriver.setsOf"
+      ]
     },
     {
       "name": "Journaled",
@@ -268,6 +273,24 @@
     }
   ],
   "replaces": [
+    {
+      "class": "WorkerRerankerDriver",
+      "file": "src/modules/catalog/drivers/worker-reranker.driver.ts",
+      "replaces": "Reranker",
+      "from": "@stackra/search/contracts"
+    },
+    {
+      "class": "WorkerSearchQueryLogDriver",
+      "file": "src/modules/catalog/drivers/worker-search-query-log.driver.ts",
+      "replaces": "SearchQueryLog",
+      "from": "@stackra/search/contracts"
+    },
+    {
+      "class": "WorkerSynonymSourceDriver",
+      "file": "src/modules/catalog/drivers/worker-synonym-source.driver.ts",
+      "replaces": "SynonymSource",
+      "from": "@stackra/search/contracts"
+    },
     {
       "class": "PostgresHoldRegistryDriver",
       "file": "src/modules/compliance/drivers/postgres-hold-registry.driver.ts",
@@ -2984,6 +3007,293 @@
       "from": "@stackra/identity"
     },
     {
+      "key": "loyalty_kit.points.confirm_redemption@1",
+      "kind": "action",
+      "module": "loyalty_kit",
+      "class": "ConfirmRedemptionAction",
+      "file": "src/node/actions/confirm-redemption.action.ts",
+      "permission": "loyalty_kit.loyalty_account.redeem",
+      "risk": "L3",
+      "actors": ["user", "service"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/loyalty/redemptions/:reference/confirm",
+        "derived": false
+      },
+      "toolOff": "a confirmation is the host's, after its own step succeeded, not an agent's",
+      "input": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.ConfirmRedemptionInput"
+      },
+      "output": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.ConfirmRedemptionOutput"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.points.earn_visit@1",
+      "kind": "action",
+      "module": "loyalty_kit",
+      "class": "EarnVisitAction",
+      "file": "src/node/actions/earn-visit.action.ts",
+      "permission": "loyalty_kit.loyalty_account.stamp",
+      "risk": "L3",
+      "actors": ["service"],
+      "idempotency": "optional",
+      "area": "app",
+      "input": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.EarnVisitInput"
+      },
+      "output": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.EarnVisitOutput"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.account.enroll@1",
+      "kind": "action",
+      "module": "loyalty_kit",
+      "class": "EnrollMemberAction",
+      "file": "src/node/actions/enroll-member.action.ts",
+      "permission": "loyalty_kit.loyalty_account.enroll",
+      "risk": "L2",
+      "actors": ["user", "agent", "service"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/loyalty/accounts/:accountId",
+        "derived": false
+      },
+      "tool": {
+        "name": "loyalty_kit_account_enroll",
+        "default": false,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.EnrollMemberInput"
+      },
+      "output": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.EnrollMemberOutput"
+      },
+      "refusals": ["not_own_principal"],
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.points.expire@1",
+      "kind": "action",
+      "module": "loyalty_kit",
+      "class": "ExpirePointsAction",
+      "file": "src/node/actions/expire-points.action.ts",
+      "permission": "loyalty_kit.loyalty_account.expire",
+      "risk": "L3",
+      "actors": ["system"],
+      "area": "app",
+      "job": {
+        "unique": true,
+        "timeout": "5m",
+        "retries": 3,
+        "cron": {
+          "schedule": "0 3 * * *",
+          "perScope": true,
+          "input": {
+            "batchSize": 500
+          }
+        }
+      },
+      "input": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.ExpirePointsInput"
+      },
+      "output": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.ExpirePointsOutput"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.account.freeze@1",
+      "kind": "action",
+      "module": "loyalty_kit",
+      "class": "FreezeAccountAction",
+      "file": "src/node/actions/freeze-account.action.ts",
+      "permission": "loyalty_kit.loyalty_account.freeze",
+      "risk": "L2",
+      "actors": ["user", "agent"],
+      "idempotency": "optional",
+      "area": "app",
+      "endpoint": {
+        "method": "PUT",
+        "path": "/app/loyalty/accounts/:accountId/freeze",
+        "derived": false
+      },
+      "tool": {
+        "name": "loyalty_kit_account_freeze",
+        "default": false,
+        "hints": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.FreezeAccountInput"
+      },
+      "output": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.FreezeAccountOutput"
+      },
+      "refusals": ["forbidden"],
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.points.redeem@1",
+      "kind": "action",
+      "module": "loyalty_kit",
+      "class": "RedeemPointsAction",
+      "file": "src/node/actions/redeem-points.action.ts",
+      "permission": "loyalty_kit.loyalty_account.redeem",
+      "risk": "L3",
+      "actors": ["user", "service"],
+      "idempotency": "required",
+      "rateLimit": {
+        "perMinute": 30
+      },
+      "area": "app",
+      "endpoint": {
+        "method": "POST",
+        "path": "/app/loyalty/redemptions",
+        "derived": false
+      },
+      "toolOff": "risk L3: not a tool unless the action says `tool: true` with a reason",
+      "input": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.RedeemPointsInput"
+      },
+      "output": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.RedeemPointsOutput"
+      },
+      "refusals": ["rate_limited"],
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.points.balance@1",
+      "kind": "query",
+      "module": "loyalty_kit",
+      "class": "GetBalanceQuery",
+      "file": "src/node/queries/get-balance.query.ts",
+      "permission": "loyalty_kit.loyalty_account.read",
+      "risk": "L0",
+      "actors": ["user", "agent", "service"],
+      "cache": {
+        "ttl": "1m",
+        "invalidateOn": [
+          "loyalty_kit.points.earned.v2",
+          "loyalty_kit.points.redeemed.v1",
+          "loyalty_kit.points.expired.v1",
+          "loyalty_kit.points.taken_back.v1",
+          "loyalty_kit.points.imported.v1"
+        ]
+      },
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/loyalty/accounts/:accountId/balance",
+        "derived": false
+      },
+      "tool": {
+        "name": "loyalty_kit_points_balance",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.GetBalanceInput"
+      },
+      "output": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.BalanceView"
+      },
+      "refusals": ["forbidden"],
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.points.stats_today@1",
+      "kind": "query",
+      "module": "loyalty_kit",
+      "class": "PointsIssuedQuery",
+      "file": "src/node/queries/points-issued.query.ts",
+      "permission": "loyalty_kit.loyalty_account.read",
+      "risk": "L0",
+      "actors": ["user"],
+      "cache": {
+        "ttl": "5m",
+        "invalidateOn": [
+          "loyalty_kit.points.earned.v2",
+          "loyalty_kit.points.redeemed.v1",
+          "loyalty_kit.points.imported.v1"
+        ]
+      },
+      "area": "app",
+      "endpoint": false,
+      "tool": {
+        "name": "loyalty_kit_points_stats_today",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.PointsIssuedInput"
+      },
+      "output": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.PointsIssuedView"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.loyalty_account.search@1",
+      "kind": "query",
+      "module": "loyalty_kit",
+      "class": "SearchLoyaltyAccountQuery",
+      "file": ".stackra/gen/search.ts",
+      "permission": "loyalty_kit.loyalty_account.read",
+      "risk": "L0",
+      "actors": ["user", "agent", "service"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/loyalty-accounts/search",
+        "derived": true
+      },
+      "tool": {
+        "name": "loyalty_kit_loyalty_account_search",
+        "default": true,
+        "hints": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      "input": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.SearchQueryInput"
+      },
+      "output": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.SearchQueryOutput"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
       "key": "privacy.subject.erase@1",
       "kind": "action",
       "module": "privacy",
@@ -3333,6 +3643,90 @@
         "$ref": "@stackra/identity#/schemas/identity.WaitlistEntryAdmitted"
       },
       "from": "@stackra/identity"
+    },
+    {
+      "name": "loyalty_kit.account.enrolled.v1",
+      "module": "loyalty_kit",
+      "class": "AccountEnrolled",
+      "file": "src/node/events/account-enrolled.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.AccountEnrolled"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "name": "loyalty_kit.account.frozen.v1",
+      "module": "loyalty_kit",
+      "class": "AccountFrozen",
+      "file": "src/node/events/account-frozen.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.AccountFrozen"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "name": "loyalty_kit.points.earned.v2",
+      "module": "loyalty_kit",
+      "class": "PointsEarned",
+      "file": "src/node/events/points-earned.event.ts",
+      "kind": "integration",
+      "version": 2,
+      "fields": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.PointsEarned"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "name": "loyalty_kit.points.expired.v1",
+      "module": "loyalty_kit",
+      "class": "PointsExpired",
+      "file": "src/node/events/points-expired.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.PointsExpired"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "name": "loyalty_kit.points.imported.v1",
+      "module": "loyalty_kit",
+      "class": "PointsImported",
+      "file": "src/node/events/points-imported.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.PointsImported"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "name": "loyalty_kit.points.redeemed.v1",
+      "module": "loyalty_kit",
+      "class": "PointsRedeemed",
+      "file": "src/node/events/points-redeemed.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.PointsRedeemed"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "name": "loyalty_kit.points.taken_back.v1",
+      "module": "loyalty_kit",
+      "class": "PointsTakenBack",
+      "file": "src/node/events/points-taken-back.event.ts",
+      "kind": "integration",
+      "version": 1,
+      "fields": {
+        "$ref": "@stackra/loyalty-kit#/schemas/loyalty_kit.PointsTakenBack"
+      },
+      "from": "@stackra/loyalty-kit"
     },
     {
       "name": "privacy.subject.erased.v1",
@@ -4135,6 +4529,61 @@
       "member": "invite",
       "file": "src/node/access/waitlist-entry.permissions.ts",
       "from": "@stackra/identity"
+    },
+    {
+      "key": "loyalty_kit.loyalty_account.read",
+      "risk": "L0",
+      "class": "LoyaltyAccountPermissions",
+      "module": "loyalty_kit",
+      "member": "read",
+      "file": "src/node/access/loyalty-account.permissions.ts",
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.loyalty_account.enroll",
+      "risk": "L2",
+      "class": "LoyaltyAccountPermissions",
+      "module": "loyalty_kit",
+      "member": "enroll",
+      "file": "src/node/access/loyalty-account.permissions.ts",
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.loyalty_account.freeze",
+      "risk": "L2",
+      "class": "LoyaltyAccountPermissions",
+      "module": "loyalty_kit",
+      "member": "freeze",
+      "file": "src/node/access/loyalty-account.permissions.ts",
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.loyalty_account.redeem",
+      "risk": "L3",
+      "class": "LoyaltyAccountPermissions",
+      "module": "loyalty_kit",
+      "member": "redeem",
+      "file": "src/node/access/loyalty-account.permissions.ts",
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.loyalty_account.expire",
+      "risk": "L3",
+      "class": "LoyaltyAccountPermissions",
+      "module": "loyalty_kit",
+      "member": "expire",
+      "file": "src/node/access/loyalty-account.permissions.ts",
+      "system": true,
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.loyalty_account.stamp",
+      "risk": "L3",
+      "class": "LoyaltyAccountPermissions",
+      "module": "loyalty_kit",
+      "member": "stamp",
+      "file": "src/node/access/loyalty-account.permissions.ts",
+      "from": "@stackra/loyalty-kit"
     },
     {
       "key": "privacy.hold.place",
@@ -5034,6 +5483,38 @@
       "from": "@stackra/locking"
     },
     {
+      "code": "account_frozen",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "loyalty_kit",
+      "class": "AccountFrozenError",
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "code": "insufficient_points",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "loyalty_kit",
+      "class": "InsufficientPointsError",
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "code": "not_a_member",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "loyalty_kit",
+      "class": "NotAMemberError",
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "code": "not_own_principal",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "loyalty_kit",
+      "class": "NotOwnPrincipalError",
+      "from": "@stackra/loyalty-kit"
+    },
+    {
       "code": "job_claim_not_loaded",
       "kind": "internal",
       "category": "internal",
@@ -5176,6 +5657,94 @@
       "module": "scope",
       "class": "ScopeUnresolvedError",
       "from": "@stackra/scope"
+    },
+    {
+      "code": "search_cursor_invalid",
+      "kind": "validation",
+      "category": "validation",
+      "module": "search",
+      "class": "SearchCursorInvalidError",
+      "from": "@stackra/search"
+    },
+    {
+      "code": "search_model_unknown",
+      "kind": "not_found",
+      "category": "not_found",
+      "module": "search",
+      "class": "SearchModelUnknownError",
+      "from": "@stackra/search"
+    },
+    {
+      "code": "promotion_base_stale",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "settings",
+      "class": "PromotionBaseStaleError",
+      "from": "@stackra/settings"
+    },
+    {
+      "code": "promotion_release_too_old",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "settings",
+      "class": "PromotionReleaseTooOldError",
+      "from": "@stackra/settings"
+    },
+    {
+      "code": "setting_approver_role",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "settings",
+      "class": "SettingApproverRoleError",
+      "from": "@stackra/settings"
+    },
+    {
+      "code": "setting_below_floor",
+      "kind": "validation",
+      "category": "validation",
+      "module": "settings",
+      "class": "SettingBelowFloorError",
+      "from": "@stackra/settings"
+    },
+    {
+      "code": "setting_four_eyes",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "settings",
+      "class": "SettingFourEyesError",
+      "from": "@stackra/settings"
+    },
+    {
+      "code": "setting_revision_closed",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "settings",
+      "class": "SettingRevisionClosedError",
+      "from": "@stackra/settings"
+    },
+    {
+      "code": "setting_scope_refused",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "settings",
+      "class": "SettingScopeRefusedError",
+      "from": "@stackra/settings"
+    },
+    {
+      "code": "setting_value_invalid",
+      "kind": "validation",
+      "category": "validation",
+      "module": "settings",
+      "class": "SettingValueInvalidError",
+      "from": "@stackra/settings"
+    },
+    {
+      "code": "settings_locked",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "settings",
+      "class": "SettingsLockedError",
+      "from": "@stackra/settings"
     },
     {
       "code": "custom_hostname_invalid",
@@ -8767,6 +9336,210 @@
       "from": "@stackra/identity"
     },
     {
+      "key": "loyalty_kit.ledger_entry",
+      "class": "LedgerEntry",
+      "file": "src/node/models/ledger-entry.model.ts",
+      "table": "loyalty_kit.ledger_entries",
+      "publicId": "lpe",
+      "traits": ["HasPublicId", "BelongsToTenant", "AppendOnly"],
+      "entity": {
+        "module": "loyalty_kit",
+        "fields": [
+          {
+            "name": "memberId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "points",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "number"
+            },
+            "int": true
+          },
+          {
+            "name": "reference",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "enum",
+              "name": "EntryKind",
+              "values": ["earn", "redeem", "expire", "adjust", "hold", "release"],
+              "module": "loyalty_kit"
+            }
+          },
+          {
+            "name": "at",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "lpe"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "name": "account",
+            "kind": "m:1",
+            "target": "LoyaltyAccount",
+            "targetModule": "loyalty_kit",
+            "nullable": true,
+            "ref": true,
+            "options": {}
+          }
+        ],
+        "optional": [],
+        "computed": []
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "key": "loyalty_kit.loyalty_account",
+      "class": "LoyaltyAccount",
+      "file": "src/node/models/loyalty-account.model.ts",
+      "table": "loyalty_kit.loyalty_accounts",
+      "publicId": "lac",
+      "traits": ["HasPublicId", "BelongsToTenant", "Timestamps", "Versioned", "SoftDeletes"],
+      "searchable": true,
+      "entity": {
+        "module": "loyalty_kit",
+        "fields": [
+          {
+            "name": "memberId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "tier",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "enum",
+              "name": "LoyaltyTier",
+              "values": ["bronze", "silver", "gold"],
+              "module": "loyalty_kit"
+            },
+            "default": "bronze"
+          },
+          {
+            "name": "isFrozen",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "boolean"
+            },
+            "default": false
+          },
+          {
+            "name": "frozenAt",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "notes",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "schema",
+              "name": "AccountNotes",
+              "module": "loyalty_kit"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "lac"
+            }
+          },
+          {
+            "name": "deletedAt",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "version",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "number"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": [],
+        "computed": ["canTransact"]
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
       "key": "scope.scope_node",
       "class": "ScopeNode",
       "file": "src/node/models/scope-node.model.ts",
@@ -8832,6 +9605,323 @@
         "computed": []
       },
       "from": "@stackra/scope"
+    },
+    {
+      "key": "settings.stored_setting_revision",
+      "class": "StoredSettingRevision",
+      "file": "src/node/models/stored-setting-revision.model.ts",
+      "table": "settings.stored_setting_revisions",
+      "publicId": "ssr",
+      "traits": ["HasPublicId", "BelongsToTenantOrPlatform", "Timestamps", "MovesWithScope"],
+      "entity": {
+        "module": "settings",
+        "fields": [
+          {
+            "name": "values",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "hatch",
+              "source": "SETTING_VALUES_SCHEMA",
+              "imports": [
+                ["SETTING_VALUES_SCHEMA", "#node/constants/setting-values-schema.constant"]
+              ]
+            }
+          },
+          {
+            "name": "previous",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "hatch",
+              "source": "SETTING_VALUES_SCHEMA",
+              "imports": [
+                ["SETTING_VALUES_SCHEMA", "#node/constants/setting-values-schema.constant"]
+              ]
+            }
+          },
+          {
+            "name": "groupKey",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "scopeId",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          },
+          {
+            "name": "scopePath",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "public_id",
+              "prefix": "usr"
+            }
+          },
+          {
+            "name": "removed",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "string"
+              }
+            }
+          },
+          {
+            "name": "locked",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "string"
+              }
+            }
+          },
+          {
+            "name": "author",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "reason",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "enum",
+              "name": "SettingEnvironment",
+              "values": ["live", "sandbox", "setup"],
+              "module": "settings"
+            }
+          },
+          {
+            "name": "breakGlass",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "boolean"
+            }
+          },
+          {
+            "name": "status",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "enum",
+              "name": "SettingRevisionStatus",
+              "values": ["pending", "scheduled", "applied", "rejected"],
+              "module": "settings"
+            }
+          },
+          {
+            "name": "effectiveAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "decidedBy",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "approvalRole",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "appliedAt",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "ssr"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": [],
+        "computed": []
+      },
+      "from": "@stackra/settings"
+    },
+    {
+      "key": "settings.stored_setting",
+      "class": "StoredSetting",
+      "file": "src/node/models/stored-setting.model.ts",
+      "table": "settings.stored_settings",
+      "publicId": "sst",
+      "traits": ["HasPublicId", "BelongsToTenantOrPlatform", "Timestamps", "MovesWithScope"],
+      "entity": {
+        "module": "settings",
+        "fields": [
+          {
+            "name": "values",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "hatch",
+              "source": "SETTING_VALUES_SCHEMA",
+              "imports": [
+                ["SETTING_VALUES_SCHEMA", "#node/constants/setting-values-schema.constant"]
+              ]
+            }
+          },
+          {
+            "name": "groupKey",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "scopeId",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          },
+          {
+            "name": "scopePath",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "public_id",
+              "prefix": "usr"
+            }
+          },
+          {
+            "name": "locked",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "string"
+              }
+            }
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "public_id",
+              "prefix": "sst"
+            }
+          },
+          {
+            "name": "createdAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
+            "name": "tenantId",
+            "optional": false,
+            "nullable": true,
+            "type": {
+              "kind": "public_id",
+              "prefix": "scp"
+            }
+          }
+        ],
+        "relations": [],
+        "optional": [],
+        "computed": []
+      },
+      "from": "@stackra/settings"
     },
     {
       "key": "tenancy.approval_binding",
@@ -9832,6 +10922,26 @@
     }
   ],
   "drivers": [
+    {
+      "port": "Reranker",
+      "key": "search.Reranker",
+      "candidates": ["worker"]
+    },
+    {
+      "port": "SearchQueryLog",
+      "key": "search.SearchQueryLog",
+      "candidates": ["worker"]
+    },
+    {
+      "port": "SynonymSource",
+      "key": "search.SynonymSource",
+      "candidates": ["worker"]
+    },
+    {
+      "port": "LoyaltyMembers",
+      "key": "loyalty_kit.LoyaltyMembers",
+      "candidates": ["customer"]
+    },
     {
       "port": "AccessLogSink",
       "key": "access_log.AccessLogSink",
@@ -12726,6 +13836,59 @@
       "from": "@stackra/logger"
     },
     {
+      "port": "LoyaltyLedger",
+      "key": "loyalty_kit.LoyaltyLedger",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemoryLoyaltyLedgerDriver",
+          "from": "@stackra/loyalty-kit"
+        },
+        "postgres": {
+          "class": "PostgresLoyaltyLedgerDriver",
+          "from": "@stackra/loyalty-kit/node",
+          "deps": [
+            {
+              "class": {
+                "name": "LedgerEntry",
+                "from": "@stackra/loyalty-kit/node"
+              },
+              "of": {
+                "name": "journalOf",
+                "from": "@stackra/ledger/node"
+              }
+            }
+          ]
+        }
+      },
+      "selectedBy": "config:loyalty_kit.ledger",
+      "config": {
+        "class": "LoyaltyKitConfig",
+        "from": "@stackra/loyalty-kit"
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
+      "port": "LoyaltyTierPolicy",
+      "key": "loyalty_kit.LoyaltyTierPolicy",
+      "candidates": ["threshold"],
+      "classes": {
+        "threshold": {
+          "class": "ThresholdLoyaltyTierPolicyDriver",
+          "from": "@stackra/loyalty-kit/node",
+          "deps": [
+            {
+              "class": {
+                "name": "SettingsReader",
+                "from": "@stackra/settings"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/loyalty-kit"
+    },
+    {
       "port": "RateSource",
       "key": "money.RateSource",
       "candidates": ["memory"],
@@ -13243,6 +14406,424 @@
         }
       },
       "from": "@stackra/scope"
+    },
+    {
+      "port": "Recommender",
+      "key": "search.Recommender",
+      "candidates": ["memory", "http", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemoryRecommenderDriver",
+          "from": "@stackra/search"
+        },
+        "http": {
+          "class": "HttpRecommenderDriver",
+          "from": "@stackra/search/node",
+          "deps": [
+            {
+              "class": {
+                "name": "SearchConfig",
+                "from": "@stackra/search"
+              }
+            },
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
+              }
+            }
+          ]
+        },
+        "postgres": {
+          "class": "PostgresRecommenderDriver",
+          "from": "@stackra/search/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            },
+            {
+              "class": {
+                "name": "SearchConfig",
+                "from": "@stackra/search"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/search"
+    },
+    {
+      "port": "Reranker",
+      "key": "search.Reranker",
+      "candidates": ["memory", "http"],
+      "classes": {
+        "memory": {
+          "class": "MemoryRerankerDriver",
+          "from": "@stackra/search"
+        },
+        "http": {
+          "class": "HttpRerankerDriver",
+          "from": "@stackra/search/node",
+          "deps": [
+            {
+              "class": {
+                "name": "SearchConfig",
+                "from": "@stackra/search"
+              }
+            },
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/search"
+    },
+    {
+      "port": "SearchQueryLog",
+      "key": "search.SearchQueryLog",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemorySearchQueryLogDriver",
+          "from": "@stackra/search"
+        }
+      },
+      "from": "@stackra/search"
+    },
+    {
+      "port": "SearchDriver",
+      "key": "search.SearchDriver",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemorySearchDriver",
+          "from": "@stackra/search"
+        },
+        "postgres": {
+          "class": "PostgresSearchDriver",
+          "from": "@stackra/search/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ]
+        }
+      },
+      "selectedBy": "config:search.driver",
+      "config": {
+        "class": "SearchConfig",
+        "from": "@stackra/search"
+      },
+      "from": "@stackra/search"
+    },
+    {
+      "port": "SynonymSource",
+      "key": "search.SynonymSource",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemorySynonymSourceDriver",
+          "from": "@stackra/search"
+        }
+      },
+      "from": "@stackra/search"
+    },
+    {
+      "port": "VectorIndex",
+      "key": "search.VectorIndex",
+      "candidates": ["memory", "pgvector"],
+      "classes": {
+        "memory": {
+          "class": "MemoryVectorIndexDriver",
+          "from": "@stackra/search"
+        },
+        "pgvector": {
+          "class": "PgvectorVectorIndexDriver",
+          "from": "@stackra/search/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            },
+            {
+              "class": {
+                "name": "SearchConfig",
+                "from": "@stackra/search"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/search"
+    },
+    {
+      "port": "HealthIndicator",
+      "key": "contracts.HealthIndicator",
+      "candidates": ["search"],
+      "classes": {
+        "search": {
+          "class": "SearchHealthIndicatorDriver",
+          "from": "@stackra/search",
+          "deps": [
+            {
+              "class": {
+                "name": "SearchDriver",
+                "from": "@stackra/search/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "SearchConfig",
+                "from": "@stackra/search"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/search"
+    },
+    {
+      "port": "Embedder",
+      "key": "search.Embedder",
+      "candidates": ["http"],
+      "classes": {
+        "http": {
+          "class": "HttpEmbedderDriver",
+          "from": "@stackra/search/node",
+          "deps": [
+            {
+              "class": {
+                "name": "SearchConfig",
+                "from": "@stackra/search"
+              }
+            },
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/search"
+    },
+    {
+      "port": "SettingFloorSource",
+      "key": "settings.SettingFloorSource",
+      "candidates": ["market_pack", "memory", "registered_floor_guard"],
+      "classes": {
+        "market_pack": {
+          "class": "MarketPackSettingFloorSourceDriver",
+          "from": "@stackra/settings",
+          "deps": [
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        },
+        "memory": {
+          "class": "MemorySettingFloorSourceDriver",
+          "from": "@stackra/settings"
+        },
+        "registered_floor_guard": {
+          "class": "RegisteredFloorGuardDriver",
+          "from": "@stackra/settings/node"
+        }
+      },
+      "selectedBy": "config:settings.floors",
+      "config": {
+        "class": "SettingsConfig",
+        "from": "@stackra/settings"
+      },
+      "from": "@stackra/settings"
+    },
+    {
+      "port": "SettingEntitlementSource",
+      "key": "settings.SettingEntitlementSource",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemorySettingEntitlementSourceDriver",
+          "from": "@stackra/settings"
+        }
+      },
+      "from": "@stackra/settings"
+    },
+    {
+      "port": "SettingRevisionStore",
+      "key": "settings.SettingRevisionStore",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemorySettingRevisionStoreDriver",
+          "from": "@stackra/settings"
+        },
+        "postgres": {
+          "class": "PostgresSettingRevisionStoreDriver",
+          "from": "@stackra/settings/node",
+          "deps": [
+            {
+              "class": {
+                "name": "StoredSettingRevisionService",
+                "from": "@stackra/settings/node"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "selectedBy": "config:settings.revisions",
+      "config": {
+        "class": "SettingsConfig",
+        "from": "@stackra/settings"
+      },
+      "from": "@stackra/settings"
+    },
+    {
+      "port": "SettingValueStore",
+      "key": "settings.SettingValueStore",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemorySettingValueStoreDriver",
+          "from": "@stackra/settings"
+        },
+        "postgres": {
+          "class": "PostgresSettingValueStoreDriver",
+          "from": "@stackra/settings/node",
+          "deps": [
+            {
+              "class": {
+                "name": "StoredSettingService",
+                "from": "@stackra/settings/node"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "selectedBy": "config:settings.store",
+      "config": {
+        "class": "SettingsConfig",
+        "from": "@stackra/settings"
+      },
+      "from": "@stackra/settings"
+    },
+    {
+      "port": "ApprovalSettingsSource",
+      "key": "contracts.ApprovalSettingsSource",
+      "candidates": ["settings_approval_source"],
+      "classes": {
+        "settings_approval_source": {
+          "class": "SettingsApprovalSourceDriver",
+          "from": "@stackra/settings",
+          "deps": [
+            {
+              "class": {
+                "name": "SettingsResolver",
+                "from": "@stackra/settings"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/settings"
+    },
+    {
+      "port": "IdempotencyRetentionSource",
+      "key": "contracts.IdempotencyRetentionSource",
+      "candidates": ["settings"],
+      "classes": {
+        "settings": {
+          "class": "SettingsIdempotencyRetentionSourceDriver",
+          "from": "@stackra/settings",
+          "deps": [
+            {
+              "class": {
+                "name": "SettingsReader",
+                "from": "@stackra/settings"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/settings"
+    },
+    {
+      "port": "Promotable",
+      "key": "settings.Promotable",
+      "candidates": ["settings"],
+      "classes": {
+        "settings": {
+          "class": "SettingsPromotableDriver",
+          "from": "@stackra/settings",
+          "deps": [
+            {
+              "class": {
+                "name": "SettingsPackService",
+                "from": "@stackra/settings"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/settings"
+    },
+    {
+      "port": "RateLimitCapSource",
+      "key": "contracts.RateLimitCapSource",
+      "candidates": ["settings"],
+      "classes": {
+        "settings": {
+          "class": "SettingsRateLimitCapSourceDriver",
+          "from": "@stackra/settings",
+          "deps": [
+            {
+              "class": {
+                "name": "SettingsReader",
+                "from": "@stackra/settings"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/settings"
+    },
+    {
+      "port": "VersionSupportSource",
+      "key": "contracts.VersionSupportSource",
+      "candidates": ["settings"],
+      "classes": {
+        "settings": {
+          "class": "SettingsVersionSupportSourceDriver",
+          "from": "@stackra/settings",
+          "deps": [
+            {
+              "class": {
+                "name": "SettingsReader",
+                "from": "@stackra/settings"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/settings"
     },
     {
       "port": "Storage",
@@ -13902,7 +15483,15 @@
   "sequences": [],
   "outcomes": [],
   "agents": [],
-  "passes": [],
+  "passes": [
+    {
+      "key": "loyalty_card",
+      "class": "LoyaltyCardPass",
+      "module": "loyalty_kit",
+      "file": "src/node/integrations/loyalty-card.pass.ts",
+      "from": "@stackra/loyalty-kit"
+    }
+  ],
   "entitlements": [
     {
       "key": "scope.scope_depth",
@@ -14226,6 +15815,17 @@
       "type": "enum",
       "values": ["dev", "test", "preview", "staging", "production"],
       "required": false,
+      "config": "settings",
+      "class": "SettingsConfig",
+      "field": "environment",
+      "from": "@stackra/settings"
+    },
+    {
+      "name": "STACKRA_ENVIRONMENT",
+      "kind": "config",
+      "type": "enum",
+      "values": ["dev", "test", "preview", "staging", "production"],
+      "required": false,
       "config": "tenancy.custom_hostnames",
       "class": "CustomHostnamesConfig",
       "field": "environment",
@@ -14240,6 +15840,17 @@
       "class": "HeartbeatConfig",
       "field": "urls",
       "from": "@stackra/queue"
+    },
+    {
+      "name": "STACKRA_LOYALTY_KIT_LEDGER",
+      "kind": "config",
+      "type": "enum",
+      "values": ["memory", "postgres"],
+      "required": false,
+      "config": "loyalty_kit",
+      "class": "LoyaltyKitConfig",
+      "field": "ledger",
+      "from": "@stackra/loyalty-kit"
     },
     {
       "name": "STACKRA_PRIVACY_STORE",
@@ -14415,6 +16026,16 @@
       "from": "@stackra/tenancy"
     }
   ],
+  "policies": [
+    {
+      "class": "LoyaltyAccountPolicy",
+      "model": "LoyaltyAccount",
+      "module": "loyalty_kit",
+      "file": "src/node/access/loyalty-account.policy.ts",
+      "modelFile": "src/node/models/loyalty-account.model.ts",
+      "from": "@stackra/loyalty-kit"
+    }
+  ],
   "ui": {
     "resources": {
       "identity.waitlist_entry": {
@@ -14509,6 +16130,117 @@
             "bulk": true
           }
         ]
+      },
+      "loyalty_kit.loyalty_account": {
+        "module": "loyalty_kit",
+        "class": "LoyaltyAccountResource",
+        "from": "@stackra/loyalty-kit/node",
+        "options": {
+          "area": "admin",
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": "loyalty_kit.account.enroll@1"
+          },
+          "navigation": {
+            "group": "loyalty_kit::nav.loyalty",
+            "icon": "star",
+            "order": 30
+          }
+        },
+        "table": {
+          "columns": [
+            {
+              "kind": "value",
+              "key": "memberId",
+              "copyable": true
+            },
+            {
+              "kind": "value",
+              "key": "tier",
+              "sortable": true
+            },
+            {
+              "kind": "value",
+              "key": "isFrozen"
+            },
+            {
+              "kind": "value",
+              "key": "frozenAt",
+              "hidden": true
+            },
+            {
+              "kind": "value",
+              "key": "createdAt",
+              "sortable": true
+            }
+          ],
+          "filters": [
+            {
+              "kind": "value",
+              "key": "tier"
+            },
+            {
+              "kind": "value",
+              "key": "isFrozen"
+            },
+            {
+              "kind": "value",
+              "key": "createdAt"
+            },
+            {
+              "kind": "trashed"
+            }
+          ],
+          "defaultSort": {
+            "key": "createdAt",
+            "direction": "desc"
+          },
+          "count": "estimated"
+        },
+        "form": {
+          "fields": [
+            {
+              "kind": "value",
+              "key": "principalId"
+            },
+            {
+              "kind": "value",
+              "key": "tier"
+            }
+          ]
+        },
+        "infolist": {
+          "entries": [
+            {
+              "kind": "value",
+              "key": "memberId"
+            },
+            {
+              "kind": "value",
+              "key": "tier"
+            },
+            {
+              "kind": "value",
+              "key": "isFrozen"
+            },
+            {
+              "kind": "value",
+              "key": "frozenAt"
+            },
+            {
+              "kind": "value",
+              "key": "createdAt"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "run",
+            "action": "loyalty_kit.account.freeze@1",
+            "bulk": true
+          }
+        ]
       }
     }
   },
@@ -14598,6 +16330,48 @@
       },
       {
         "kind": "topic",
+        "subject": "loyalty_kit.account.enrolled.v1",
+        "name": "pos-event-loyalty-kit-account-enrolled-v1",
+        "class": "AccountEnrolled"
+      },
+      {
+        "kind": "topic",
+        "subject": "loyalty_kit.account.frozen.v1",
+        "name": "pos-event-loyalty-kit-account-frozen-v1",
+        "class": "AccountFrozen"
+      },
+      {
+        "kind": "topic",
+        "subject": "loyalty_kit.points.earned.v2",
+        "name": "pos-event-loyalty-kit-points-earned-v2",
+        "class": "PointsEarned"
+      },
+      {
+        "kind": "topic",
+        "subject": "loyalty_kit.points.expired.v1",
+        "name": "pos-event-loyalty-kit-points-expired-v1",
+        "class": "PointsExpired"
+      },
+      {
+        "kind": "topic",
+        "subject": "loyalty_kit.points.imported.v1",
+        "name": "pos-event-loyalty-kit-points-imported-v1",
+        "class": "PointsImported"
+      },
+      {
+        "kind": "topic",
+        "subject": "loyalty_kit.points.redeemed.v1",
+        "name": "pos-event-loyalty-kit-points-redeemed-v1",
+        "class": "PointsRedeemed"
+      },
+      {
+        "kind": "topic",
+        "subject": "loyalty_kit.points.taken_back.v1",
+        "name": "pos-event-loyalty-kit-points-taken-back-v1",
+        "class": "PointsTakenBack"
+      },
+      {
+        "kind": "topic",
         "subject": "privacy.subject.erased.v1",
         "name": "pos-event-privacy-subject-erased-v1",
         "class": "SubjectErased"
@@ -14661,6 +16435,12 @@
         "subject": "identity.account_deletion.erase@1",
         "name": "pos-identity-account-deletion-erase-1",
         "class": "EraseDueAccountsAction"
+      },
+      {
+        "kind": "cron",
+        "subject": "loyalty_kit.points.expire@1",
+        "name": "pos-loyalty-kit-points-expire-1",
+        "class": "ExpirePointsAction"
       },
       {
         "kind": "cron",
@@ -18143,6 +19923,74 @@
     {
       "id": "finance.0002_add_ledger_journal_columns",
       "sha256": "d3a3d7b595cb500103a1680116b7e969a913c1527830d58c545b4eec1e1d57e9"
+    },
+    {
+      "id": "settings.0001_create_stored_settings",
+      "sha256": "9dadbd620acd7cf9893e3dc1148fc1803a6ba32773542d9c5bc8be1a5ddd14f4"
+    },
+    {
+      "id": "settings.0002_create_stored_setting_revisions",
+      "sha256": "d9c755cbd1e287be94f0f67dafa56e52ce1f2d153d9f86a8e716cf96ebde5355"
+    },
+    {
+      "id": "settings.0003_add_setting_revision_approval_role",
+      "sha256": "88e92e5fc297c9c3a42086f9c166e39fd0200b08b48b899d24a09cdf3d74b88b"
+    },
+    {
+      "id": "settings.0004_contract_settings_tenancy",
+      "sha256": "2ef9ef469abff06413356d6deddcb229fed0e9b14e3ff959650618ec90534f7e"
+    },
+    {
+      "id": "search.0001_create_text_functions",
+      "sha256": "4c16c064c71e229f2a9d5daa6482553140f0436481d7dfc652258cd1bb2bb978"
+    },
+    {
+      "id": "search.0002_create_vector_items",
+      "sha256": "5dd0d35532d3bff005b040e864474126c19c254b1f6a9f83beaa2511f80d90b6"
+    },
+    {
+      "id": "search.0003_create_fold_function",
+      "sha256": "dda815deee87c94ddd9ac43c1742b48a43b6c47f6f2773e8e6c3853fd2f2fb1c"
+    },
+    {
+      "id": "search.0004_create_vector_hnsw_index",
+      "sha256": "158478c95ff261b0a6f2d3022ce3cd85b6e9f24445edc01b41fe114e1875ae3c"
+    },
+    {
+      "id": "search.0005_create_search_indexes",
+      "sha256": "497184cd959ce4c6a509aed911104ad38bf725afc2f1c7eab9fe8a58a04b8972"
+    },
+    {
+      "id": "search.0006_add_search_index_version",
+      "sha256": "9eb6a0a25eb949df9aaa2af922e4958502ebae899c5bcb6b158fc24787ae5146"
+    },
+    {
+      "id": "search.0007_create_search_queries",
+      "sha256": "d8390b1ec00f87d33e4bcb06236eaf9361f45f262ab82d7e3fc24b32d0faa3ab"
+    },
+    {
+      "id": "search.0008_add_search_tenancy",
+      "sha256": "9c2a447d9dcbe13c57f0034ce08e723fc3eff8fe55ae3143c19e011c1c4b8aba"
+    },
+    {
+      "id": "search.0009_contract_search_tenancy",
+      "sha256": "cda9c795396b52e2d46d05cc1ee7fac46ff920cdf73a30df9a69b541182084f7"
+    },
+    {
+      "id": "search.0010_contract_search_index_tenancy",
+      "sha256": "d935ca56b43e16695684b1587f22a52eb85057050698778d91503e4ee7d4ec23"
+    },
+    {
+      "id": "loyalty_kit.0001_create_loyalty_tables",
+      "sha256": "01facc5236048b95d46dbe9b1375e2be1e345839702cbd947a469ec809d11d0e"
+    },
+    {
+      "id": "loyalty_kit.0002_ledger_entries_account_id_index",
+      "sha256": "3a56c1ed02872cb5daad4258f94bf53283a32f6efdacfaa49e031f5b1a88def9"
+    },
+    {
+      "id": "loyalty_kit.0003_append_only_ledger_entries",
+      "sha256": "f7aed6ee84cbe43c02674d25cf96f279bfff85a5f5f282f88063d5d48f7704f3"
     }
   ]
 }

@@ -201,10 +201,19 @@ catalogs:
     '@stackra/locking':
       specifier: 0.37.1
       version: 0.37.1
+    '@stackra/loyalty-kit':
+      specifier: 0.37.1
+      version: 0.37.1
     '@stackra/money':
       specifier: 0.37.1
       version: 0.37.1
     '@stackra/pricing':
+      specifier: 0.37.1
+      version: 0.37.1
+    '@stackra/search':
+      specifier: 0.37.1
+      version: 0.37.1
+    '@stackra/settings':
       specifier: 0.37.1
       version: 0.37.1
     '@testcontainers/postgresql':
@@ -1060,6 +1069,9 @@ importers:
       '@stackra/logger':
         specifier: catalog:stackra
         version: 0.37.1(react@19.3.0)
+      '@stackra/loyalty-kit':
+        specifier: 'catalog:'
+        version: 0.37.1(4315b1a82b3398facbcbc2956d3796c2)
       '@stackra/model':
         specifier: catalog:stackra
         version: 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
@@ -1081,6 +1093,12 @@ importers:
       '@stackra/scope':
         specifier: catalog:stackra
         version: 0.37.1(e92a367e5948be87dfe6252a52a7dd5d)
+      '@stackra/search':
+        specifier: 'catalog:'
+        version: 0.37.1(997edff5dca1281598966fff56416eb6)
+      '@stackra/settings':
+        specifier: 'catalog:'
+        version: 0.37.1(997edff5dca1281598966fff56416eb6)
       '@stackra/storage':
         specifier: catalog:stackra
         version: 0.37.1(react@19.3.0)
@@ -3972,6 +3990,22 @@ packages:
   '@stackra/logger@0.37.1':
     resolution: {integrity: sha512-sZew5hCTZSRMUMsYOoRIQwymDS6cT6wfi11DsVHUwzukEW4PHdTo9ubKkGYdthHkcD9asCTljPBiFbmUCiwIIQ==}
     engines: {node: '>=24.0.0'}
+
+  '@stackra/loyalty-kit@0.37.1':
+    resolution: {integrity: sha512-YiNuAZwvkx/4qsdZIlbDonQBU51SXQ/Nr/dWSDqv+E9mKR6IJgcaVusgTu2z9muYXMLaYnVGiwyj52ma/iOYkA==}
+    engines: {node: '>=24.0.0'}
+    peerDependencies:
+      '@stackra/integrations': 0.37.1
+      '@stackra/testing': 0.37.1
+      react: 19.3.0
+      react-native: 0.86.3
+    peerDependenciesMeta:
+      '@stackra/testing':
+        optional: true
+      react:
+        optional: true
+      react-native:
+        optional: true
 
   '@stackra/market-packs@0.37.1':
     resolution: {integrity: sha512-z/Aouv0JC4z+DJpNZ1puygxV/boXlVUXsC63ZCb4HNY6myICvPHhjh3B/g3TINbhX1is+mEgpxV+a3Qmt7PtKA==}
@@ -15595,6 +15629,107 @@ snapshots:
       - '@aws-sdk/client-kms'
       - '@aws-sdk/client-secrets-manager'
       - react
+
+  '@stackra/loyalty-kit@0.37.1(4315b1a82b3398facbcbc2956d3796c2)':
+    dependencies:
+      '@stackra/actions': 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(@types/react@19.3.0)(cac@7.1.1)(commander@15.1.0)(react-devtools-core@6.1.5)(react@19.3.0)(supports-color@8.1.1)
+      '@stackra/config': 0.37.1(react@19.3.0)
+      '@stackra/container': 0.37.1(react@19.3.0)
+      '@stackra/contracts': 0.37.1
+      '@stackra/database': 0.37.1(925537c49715fc6809761055914aa5cd)
+      '@stackra/errors': 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/events': 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/experience': 0.37.1(480649a42987910b4d3815981b631514)
+      '@stackra/i18n': 0.37.1(d2869c7e73b6e5645cd1829b4bc91fe8)
+      '@stackra/iam': 0.37.1(997edff5dca1281598966fff56416eb6)
+      '@stackra/integrations': 0.37.1(c58b417e9681220ec50154ba336cf584)
+      '@stackra/ledger': 0.37.1(925537c49715fc6809761055914aa5cd)
+      '@stackra/model': 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/money': 0.37.1(react@19.3.0)
+      '@stackra/outbox': 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(@types/react@19.3.0)(cac@7.1.1)(commander@15.1.0)(react-devtools-core@6.1.5)(react@19.3.0)(supports-color@8.1.1)
+      '@stackra/panel': 0.37.1(5afe0bc7b0e7e63ac7baa801515e9acf)
+      '@stackra/queue': 0.37.1(925537c49715fc6809761055914aa5cd)
+      '@stackra/scheduler': 0.37.1(925537c49715fc6809761055914aa5cd)
+      '@stackra/search': 0.37.1(997edff5dca1281598966fff56416eb6)
+      '@stackra/settings': 0.37.1(997edff5dca1281598966fff56416eb6)
+      '@stackra/tenancy': 0.37.1(e92a367e5948be87dfe6252a52a7dd5d)
+      '@stackra/ui': 0.37.1(9fc6d866ad6ba5de873c2213e87aa7ae)
+      '@stackra/validation': 0.37.1(react@19.3.0)
+      '@stackra/versioning': 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(react@19.3.0)
+      '@stackra/workflow': 0.37.1(cabe175fc53f4969fbc416617e339f0e)
+      zod: 4.6.7
+    optionalDependencies:
+      '@stackra/testing': 0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5)
+      react: 19.3.0
+      react-native: 0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+    transitivePeerDependencies:
+      - '@10play/tentap-editor'
+      - '@aws-sdk/client-kms'
+      - '@aws-sdk/client-secrets-manager'
+      - '@expo/ui'
+      - '@gorhom/bottom-sheet'
+      - '@heroui/react'
+      - '@internationalized/date'
+      - '@internationalized/number'
+      - '@react-native-community/netinfo'
+      - '@react-navigation/native'
+      - '@react-navigation/native-stack'
+      - '@shopify/react-native-skia'
+      - '@tiptap/core'
+      - '@tiptap/extensions'
+      - '@tiptap/pm'
+      - '@tiptap/react'
+      - '@tiptap/starter-kit'
+      - '@types/react'
+      - cac
+      - citty
+      - commander
+      - dataloader
+      - electron
+      - expo
+      - expo-alternate-app-icons
+      - expo-background-task
+      - expo-battery
+      - expo-blur
+      - expo-camera
+      - expo-clipboard
+      - expo-constants
+      - expo-document-picker
+      - expo-file-system
+      - expo-glass-effect
+      - expo-haptics
+      - expo-image-picker
+      - expo-intent-launcher
+      - expo-local-authentication
+      - expo-localization
+      - expo-location
+      - expo-media-library
+      - expo-notifications
+      - expo-secure-store
+      - expo-tracking-transparency
+      - expo-updates
+      - expo-video
+      - expo-widgets
+      - heroui-native
+      - lucide-react
+      - lucide-react-native
+      - motion
+      - pg-native
+      - react-aria
+      - react-aria-components
+      - react-devtools-core
+      - react-dom
+      - react-hook-form
+      - react-native-mmkv
+      - react-native-reanimated
+      - react-native-safe-area-context
+      - react-native-svg
+      - react-native-webview
+      - react-router
+      - recharts
+      - supports-color
+      - uniwind
+      - victory-native
 
   '@stackra/market-packs@0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.89.1(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(expo-file-system@57.0.7(f5020402b6ead959673fb11c0b3644e7))(react@19.3.0)(supports-color@8.1.1)':
     dependencies:
