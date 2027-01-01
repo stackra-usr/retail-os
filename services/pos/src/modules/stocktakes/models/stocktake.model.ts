@@ -8,13 +8,14 @@
 import type { PublicId } from "@stackra/contracts";
 import { HasPublicId, Index, Model, Timestamps } from "@stackra/model";
 import { BelongsToTenant } from "@stackra/tenancy/node";
+import { StocktakeState } from "#modules/stocktakes/enums/stocktake-state.enum";
 
-/** Documents the Stocktake declaration in this file. */
+/** Store stocktake header. */
 @Index(["storeId", "state"])
 export class Stocktake extends Model.with(HasPublicId("stt"), BelongsToTenant, Timestamps) {
   /** Store being counted. */
   storeId!: PublicId<"sto">;
 
-  /** `open` or `posted`. */
-  state = "open";
+  /** Lifecycle state governed by StocktakeStateMachine. */
+  state: StocktakeState = StocktakeState.Open;
 }

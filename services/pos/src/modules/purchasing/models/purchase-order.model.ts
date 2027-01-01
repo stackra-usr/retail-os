@@ -9,19 +9,20 @@ import type { PublicId } from "@stackra/contracts";
 import { HasPublicId, Index, Model, Timestamps } from "@stackra/model";
 import { BelongsToTenant } from "@stackra/tenancy/node";
 import { Int, Str } from "@stackra/validation";
+import { PurchaseOrderState } from "#modules/purchasing/enums/purchase-order-state.enum";
 
 /** One purchase order. */
 @Index(["storeId", "state"])
 export class PurchaseOrder extends Model.with(HasPublicId("por"), BelongsToTenant, Timestamps) {
-  /** Documents the PurchaseOrder sku declaration in this file. */
+  /** Ordered SKU. */
   @Str({ max: 64 })
   sku!: string;
 
-  /** Documents the PurchaseOrder ordered declaration in this file. */
+  /** Ordered quantity. */
   @Int({ min: 1 })
   ordered = 1;
 
-  /** Documents the PurchaseOrder received declaration in this file. */
+  /** Received quantity so far. */
   @Int({ min: 0 })
   received = 0;
 
@@ -31,6 +32,6 @@ export class PurchaseOrder extends Model.with(HasPublicId("por"), BelongsToTenan
   /** Store that will receive the units. */
   storeId!: PublicId<"sto">;
 
-  /** `open` or `closed`. */
-  state = "open";
+  /** Lifecycle state governed by PurchaseOrderStateMachine. */
+  state: PurchaseOrderState = PurchaseOrderState.Open;
 }

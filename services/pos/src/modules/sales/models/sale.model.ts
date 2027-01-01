@@ -9,6 +9,7 @@ import type { PublicId } from "@stackra/contracts";
 import { HasPublicId, Index, Model, Timestamps } from "@stackra/model";
 import { BelongsToTenant } from "@stackra/tenancy/node";
 import { Int, Str } from "@stackra/validation";
+import { SaleState } from "#modules/sales/enums/sale-state.enum";
 
 /** One cash sale. */
 @Index(["requestKey"], { unique: true })
@@ -56,6 +57,6 @@ export class Sale extends Model.with(HasPublicId("sal"), BelongsToTenant, Timest
   /** Customer attached to the sale, or empty. */
   customerId = "";
 
-  /** `finalized` after commit. */
-  state = "finalized";
+  /** Lifecycle state governed by SaleStateMachine. */
+  state: SaleState = SaleState.Finalized;
 }

@@ -283,6 +283,19 @@
       "target": "class",
       "from": "@stackra/ledger",
       "targets": []
+    },
+    {
+      "name": "Transition",
+      "kind": "transition",
+      "target": "method",
+      "from": "@stackra/state-machine",
+      "targets": [
+        "PurchaseOrderStateMachine.close",
+        "SaleStateMachine.finalize",
+        "SaleStateMachine.void",
+        "SaleStateMachine.refund",
+        "StocktakeStateMachine.post"
+      ]
     }
   ],
   "replaces": [
@@ -3791,6 +3804,17 @@
       "from": "@stackra/scope"
     },
     {
+      "name": "state_machine.state_transitioned",
+      "module": "state_machine",
+      "class": "StateTransitioned",
+      "file": "src/core/events/state-transitioned.event.ts",
+      "kind": "domain",
+      "fields": {
+        "$ref": "@stackra/state-machine#/schemas/state_machine.StateTransitioned"
+      },
+      "from": "@stackra/state-machine"
+    },
+    {
       "name": "tenancy.tenant_data_key_minted",
       "module": "tenancy",
       "class": "TenantDataKeyMinted",
@@ -6034,6 +6058,14 @@
       "from": "@stackra/settings"
     },
     {
+      "code": "transition_not_allowed",
+      "kind": "conflict",
+      "category": "conflict",
+      "module": "state_machine",
+      "class": "TransitionNotAllowedError",
+      "from": "@stackra/state-machine"
+    },
+    {
       "code": "custom_hostname_invalid",
       "kind": "validation",
       "category": "validation",
@@ -7585,7 +7617,10 @@
             "optional": false,
             "nullable": false,
             "type": {
-              "kind": "string"
+              "kind": "enum",
+              "name": "PurchaseOrderState",
+              "values": ["open", "closed"],
+              "module": "purchasing"
             },
             "default": "open"
           },
@@ -8233,7 +8268,10 @@
             "optional": false,
             "nullable": false,
             "type": {
-              "kind": "string"
+              "kind": "enum",
+              "name": "SaleState",
+              "values": ["pending", "finalized", "refunded", "voided"],
+              "module": "sales"
             },
             "default": "finalized"
           },
@@ -8803,7 +8841,10 @@
             "optional": false,
             "nullable": false,
             "type": {
-              "kind": "string"
+              "kind": "enum",
+              "name": "StocktakeState",
+              "values": ["open", "posted"],
+              "module": "stocktakes"
             },
             "default": "open"
           },
@@ -17750,6 +17791,14 @@
       "type": "string",
       "enum": ["active", "suspended"]
     },
+    "purchasing.PurchaseOrderState": {
+      "type": "string",
+      "enum": ["open", "closed"]
+    },
+    "sales.SaleState": {
+      "type": "string",
+      "enum": ["pending", "finalized", "refunded", "voided"]
+    },
     "staff.InvitationStatus": {
       "type": "string",
       "enum": ["pending", "used", "revoked"]
@@ -17761,6 +17810,10 @@
     "staff.StaffStatus": {
       "type": "string",
       "enum": ["active", "disabled"]
+    },
+    "stocktakes.StocktakeState": {
+      "type": "string",
+      "enum": ["open", "posted"]
     },
     "stores.StoreStatus": {
       "type": "string",
@@ -19197,7 +19250,7 @@
           "pattern": "^sto_[0-9A-Za-z]{26}$"
         },
         "state": {
-          "type": "string",
+          "$ref": "#/schemas/purchasing.PurchaseOrderState",
           "default": "open"
         },
         "id": {
@@ -19699,7 +19752,7 @@
           "default": ""
         },
         "state": {
-          "type": "string",
+          "$ref": "#/schemas/sales.SaleState",
           "default": "finalized"
         },
         "id": {
@@ -20385,7 +20438,7 @@
           "pattern": "^sto_[0-9A-Za-z]{26}$"
         },
         "state": {
-          "type": "string",
+          "$ref": "#/schemas/stocktakes.StocktakeState",
           "default": "open"
         },
         "id": {

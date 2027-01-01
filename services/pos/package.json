@@ -92,6 +92,7 @@
     "@stackra/scope": "catalog:stackra",
     "@stackra/search": "catalog:",
     "@stackra/settings": "catalog:",
+    "@stackra/state-machine": "catalog:",
     "@stackra/storage": "catalog:stackra",
     "@stackra/tenancy": "catalog:stackra",
     "@stackra/validation": "catalog:stackra",
