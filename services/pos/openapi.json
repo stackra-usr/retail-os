@@ -2295,6 +2295,43 @@
         }
       }
     },
+    "/app/waitlist-entries/admit": {
+      "post": {
+        "operationId": "identity_waitlist_entry_admit",
+        "summary": "AdmitWaitlistEntryAction",
+        "tags": ["identity"],
+        "x-stackra-action": "identity.waitlist_entry.admit@1",
+        "x-stackra-permission": "identity.waitlist_entry.admit",
+        "x-stackra-risk": "L3",
+        "x-stackra-idempotency": "optional",
+        "x-stackra-refusals": ["forbidden"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "@stackra/identity#/schemas/identity.AdmitWaitlistEntryInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "@stackra/identity#/schemas/identity.WaitlistEntryOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/platform/operators/bootstrap": {
       "post": {
         "operationId": "identity_operator_bootstrap",
@@ -2602,6 +2639,80 @@
               "application/json": {
                 "schema": {
                   "$ref": "@stackra/identity#/schemas/identity.EndedSessionsOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/app/waitlist-entries/invite": {
+      "post": {
+        "operationId": "identity_waitlist_entry_invite",
+        "summary": "InviteToSignupAction",
+        "tags": ["identity"],
+        "x-stackra-action": "identity.waitlist_entry.invite@1",
+        "x-stackra-permission": "identity.waitlist_entry.invite",
+        "x-stackra-risk": "L3",
+        "x-stackra-idempotency": "optional",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "@stackra/identity#/schemas/identity.InviteToSignupInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "@stackra/identity#/schemas/identity.WaitlistEntryOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
+    "/public/waitlist-entries/join": {
+      "post": {
+        "operationId": "identity_waitlist_entry_join",
+        "summary": "JoinWaitlistAction",
+        "tags": ["identity"],
+        "x-stackra-action": "identity.waitlist_entry.join@1",
+        "x-stackra-permission": "identity.waitlist_entry.join",
+        "x-stackra-risk": "L2",
+        "x-stackra-idempotency": "optional",
+        "x-stackra-refusals": ["waitlist_closed", "rate_limited"],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "@stackra/identity#/schemas/identity.JoinWaitlistInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "@stackra/identity#/schemas/identity.JoinWaitlistOutput"
                 }
               }
             }
@@ -5361,7 +5472,7 @@
           },
           "id": {
             "type": "string",
-            "pattern": "^inv_[0-9A-Za-z]{26}$"
+            "pattern": "^sinv_[0-9A-Za-z]{26}$"
           },
           "createdAt": {
             "type": "string",

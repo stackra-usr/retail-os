@@ -1,7 +1,7 @@
 environment: staging
-issuer: https://zitadel-staging.example.invalid
+issuer: https://zitadel-production-c23f00b2.up.railway.app
 clientId: REPLACE_WITH_STAGING_CLIENT_ID
-idpAdminUrl: https://zitadel-staging.example.invalid
+idpAdminUrl: https://zitadel-production-c23f00b2.up.railway.app
 appOrigin: https://pos-staging.example.invalid
 redirectUri: https://pos-staging.example.invalid/api/auth/callback
 postLogoutUri: https://pos-staging.example.invalid/

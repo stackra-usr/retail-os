@@ -8,11 +8,11 @@
       "port": 4000
     },
     {
-      "name": "handbook",
+      "name": "worker-handbook",
       "runtimeExecutable": "sh",
       "runtimeArgs": [
         "-c",
-        "pnpm turbo run build --output-logs=errors-only --filter=@retail-os/handbook^... && exec pnpm --filter @retail-os/handbook run dev"
+        "pnpm turbo run build --output-logs=errors-only --filter=@retail-os/handbook... && exec pnpm --filter @retail-os/handbook run dev"
       ],
       "port": 3334
     }

@@ -30,6 +30,33 @@ product:
   # Must have when `product` is present: the product's registry key.
   key: retail
 
+hosting: cloudflare
+
+targets:
+  cloudflare-workers:
+    compatibilityDate: "2026-12-01"
+    members:
+      pos:
+        path: services/pos
+        service:
+          name: "retail-os-pos-{environment}"
+          hyperdrive:
+            id: POS_HYPERDRIVE_ID
+          secretsStore:
+            storeId: CF_SECRETS_STORE_ID
+            secrets:
+              STACKRA_TENANT_ROOT_KEYS: retail_os_pos_{environment}_tenant_root_keys
+      integrations:
+        path: services/integrations
+        service:
+          name: "retail-os-integrations-{environment}"
+          hyperdrive:
+            id: INTEGRATIONS_HYPERDRIVE_ID
+          secretsStore:
+            storeId: CF_SECRETS_STORE_ID
+            secrets:
+              STACKRA_TENANT_ROOT_KEYS: retail_os_integrations_{environment}_tenant_root_keys
+
 # Vendors and accounts, each named once. Values are public ids or `ref:<path>`, never a secret.
 # No provider is active: the app runs on this machine with none, so the `providers` key is left out
 # (it is optional). The managed hosting app id is no longer a runway key (removed in Stackra 0.34.0;
@@ -98,6 +125,9 @@ environments:
           actions.stores:
             idempotency: postgres
             rateLimit: postgres
+          tenancy.tenant_keys:
+            driver: secret
+            store: postgres
     # Must have to deploy: where the services run. The pinned CLI has no self-hosted destination
     # yet, so this stays out until a later Stackra version adds one (no default: with no
     # destination the environment deploys nothing).
