@@ -15,7 +15,7 @@ import { Str } from "@stackra/validation";
 @Index(["recipient", "status"])
 @Index(["expiresAt"])
 export class Invitation extends Model.with(
-  HasPublicId("inv"),
+  HasPublicId("sinv"),
   BelongsToTenant,
   Timestamps,
   Retention({ keep: Duration.days(90), basis: "expiresAt", policy: "hard" }),
