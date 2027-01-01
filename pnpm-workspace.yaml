@@ -207,6 +207,8 @@ catalogs:
     "@mikro-orm/pglite": 7.2.5
     '@stackra/money': 0.37.1
     '@stackra/pricing': 0.37.1
+    '@stackra/ledger': 0.37.1
+    '@stackra/locking': 0.37.1
   # HeroUI's design-system stylesheet (web and desktop).
   ui:
     "@heroui/styles": 3.2.6

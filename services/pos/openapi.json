@@ -3791,6 +3791,7 @@
           "account",
           "currency",
           "signedMinor",
+          "at",
           "id",
           "createdAt",
           "updatedAt",
@@ -3811,6 +3812,15 @@
           },
           "signedMinor": {
             "type": "integer"
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 32,
+            "default": "journal"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
           },
           "id": {
             "type": "string",

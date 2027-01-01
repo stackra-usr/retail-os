@@ -258,6 +258,13 @@
       "target": "class",
       "from": "@stackra/container",
       "targets": []
+    },
+    {
+      "name": "Journaled",
+      "kind": "journaled",
+      "target": "class",
+      "from": "@stackra/ledger",
+      "targets": []
     }
   ],
   "replaces": [
@@ -5011,6 +5018,22 @@
       "from": "@stackra/identity"
     },
     {
+      "code": "unbalanced_posting",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "ledger",
+      "class": "UnbalancedPostingError",
+      "from": "@stackra/ledger"
+    },
+    {
+      "code": "lock_unavailable",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "locking",
+      "class": "LockUnavailableError",
+      "from": "@stackra/locking"
+    },
+    {
       "code": "job_claim_not_loaded",
       "kind": "internal",
       "category": "internal",
@@ -5987,6 +6010,23 @@
             "int": true
           },
           {
+            "name": "kind",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "string"
+            },
+            "default": "journal"
+          },
+          {
+            "name": "at",
+            "optional": false,
+            "nullable": false,
+            "type": {
+              "kind": "date"
+            }
+          },
+          {
             "name": "id",
             "optional": false,
             "nullable": false,
@@ -6022,7 +6062,7 @@
           }
         ],
         "relations": [],
-        "optional": ["createdAt", "id", "tenantId", "updatedAt"],
+        "optional": ["createdAt", "id", "kind", "tenantId", "updatedAt"],
         "computed": []
       }
     },
@@ -12485,6 +12525,88 @@
       "from": "@stackra/identity"
     },
     {
+      "port": "CacheLock",
+      "key": "cache.CacheLock",
+      "candidates": ["locks"],
+      "classes": {
+        "locks": {
+          "class": "LocksCacheLockDriver",
+          "from": "@stackra/locking",
+          "deps": [
+            {
+              "class": {
+                "name": "Locks",
+                "from": "@stackra/locking"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/locking"
+    },
+    {
+      "port": "LockDriver",
+      "key": "locking.LockDriver",
+      "candidates": ["memory", "postgres", "valkey", "durable_object"],
+      "classes": {
+        "memory": {
+          "class": "MemoryLockDriver",
+          "from": "@stackra/locking",
+          "deps": [
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        },
+        "postgres": {
+          "class": "PostgresLockDriver",
+          "from": "@stackra/locking/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        },
+        "valkey": {
+          "class": "ValkeyLockDriver",
+          "from": "@stackra/locking/node",
+          "deps": [
+            {
+              "class": {
+                "name": "LockingConfig",
+                "from": "@stackra/locking"
+              }
+            }
+          ]
+        },
+        "durable_object": {
+          "class": "DurableObjectLockDriver",
+          "from": "@stackra/locking/worker",
+          "deps": [
+            {
+              "class": {
+                "name": "LockingConfig",
+                "from": "@stackra/locking"
+              }
+            }
+          ]
+        }
+      },
+      "selectedBy": "config:locking.driver",
+      "config": {
+        "class": "LockingConfig",
+        "from": "@stackra/locking"
+      },
+      "from": "@stackra/locking"
+    },
+    {
       "port": "Logger",
       "key": "contracts.Logger",
       "candidates": ["channel"],
@@ -13921,6 +14043,16 @@
       "from": "@stackra/identity"
     },
     {
+      "name": "LOCKING_VALKEY_URL",
+      "kind": "secret",
+      "type": "string",
+      "required": false,
+      "config": "locking",
+      "class": "LockingConfig",
+      "field": "valkeyUrl",
+      "from": "@stackra/locking"
+    },
+    {
       "name": "OTEL_EXPORTER_OTLP_ENDPOINT",
       "kind": "public",
       "type": "string",
@@ -15294,6 +15426,7 @@
         "account",
         "currency",
         "signedMinor",
+        "at",
         "id",
         "createdAt",
         "updatedAt",
@@ -15314,6 +15447,15 @@
         },
         "signedMinor": {
           "type": "integer"
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 32,
+          "default": "journal"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
         },
         "id": {
           "type": "string",
@@ -17993,6 +18135,14 @@
     {
       "id": "identity.0005_create_automation_principals",
       "sha256": "5e724cdff8b893209e493b55743e3ba76021e831df3fc6d6aef7e57d6273f09e"
+    },
+    {
+      "id": "locking.0001_create_lock_tokens",
+      "sha256": "b4005055c8cf63a9599df3705cea2358f292568637114c27fd20c1b6b49f71e8"
+    },
+    {
+      "id": "finance.0002_add_ledger_journal_columns",
+      "sha256": "d3a3d7b595cb500103a1680116b7e969a913c1527830d58c545b4eec1e1d57e9"
     }
   ]
 }
