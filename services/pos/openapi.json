@@ -6216,6 +6216,14 @@
         "type": "object",
         "required": ["store"],
         "properties": {
+          "canManageStorefront": {
+            "type": "boolean",
+            "default": false
+          },
+          "currency": {
+            "type": "string",
+            "default": ""
+          },
           "store": {
             "anyOf": [
               {
