@@ -33,8 +33,11 @@ an asset is unused, or `src/` contains `docs.json` or `README.md`. Reusable MDX 
 
 ## Deployment
 
-The static site is `apps/handbook/.stackra/site/build/client/`. It can be served by Cloudflare
-Workers static assets or Cloudflare Pages and needs no backend, environment variables or secrets. No
-deployment is configured in the repository yet.
+The static site is `apps/handbook/.stackra/site/build/client/`. It is deployed as the Cloudflare
+Worker `retail-os-handbook`, which serves those static assets and needs no backend, environment
+variables or secrets. [`wrangler.jsonc`](wrangler.jsonc) names the Worker, sets
+`compatibility_date` to `2026-12-01`, and sets `not_found_handling` to `404-page`.
+
+Live site: <https://retail-os-handbook.figentra-technologies-l-l-c.workers.dev>
 
 See [AGENTS.md](AGENTS.md) for coding rules. Back to [Retail OS](../../README.md).
