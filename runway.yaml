@@ -42,6 +42,8 @@ targets:
           name: "retail-os-pos-{environment}"
           hyperdrive:
             id: POS_HYPERDRIVE_ID
+          buckets:
+            FILES: POS_FILES_BUCKET
           secretsStore:
             storeId: CF_SECRETS_STORE_ID
             secrets:
@@ -52,6 +54,8 @@ targets:
           name: "retail-os-integrations-{environment}"
           hyperdrive:
             id: INTEGRATIONS_HYPERDRIVE_ID
+          buckets:
+            FILES: INTEGRATIONS_FILES_BUCKET
           secretsStore:
             storeId: CF_SECRETS_STORE_ID
             secrets:
@@ -128,11 +132,71 @@ environments:
           tenancy.tenant_keys:
             driver: secret
             store: postgres
+          cache:
+            driver: durable_object
+          app.edge:
+            nonces: cache
+          filesystem:
+            disk: r2
+          queue:
+            driver: cloudflare_queues
+          queue.broker:
+            driver: cloudflare_queues
+          database:
+            driver: hyperdrive
+          app.cors:
+            allowedOrigins:
+              - https://app.figentra.store
+          identity:
+            approvalChallenges: none
+          identity.identity_stores:
+            apiKeys: postgres
+            automationPrincipals: postgres
     # Must have to deploy: where the services run. The pinned CLI has no self-hosted destination
     # yet, so this stays out until a later Stackra version adds one (no default: with no
     # destination the environment deploys nothing).
     #   destinations:
     #     services: <a destination of a later Stackra version>
+
+  production:
+    region: eu
+    tier: launch
+    topology:
+      mode: monolith
+    deploy:
+      on: promote
+      approval: github-environment
+    defaults:
+      service:
+        config:
+          actions.stores:
+            idempotency: postgres
+            rateLimit: postgres
+          tenancy.tenant_keys:
+            driver: secret
+            store: postgres
+          cache:
+            driver: durable_object
+          app.edge:
+            nonces: cache
+          filesystem:
+            disk: r2
+          queue:
+            driver: cloudflare_queues
+          queue.broker:
+            driver: cloudflare_queues
+          database:
+            driver: hyperdrive
+          app.cors:
+            allowedOrigins:
+              - https://app.figentra.store
+          identity:
+            approvalChallenges: none
+          identity.identity_stores:
+            apiKeys: postgres
+            automationPrincipals: postgres
+    destinations:
+      services: cloudflare-workers
 
   # Uncomment when this app ships. `stackra validate` refuses a staging or production block of a
   # product without `region`, and a region places the app in a cloud account, so the block stays

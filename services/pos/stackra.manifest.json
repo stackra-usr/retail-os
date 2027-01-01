@@ -276,6 +276,12 @@
       "file": "src/modules/compliance/drivers/postgres-subject-salt-store.driver.ts",
       "replaces": "SubjectSaltStore",
       "from": "@stackra/privacy/contracts"
+    },
+    {
+      "class": "LocalIdpAdminDriver",
+      "file": "src/modules/identity/drivers/local-idp-admin.driver.ts",
+      "replaces": "IdpAdmin",
+      "from": "@stackra/identity/contracts"
     }
   ],
   "actions": [
