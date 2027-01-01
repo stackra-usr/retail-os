@@ -1,38 +1,41 @@
 # @retail-os/staff
 
-Retail OS staff mobile app. Expo SDK 57 with **code-based** React Navigation (no `app/` folder, no
-expo-router), HeroUI Native + Uniwind for UI, and iOS 26 Liquid Glass from native components.
+Retail OS staff mobile app.
 
-| Command                                        | Does                                                          |
-| ---------------------------------------------- | ------------------------------------------------------------- |
-| `pnpm dev`                                     | Start Metro (`expo start`)                                    |
-| `pnpm ios` / `pnpm android`                    | Build a dev client and run it (Xcode / Android Studio needed) |
-| `pnpm build`                                   | `expo export` iOS + Android bundles to `dist/`                |
-| `pnpm typecheck` / `pnpm lint` / `pnpm format` | The usual checks                                              |
-| `pnpm doctor`                                  | `expo install --check` — native versions match the SDK        |
+An Expo SDK 57 application for iOS and Android. It uses code-based React Navigation, HeroUI Native
+and Uniwind. `src/main.ts` registers the app in `src/app.tsx`.
 
-## Structure
+## Screens
 
-The programming model v3 shape (ADR 0294 rule R12, decision 14). Files marked stand-in are what gen
-writes once it ships (STA-339); keep them thin.
+The tab navigator has tabs for Home, Stock, Sales, Scan, Customers and Settings. Home also opens an
+item detail screen, and Stock opens the receive-stock screen.
 
-```text
-stackra.config.ts              the app definition: targets, area, name, scheme (ADR 0295)
-app.json, eas.json             stand-ins: gen writes the Expo and EAS config from stackra.config.ts
-src/
-├── staff.module.ts         the root module
-├── main.ts                    stand-in entry: registerRootComponent(App)
-├── app.tsx                    stand-in shell: gestures → HeroUI Native → NavigationContainer (theme + linking)
-├── config/chrome.config.ts    StaffChromeConfig: status bar and tab bar (ADR 0295 decision 11)
-├── routes/<name>/             <name>.route.ts (path) and <name>.tsx (page): home, item, stock, receive, sales, scan, customers, settings
-├── navigation/                stand-in navigators, linking and param types, built from the routes
-├── components/<name>/         <name>.tsx and index.ts: screen (scroll container)
-└── styles/global.css          Tailwind + Uniwind + HeroUI Native styles
-```
+The app calls `http://localhost:4000`, set in `src/functions/api-origin.function.ts`. The session
+token is entered in Settings and kept only in memory until hosted identity is available.
+
+## Development
+
+From the repository root, start the API with `pnpm dev`, then use:
+
+| Command                                    | Result                                                                  |
+| ------------------------------------------ | ----------------------------------------------------------------------- |
+| `pnpm --filter @retail-os/staff dev`       | Starts Metro                                                            |
+| `pnpm --filter @retail-os/staff ios`       | Builds and runs the iOS development client; requires Xcode              |
+| `pnpm --filter @retail-os/staff android`   | Builds and runs the Android development client; requires Android Studio |
+| `pnpm --filter @retail-os/staff build`     | Exports iOS and Android bundles to `apps/staff/dist/`                   |
+| `pnpm --filter @retail-os/staff typecheck` | TypeScript check                                                        |
+| `pnpm --filter @retail-os/staff lint`      | oxlint                                                                  |
+
+In `apps/staff`, `pnpm run doctor` runs `expo install --check`. The Expo configuration is in
+`app.json`, and EAS build profiles are in `eas.json`. The configured build exports only iOS and
+Android, so it does not produce a website for Cloudflare.
 
 ## Adding a screen
 
-1. Add `src/routes/<name>/<name>.route.ts` (its path) and `<name>.tsx` (its page).
-2. Add it to the right param list in `navigation/types.ts`, register it in a navigator
-   (`root-navigator.tsx` for full-screen, a tab stack for in-tab) and, if it opens from a URL, add
-   its path to `navigation/linking.ts`. Gen does this step once it ships.
+1. Create `src/routes/<name>/<name>.route.ts` and `<name>.tsx`.
+2. Add the screen to the relevant `*-param-list.ts` file in `src/navigation/`.
+3. Register it in `src/navigation/tab-navigator.tsx` or `src/navigation/root-navigator.tsx`.
+4. If it opens from a URL, add its path to `src/navigation/linking.ts`.
+5. Run `pnpm gen` from the repository root.
+
+See [AGENTS.md](AGENTS.md) for coding rules. Back to [Retail OS](../../README.md).

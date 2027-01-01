@@ -1,60 +1,56 @@
-# App marketplace and connections
+# @retail-os/service-integrations
 
-The integrations service owns how external software connects to Retail OS. It consumes committed
-events and calls authorized POS APIs. A provider outage must never prevent a cash transaction from
-committing.
+Marketplace listings, merchant consent, vendor connections and webhook delivery.
 
-Publishers, reviewed listings, store consent, installations, live checks, revocation and webhook
-delivery retries are persisted. Credential references can be bound to an active installation.
-Installations can be listed. Live OAuth token exchange and vendor calls remain unbound. The merchant
-dashboard lists published apps and installations.
+This Stackra service targets Node and PostgreSQL. It communicates with [POS](../pos/README.md)
+through generated clients and committed events, and does not write directly to POS tables. A vendor
+outage must not prevent a cash sale from committing.
 
-## Merchant experience
+## Implemented operations
 
-1. Browse reviewed connectors, partner apps and sandboxed extensions by publisher and purpose. A
-   suspended publisher or unpublished version disappears from discovery.
-2. Select an organization and authorized stores. Show the exact requested permissions, data shared,
-   webhook topics and publisher support contact. Require an authorized administrator to approve. No
-   blanket grants.
-3. Connect an external account using its provider flow, or authorize a partner app to use Retail OS.
-   Show pending until the relevant provider confirms. Store credential references, never token
-   values in listing or installation records.
-4. Show last successful sync, pending deliveries, reconnect and revoke controls. Reconfirm new
-   permissions and major releases. Narrow a removed permission immediately.
-5. On revocation disable new calls and deliveries, invalidate tokens and subscriptions, revoke
-   vendor access, remove vault references according to retention policy, and audit the result.
-   Recheck before every retry.
+| Module          | Operations                                        |
+| --------------- | ------------------------------------------------- |
+| `publishers`    | Submit a publisher                                |
+| `marketplace`   | Submit, review and list marketplace listings      |
+| `consent`       | Grant consent for specific permissions and stores |
+| `installations` | Install, list, check and revoke installations     |
+| `connections`   | Bind a credential reference to an installation    |
+| `deliveries`    | Record webhook deliveries and handle retries      |
 
-## Boundaries
+The service also contains `oauth`, `subscriptions`, `extensions` and `roles` modules. Live OAuth
+token exchange, vendor calls and signed webhook dispatch are not connected to hosted providers. See
+[HANDOVER.md](../../HANDOVER.md).
 
-| Module        | Rule in this scaffold                                     | Required before live access                                                              |
-| ------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| publishers    | Verify ownership and publisher status                     | Publisher enrollment and audited review                                                  |
-| marketplace   | Filter by shelf and publication state                     | Persist versioned listings, legal terms and review history                               |
-| consent       | Reject unknown permissions and require renewed consent    | Store immutable grants per merchant, version and store scope                             |
-| installations | Match token, installation, tenant, scope and IAM decision | Resolve live grants and revocation status on every operation                             |
-| oauth         | Match registered HTTPS redirects exactly                  | Use the identity provider for authorization code, PKCE, token validation and rotation    |
-| connections   | Isolate Stackra credential references                     | Bind the hosted ConnectionStore, vault and approved provider drivers                     |
-| subscriptions | Check permitted topics against the current grant          | Route only committed events for the subscribed tenant and stores                         |
-| deliveries    | Classify responses and cap retries                        | Use Stackra Webhooks, queues, event deduplication, backoff and dead letters              |
-| extensions    | Check slot and sandbox requirements                       | Isolate partner UI outside the shell with restricted messaging and no direct data access |
+## Rules
 
-## First partner scenario
+- An installation requires a published listing and current consent.
+- New major versions or added scopes require a new consent grant.
+- Revoking an installation is terminal and clears its credential reference. Later installation
+  checks deny access.
+- Delivery retries keep the same event ID. A retry is cancelled if the installation is no longer
+  active.
+- Store credential references only, never token values, in listing and installation records.
+- Partner applications run externally. Never execute uploaded partner code in either service.
 
-A bookkeeping app requests sales.read for one store and subscribes to sale.completed. A cashier
-cannot install it. An owner approves it. A completed sale writes one outbox event in POS. The
-integrations worker verifies the active installation, tenant and store, signs a minimal event with
-the shared webhook library, and sends it to the verified destination. A timeout retries the same
-event ID. Revoking the app before the retry cancels delivery. A later request for refunds.read
-requires new consent.
+The first planned partner scenario is a bookkeeping app with `sales.read` access to one store,
+subscribed to `sale.completed`. An owner approves the installation; a cashier cannot install it.
 
-Use
-[Stackra ADR 0443](https://github.com/stackra-inc/stackra/blob/ad1a2b8a/apps/docs/src/docs/adr/0443-integration-architecture-connectors-apps-and-extensions-in-one-marketplace-and-vendor-drivers-in-os-integrations.mdx).
-Vendor drivers stay in this service. Partner applications run externally. Never execute uploaded
-partner code in either service.
+The generated API contract is [openapi.json](openapi.json).
 
 ## Development
 
-From the workspace root run `pnpm install`, `pnpm gen`, then
-`pnpm --filter @retail-os/service-integrations test`. The policy tests use synthetic facts and make
-no outgoing vendor calls.
+From the repository root:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm gen
+pnpm --filter @retail-os/service-integrations test
+pnpm --filter @retail-os/service-integrations test:coverage
+pnpm --filter @retail-os/service-integrations test:wiring
+pnpm --filter @retail-os/service-integrations test:int   # requires Docker
+pnpm --filter @retail-os/service-integrations typecheck
+```
+
+See [AGENTS.md](AGENTS.md) for coding rules and [operations](../operations.md) for pilot checks.
+
+Back to [Retail OS](../../README.md).

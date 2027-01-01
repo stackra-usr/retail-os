@@ -2,36 +2,39 @@
 
 Retail OS cashier till.
 
-An Electron desktop app (MR7): the main process in TypeScript, built by tsdown, packaged by
-electron-builder (`electron-builder.yml`). Hardware access lives in the main process; the renderer
-is sandboxed.
+An Electron desktop application. The main process is in `src/main.ts`; the cashier interface is in
+`src/renderer/`. The renderer uses context isolation and sandboxing, with Node integration disabled
+(`src/window-options.ts`).
 
-Before the first `pnpm install`, add `electron: true` to `allowBuilds` in `pnpm-workspace.yaml` (its
-postinstall downloads the Electron binary) and have the dependency steward review it.
+## Panels
 
-| Command          | Does                                           |
-| ---------------- | ---------------------------------------------- |
-| `pnpm dev`       | Build the main process and start Electron      |
-| `pnpm build`     | `tsdown` → `dist/main.mjs`                     |
-| `pnpm package`   | Build, then package installers into `release/` |
-| `pnpm typecheck` | `tsc --noEmit`                                 |
-| `pnpm test`      | Vitest                                         |
+- **Setup**: store a local token, enroll the till, and enroll or switch staff with a PIN.
+- **Shift**: open and close shifts.
+- **Sale**: scan items into the basket and take cash.
+- **Drawer**: record drawer cash movements.
+- **Receipts**: reprint a receipt.
+- **Refunds**: refund a sale.
 
-## Structure
+The renderer calls `http://localhost:4000` (`src/renderer/till.js`). The content security policy in
+`src/renderer/index.html` allows connections only to the app itself and that address.
 
-The programming model v3 shape (ADR 0294 rule R12). `src/main.ts`, `src/window-options.ts`,
-`tsdown.config.ts` and `electron-builder.yml` are stand-ins for what gen writes once it ships
-(STA-339).
+## Development
 
-```text
-stackra.config.ts        the app definition: targets, area, name (ADR 0295)
-electron-builder.yml     packaging (signing and the update feed come from the release pipeline)
-src/
-├── till.module.ts   the root module
-├── main.ts              stand-in main process: window lifecycle
-├── window-options.ts    the locked-down window options
-├── renderer/index.html  the cashier desktop page
-├── renderer/till.css    cashier layout
-├── renderer/till.js     POS calls from the sandboxed renderer
-└── __tests__/
-```
+`pnpm-workspace.yaml` already sets `electron: true` under `allowBuilds`, which allows Electron's
+postinstall to download its binary.
+
+From the repository root, start the API with `pnpm dev`, then run:
+
+| Command                                   | Result                                                                                     |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `pnpm --filter @retail-os/till dev`       | Builds the main process and starts Electron                                                |
+| `pnpm --filter @retail-os/till start`     | Starts Electron with the existing build                                                    |
+| `pnpm --filter @retail-os/till build`     | Builds `apps/till/dist/main.mjs` with tsdown                                               |
+| `pnpm --filter @retail-os/till package`   | Builds and packages the desktop app into `apps/till/release/` using `electron-builder.yml` |
+| `pnpm --filter @retail-os/till typecheck` | TypeScript check                                                                           |
+| `pnpm --filter @retail-os/till test`      | Vitest tests                                                                               |
+| `pnpm --filter @retail-os/till lint`      | oxlint                                                                                     |
+
+The till is distributed as a desktop application and is not hosted on Cloudflare.
+
+See [AGENTS.md](AGENTS.md) for coding rules. Back to [Retail OS](../../README.md).

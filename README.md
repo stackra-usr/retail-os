@@ -1,140 +1,147 @@
-<!--
-Stackra file contract:
-Purpose: the front page of an app made by `stackra create`: its name and description, a block saying it is built with Stackra (the unmodified Stackra banner from .github/assets/brand/, its versions and an introduction; the app's owner may delete it), what it holds, how to start it, and every package.json script by group (a test holds the two equal).
-Boundary: orientation only; the rules are AGENTS.md and the framework is the Stackra docs.
-Runtime: none (documentation)
-Governing contract: Stackra ADR 0515 (the starter's minimal profile)
--->
-
 # Retail OS
 
-[Project handover and current priorities](HANDOVER.md)
+Retail OS is a retail point-of-sale prototype built with
+[Stackra](https://docs.stackra.figentra.com). Two Node services handle store operations and the app
+marketplace, and four clients use those services or document them.
 
-A retail point-of-sale prototype built from the
-[Stackra minimal starter](https://github.com/stackra-inc/stackra-template/tree/b8275c6).
+See [HANDOVER.md](HANDOVER.md) for the current status and priorities.
 
-## Point of sale and app marketplace
+## Architecture
 
-[Service plan](services/README.md) · [POS implementation](services/pos/README.md) ·
-[App marketplace](services/integrations/README.md)
+The repository is a pnpm and Turborepo workspace written in TypeScript. `stackra gen` generates the
+wiring, endpoints and clients from the declarations in each member.
 
-Run `pnpm install`, `pnpm gen`, `pnpm test` and `pnpm typecheck` with the pinned toolchain. Start
-with [staff sign-in and access requirements](services/pos/identity.md). Cash sales, receipts and
-store operations persist in the POS service. The dashboard, till, staff app and handbook are the
-client members.
+| Path                                                     | Package                           | What it does                                                                    |
+| -------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------- |
+| [services/pos](services/pos/README.md)                   | `@retail-os/service-pos`          | Staff access, stores, catalog, inventory, cash checkout, receipts and reporting |
+| [services/integrations](services/integrations/README.md) | `@retail-os/service-integrations` | App marketplace, merchant consent, connections and webhook deliveries           |
+| [apps/dashboard](apps/dashboard/README.md)               | `@retail-os/dashboard`            | Vite and React merchant dashboard                                               |
+| [apps/till](apps/till/README.md)                         | `@retail-os/till`                 | Electron cashier till                                                           |
+| [apps/staff](apps/staff/README.md)                       | `@retail-os/staff`                | Expo staff app for iOS and Android                                              |
+| [apps/handbook](apps/handbook/README.md)                 | `@retail-os/handbook`             | Fumadocs product handbook                                                       |
 
-<!-- Built with Stackra: start. Delete from here to the end marker to drop this block. -->
+Both services use PostgreSQL. POS owns the cash transaction; integrations owns external connections.
+The services communicate through generated clients and committed events. See
+[services/README.md](services/README.md).
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/brand/readme-banner-dark.png" />
-    <img src=".github/assets/brand/readme-banner-light.png" alt="Stackra. One backend, every surface." width="100%" />
-  </picture>
-</p>
+Other files:
 
-<p>
-  <a href="https://docs.stackra.figentra.com"><img alt="Built with Stackra" src="https://img.shields.io/badge/built%20with-Stackra-1A2026" /></a>
-  <a href="pnpm-workspace.yaml"><img alt="Stackra CLI 0.36.1" src="https://img.shields.io/badge/Stackra%20CLI-0.36.1-647282" /></a>
-  <a href="mise.toml"><img alt="Node 24" src="https://img.shields.io/badge/Node-24-647282" /></a>
-  <a href="mise.toml"><img alt="pnpm 12" src="https://img.shields.io/badge/pnpm-12-647282" /></a>
-  <a href="pnpm-workspace.yaml"><img alt="TypeScript 7" src="https://img.shields.io/badge/TypeScript-7-647282" /></a>
-</p>
+- [runway.yaml](runway.yaml): environments, development ports and deployment settings.
+- [pnpm-workspace.yaml](pnpm-workspace.yaml): workspace members and pinned dependency versions.
+- [mise.toml](mise.toml): toolchain versions.
+- [AGENTS.md](AGENTS.md): rules for coding agents.
+- [assets/README.md](assets/README.md): conventions for brand and language sources.
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): the Quality Gate for pull requests and
+  pushes to `main`.
 
-**About Stackra.** One backend, every surface. Stackra is a TypeScript framework for products that
-ship one backend to many surfaces: you write the behaviour once, in services, and `stackra gen`
-derives the endpoints, the wiring and a typed client for each surface. Learn it in the
-[Stackra docs](https://docs.stackra.figentra.com).
+## Getting started
 
-<sub>This block says the app is built with Stackra. Delete it, or put your own brand here, when you
-like; the Stackra mark may be shown only unmodified (see `.github/assets/NOTICE`).</sub>
+Supported on macOS, Linux and Windows through WSL 2. Native Windows is not supported. You need
+[mise](https://mise.jdx.dev), with the Node and pnpm versions pinned in `mise.toml`, and Docker.
+`pnpm dev` runs PostgreSQL in a container, and integration tests use PostgreSQL in Docker.
 
-<!-- Built with Stackra: end -->
-
-## Start
-
-Runs on macOS, Linux and Windows through WSL 2 (native Windows is not supported). The machine needs
-[mise](https://mise.jdx.dev), activated in your shell so `node` and `pnpm` are the versions
-`mise.toml` pins, and Docker: `pnpm dev` runs Postgres in a container, and the integration tests run
-on Postgres in Docker.
-
-`stackra create` has already installed the dependencies, run `stackra gen`, the type check and the
-tests, and made the first commit. It installs before it runs `git init`, so the git hooks are not
-there yet. Then:
+In a fresh clone:
 
 ```bash
-mise trust && mise install   # node, pnpm and the tools mise.toml pins
-pnpm exec lefthook install   # once: the git hooks (secret scan, format, spelling, commit message)
-pnpm run doctor              # checks this machine for what the app needs
-pnpm dev                     # the API on this machine
+mise trust && mise install
+pnpm install --frozen-lockfile
+pnpm gen
+pnpm run doctor
+pnpm dev
 ```
 
-In a fresh clone of this repository, run `pnpm install` instead of the lefthook line: it installs
-the dependencies, the git hooks and `.mcp.json`.
+`pnpm install` also installs the git hooks and generates `.mcp.json` from [.mcp.yaml](.mcp.yaml).
 
-`pnpm dev` serves the API behind <http://localhost:4000> (`runway.yaml`,
-`environments.dev.infra.gateway`) and signs you in on this machine with a local token. The merchant
-dashboard runs with `pnpm --filter @retail-os/dashboard dev` on port 3710. The cashier till runs
-with `pnpm --filter @retail-os/till dev`. The staff app runs with
-`pnpm --filter @retail-os/staff dev`. The handbook runs with `pnpm --filter @retail-os/handbook dev`
-on port 3334.
+The API is available at <http://localhost:4000>. In a second terminal, get a local development
+token:
 
-## What is here
+```bash
+pnpm exec stackra dev token
+```
 
-| Path                       | What it is                                                               |
-| -------------------------- | ------------------------------------------------------------------------ |
-| `services/pos`             | Staff, stores, inventory, checkout and financial operations              |
-| `services/integrations`    | App marketplace, merchant consent and connections                        |
-| `apps/dashboard`           | Merchant dashboard for stores, catalog, sales, customers and marketplace |
-| `apps/till`                | Cashier till for barcode scan and cash checkout                          |
-| `apps/staff`               | Staff mobile app for store lists                                         |
-| `apps/handbook`            | Product handbook                                                         |
-| `runway.yaml`              | the app's name, product key, dev ports and how it ships, with defaults   |
-| `pnpm-workspace.yaml`      | the members and the catalogs: every version is pinned there              |
-| `mise.toml`                | the toolchain: node, pnpm and the tools the hooks and the gate run       |
-| `AGENTS.md`                | what a coding agent reads first: this app's facts, commands and rules    |
-| `.mcp.yaml`                | the Stackra MCP server for coding agents                                 |
-| `.github/workflows/ci.yml` | the Quality Gate, on every pull request and every push to `main`         |
+Start the clients from the repository root, each in its own terminal:
+
+```bash
+pnpm --filter @retail-os/dashboard dev   # http://localhost:3710
+pnpm --filter @retail-os/till dev        # Electron window
+pnpm --filter @retail-os/staff dev       # Expo Metro
+pnpm --filter @retail-os/handbook dev    # http://localhost:3334
+```
+
+## Verify changes
+
+```bash
+pnpm gen:check
+pnpm typecheck
+pnpm test
+pnpm build
+```
 
 ## Commands
 
-Every script in `package.json`, by what it is for. Run each from the repository root.
+Run these from the repository root. `package.json` contains the underlying scripts.
 
-### Run
+### Run and build
 
-| Command      | What it does                                                             |
-| ------------ | ------------------------------------------------------------------------ |
-| `pnpm dev`   | runs the API on this machine while you work, after a quick machine check |
-| `pnpm build` | builds each member's deployable output; CI runs it on every pull request |
+| Command      | What it does                               |
+| ------------ | ------------------------------------------ |
+| `pnpm dev`   | Starts the local API after a machine check |
+| `pnpm build` | Builds every member through Turborepo      |
 
 ### Generate
 
-| Command                                   | What it does                                                                    |
-| ----------------------------------------- | ------------------------------------------------------------------------------- |
-| `pnpm new <kind> <name> --scope @<scope>` | adds a member named `@<scope>/<name>` (a service `@<scope>/service-<name>`)     |
-| `pnpm gen`                                | regenerates the manifests, the wiring and the clients; run it after each change |
-| `pnpm gen:check`                          | fails when the generated files are stale, writing nothing; CI runs it           |
-| `pnpm structure`                          | prints where each kind of file goes; read it before you add a folder            |
+| Command                                     | What it does                                                  |
+| ------------------------------------------- | ------------------------------------------------------------- |
+| `pnpm gen`                                  | Regenerates manifests, wiring and clients                     |
+| `pnpm gen:check`                            | Checks that generated files are current, without writing them |
+| `pnpm new <kind> <name> --scope @retail-os` | Adds a workspace member with this scope                       |
+| `pnpm structure`                            | Shows where each kind of file belongs                         |
 
-`@<scope>` is the scope of this app's package names (see `services/pos/package.json`). Without
-`--scope`, `stackra new` names the member after the product key in `runway.yaml`, in another scope.
+A new service is named `@<scope>/service-<name>`. Without `--scope`, `stackra new` derives the name
+from the product key in `runway.yaml`.
 
 ### Quality
 
-| Command             | What it does                                                                                 |
-| ------------------- | -------------------------------------------------------------------------------------------- |
-| `pnpm verify`       | the gate: format, lint, typecheck, test, build, gen check and validate; run it before a push |
-| `pnpm validate`     | checks the config, structure, docs and catalogues without running code; CI runs it           |
-| `pnpm typecheck`    | type-checks every member without building it; CI runs it                                     |
-| `pnpm lint`         | lints every member with oxlint; CI runs it                                                   |
-| `pnpm lint:root`    | lints the files no member owns (`.github/scripts`, `.agents`); CI runs it                    |
-| `pnpm format`       | formats every file with oxfmt; run it when the format check fails                            |
-| `pnpm format:check` | lists the files that are not formatted and changes none                                      |
-| `pnpm spell`        | spell-checks the docs, code and config; add real words to `cspell.config.yaml`               |
-| `pnpm secrets:scan` | scans the whole git history for secrets; run it before you share the repository              |
+| Command             | What it does                                                                |
+| ------------------- | --------------------------------------------------------------------------- |
+| `pnpm verify`       | Runs the quality gate, including tests                                      |
+| `pnpm validate`     | Checks configuration, structure, documentation and catalogues               |
+| `pnpm typecheck`    | Type-checks the members                                                     |
+| `pnpm lint`         | Lints the members with oxlint                                               |
+| `pnpm lint:root`    | Lints `.github/scripts`, `.agents` and `.opencode`                          |
+| `pnpm format`       | Formats files with oxfmt                                                    |
+| `pnpm format:check` | Checks formatting without changing files                                    |
+| `pnpm spell`        | Spell-checks code and documentation; add real words to `cspell.config.yaml` |
+| `pnpm secrets:scan` | Scans git history for secrets with gitleaks                                 |
 
-CI also scans the dependencies with OSV-Scanner. A new app ignores no advisory, so it has no
-`osv-scanner.toml`; fix an advisory first (a catalog bump or an override in `pnpm-workspace.yaml`),
-and when one must wait, create that file next to `pnpm-lock.yaml` with one entry per advisory:
+### Tests
+
+| Command              | What it does                                                  |
+| -------------------- | ------------------------------------------------------------- |
+| `pnpm test`          | Runs unit tests for POS, integrations, dashboard and till     |
+| `pnpm test:int`      | Runs integration tests against PostgreSQL in Docker           |
+| `pnpm test:coverage` | Runs coverage tests; only integrations defines this script    |
+| `pnpm test:e2e`      | Runs end-to-end tasks; no member currently defines `test:e2e` |
+
+### Database
+
+| Command           | What it does                                        |
+| ----------------- | --------------------------------------------------- |
+| `pnpm db:diff`    | Compares models with the schema built by migrations |
+| `pnpm db:migrate` | Applies pending migrations                          |
+| `pnpm db:seed`    | Runs database seeders                               |
+
+### Maintenance
+
+| Command           | What it does                                                      |
+| ----------------- | ----------------------------------------------------------------- |
+| `prepare`         | Runs automatically during installation: git hooks and `.mcp.json` |
+| `pnpm run doctor` | Checks the machine (`pnpm doctor` is a built-in pnpm command)     |
+| `pnpm clean`      | Removes build output and caches; run `pnpm gen` afterwards        |
+
+CI also scans dependencies with OSV-Scanner. If an advisory cannot be fixed by updating a dependency
+or an override in `pnpm-workspace.yaml`, add a temporary exception to `osv-scanner.toml` beside the
+lockfile:
 
 ```toml
 [[IgnoredVulns]]
@@ -143,41 +150,29 @@ ignoreUntil = <YYYY-MM-DD>
 reason = "<the package that pulls it in, and why the fix waits>"
 ```
 
-### Tests
+## Deployment status
 
-| Command              | What it does                                                                 |
-| -------------------- | ---------------------------------------------------------------------------- |
-| `pnpm test`          | runs every member's unit tests; CI runs them                                 |
-| `pnpm test:int`      | runs the integration tests on Postgres in Docker; CI runs them               |
-| `pnpm test:coverage` | the unit tests with coverage; runs nothing yet, as no member defines it      |
-| `pnpm test:e2e`      | the end-to-end tests of a built app; runs nothing yet, as no member has them |
+`runway.yaml` defines development and preview environments; staging and production are commented
+out. No hosting provider is active, and there is no Wrangler configuration or deployment workflow.
 
-### Database
+- The dashboard builds static files to `apps/dashboard/dist/`.
+- The handbook prerenders static files to `apps/handbook/.stackra/site/build/client/`.
+- Both services declare the Node runtime. Stackra also provides `stackra runway workers:export` for
+  generating a Cloudflare Workers build.
+- The till is a desktop application and the staff app is a mobile application.
 
-| Command           | What it does                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------------- |
-| `pnpm db:diff`    | compares the models with the schema the migrations build, with no database; run it after a model change |
-| `pnpm db:migrate` | applies the services' pending migrations; run it after you add or pull one                              |
-| `pnpm db:seed`    | runs the seeders, skipping unchanged ones; run it to fill a fresh database                              |
+The dashboard, till and staff app currently call `http://localhost:4000`. Hosted ZITADEL sign-in is
+not configured: the settings in `services/pos/identity/` contain placeholders. Complete the
+[staff access and launch checks](services/pos/identity.md) and review the
+[operations runbook](services/operations.md) before exposing the services.
 
-### Maintenance
+## Built with Stackra
 
-| Command           | What it does                                                                            |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| `prepare`         | runs by itself on `pnpm install`: the git hooks and `.mcp.json`; never run it by hand   |
-| `pnpm run doctor` | checks this machine and how to fix what is missing (`run`: `pnpm doctor` is pnpm's own) |
-| `pnpm clean`      | deletes the build output and caches, `.stackra/` too; run `pnpm gen` after it           |
-
-## Deploy
-
-`runway.yaml` writes out how this app ships: the four environments (`dev`, `preview`, `staging`,
-`production`) and the main settings, each key marked must have or recommended, with its default.
-What needs an account, a region or a secret is commented out, so the app runs on this machine only
-until you uncomment it. The [Stackra docs](https://docs.stackra.figentra.com) cover each target. Add
-a deploy workflow under `.github/workflows` once you have chosen one; the Quality Gate needs no
-secret.
+Stackra is a TypeScript framework for shipping one backend to many surfaces: behaviour lives in
+services, and `stackra gen` derives the endpoints, wiring and typed clients. See the
+[Stackra docs](https://docs.stackra.figentra.com).
 
 ## Licence
 
-No licence is granted yet: `package.json` says `UNLICENSED`, so the code stays yours alone. When you
-choose a licence, add a `LICENSE` file and set `license` in `package.json`.
+See [LICENSE](LICENSE) (MIT) and [NOTICE](NOTICE), which lists exceptions for the Stackra brand
+assets.

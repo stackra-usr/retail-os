@@ -1,32 +1,42 @@
 # Retail OS services
 
-| Stackra service                        | Owns                                                                              | Excludes                                                |
-| -------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| [POS](pos/README.md)                   | Staff session entry, stores, tills, merchandise, transactions and reporting       | Third-party credentials and vendor callbacks            |
-| [Integrations](integrations/README.md) | App marketplace, installations, merchant consent, vendor connections and webhooks | Direct writes to POS tables and processing partner code |
+| Service                                | Owns                                                                                        | Does not own                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [POS](pos/README.md)                   | Staff sessions, stores, tills, merchandise, transactions and reporting                      | Third-party credentials and vendor callbacks              |
+| [Integrations](integrations/README.md) | App marketplace, installations, merchant consent, vendor connections and webhook deliveries | Direct writes to POS tables and execution of partner code |
 
-Both are Node-targeted Stackra members. Dashboard, desktop and mobile are clients. Use generated
-clients and committed events between services. Keep sales, stock updates, payments, cash movements
-and receipts in one database transaction for cash checkout. External card charges require recovery
-by provider attempt ID.
+Both are Node-targeted Stackra services backed by PostgreSQL. The dashboard, desktop till and mobile
+app are clients.
 
-## Implementation status
+## Boundaries
 
-The modules below persist staff access, cash checkout, stock operations and marketplace consent. The
-identity adapter still requires a configured provider. Use the
-[staff release checks](pos/identity.md) before exposing business actions.
+- Use generated clients and committed events between services.
+- Keep sales, stock updates, payments, cash movements and receipts in one database transaction for
+  cash checkout.
+- Keep partner code outside both services.
+- A vendor outage must not roll back a completed cash sale.
 
-| Stage       | POS modules                                                       | Next integration                                                                      |
-| ----------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Access      | identity, organizations, staff, access, stores, audit, compliance | Hosted sign-in, invitation lifecycle, tenant isolation, store grants and audit events |
-| Till        | devices, shifts, reconciliation                                   | Enroll hardware, switch individual users and close drawers with independent review    |
-| Basket      | catalog, pricing, promotions, tax, checkout                       | Resolve barcode, apply eligible offers and quote authoritative prices                 |
-| Stock       | inventory, transfers, stocktakes                                  | Lock variants, append movements and reconcile counts                                  |
-| Transaction | sales, payments, receipts, returns, finance                       | Post cash sales atomically, reconcile card attempts and preserve refund history       |
-| Operations  | sync, reporting, customers, loyalty, suppliers, purchasing        | Device cursors, net sales, customer consent, loyalty balances and purchase orders     |
+A completed sale writes an outbox record in POS. Integrations records webhook deliveries for active
+installations.
 
-See the [marketplace service](integrations/README.md) for publishing, merchant connection flows and
-permission checks. A first partner should receive read-only sale events for one authorized store.
+## Development
+
+Run from the repository root:
+
+```bash
+pnpm dev
+pnpm --filter @retail-os/service-pos test
+pnpm --filter @retail-os/service-integrations test
+pnpm test:int   # PostgreSQL in Docker
+```
+
+## Related documents
+
+- [Staff identity and launch checks](pos/identity.md)
+- [Operations runbook](operations.md)
+- [Production reference derived from Academorix](production-reference.md), which records
+  architectural comparisons only; no Academorix code or data is included.
+- [Handover and current priorities](../HANDOVER.md)
 
 ## Evidence from Academorix
 
@@ -88,3 +98,5 @@ deployment status.
 | venue        | facilities                                                                                                                                           |
 | vision       | video-allowance, video-analysis                                                                                                                      |
 | workforce    | payroll, workforce                                                                                                                                   |
+
+Back to [Retail OS](../README.md).

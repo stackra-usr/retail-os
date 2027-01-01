@@ -1,23 +1,32 @@
-<!--
-Stackra file contract:
-Purpose: what lives under assets/ in an app made by `stackra create` (minimal and internal profiles): its brand and language sources.
-Boundary: orientation only; sources only, generated outputs are never committed. The framework is the Stackra docs.
-Runtime: none (documentation)
-Governing contract: Stackra ADR 0515 (the starter's minimal and internal profiles); ADR 0441 (the assets tree)
--->
-
 # assets
 
-This app's brand and language sources:
+This folder is reserved for Retail OS brand and language sources. It currently contains only
+`.gitkeep` files and documentation.
 
-| Folder   | Holds                                                         |
-| -------- | ------------------------------------------------------------- |
-| `brand/` | your product's own marks and brand kit settings, sources only |
-| `lang/`  | permission prompts and store strings, in every locale         |
+## brand/
 
-Generated outputs (icons at every size, favicons, the web manifest) are never committed. A folder
-for mobile icons, store listings or landing content is added when the app gets a mobile app or a
-surface that reads it; the [Stackra docs](https://docs.stackra.figentra.com) cover each.
+For source files of the product's own brand: marks (`logo.svg`, `logo-mono.svg`, `mark.svg`), brand
+kit configuration, design decisions, Arabic review and version history. Keep picked explorations in
+`versions/`. Fonts are not stored here; store only licence notes for fonts the product uses.
 
-The Stackra mark in this app's README is not here: it is in `.github/assets/brand/`, beside its
-notice.
+The Stackra brand images are separate, in `.github/assets/brand/`, and are covered by
+[.github/assets/NOTICE](../.github/assets/NOTICE).
+
+## lang/
+
+For permission prompts and store strings, one `<locale>.json` file per locale, keyed by the
+permission or store field. Runway writes the prompts into build app configuration and the store
+strings into store submissions.
+
+## Existing assets in the apps
+
+The apps carry their own current assets:
+
+- `apps/dashboard/public/favicon.svg`
+- `apps/handbook/src/assets/`
+- `apps/staff/assets/`
+- `apps/till/assets/`
+
+Generated icons, favicons and web manifests should not be committed here.
+
+Back to [Retail OS](../README.md).

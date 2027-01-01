@@ -2,45 +2,60 @@
 
 Retail OS merchant dashboard.
 
-A console: Vite + React 19 + React Router 7 (code-based routes) + HeroUI v3 (Tailwind CSS v4).
-Screens are Filament-style panel resources that modules declare as classes:
-`extends Resource(Model, { ... })` for a model's admin surface, a widget as a query bound to a
-display kind (`extends Widget({ slot, query, display })`) and a `Document` for a tenant-editable
-page (ADR 0294). `stackra gen` and the registry publish them, and a generic panel renderer draws
-them inside the panel shell. The app talks to services over HTTP only, through the generated client.
+A Vite and React 19 application using React Router 7, HeroUI v3 and Tailwind CSS v4.
 
-Dev and preview use port 3710 (http://localhost:3710).
+## Pages
 
-| Command          | Does                         |
-| ---------------- | ---------------------------- |
-| `pnpm dev`       | Dev server                   |
-| `pnpm build`     | Production bundle in `dist/` |
-| `pnpm preview`   | Serve the built bundle       |
-| `pnpm typecheck` | `tsc --noEmit`               |
-| `pnpm test`      | Vitest (jsdom)               |
-| `pnpm lint`      | oxlint                       |
-| `pnpm format`    | oxfmt                        |
+The router in `src/main.tsx` defines the overview (`/`) and these pages:
+
+- Stores, staff and devices: `/stores`, `/staff`, `/devices`
+- Catalog and stock: `/catalog`, `/stock`, `/transfers`, `/stocktakes`
+- Sales and cash: `/sales`, `/receipts`, `/shifts`, `/reports`
+- Customers and offers: `/customers`, `/loyalties`, `/promotions`
+- Purchasing: `/suppliers`, `/purchases`
+- Integrations: `/deliveries`, `/marketplace`
+
+## Development
+
+Start the API with `pnpm dev` at the repository root. In another terminal, also at the root:
+
+```bash
+pnpm --filter @retail-os/dashboard dev
+pnpm exec stackra dev token
+```
+
+Open <http://localhost:3710> and enter the development token on the home page. The token is kept in
+`sessionStorage` under `retail-os.dev-token`.
+
+| Command                                        | Result                                  |
+| ---------------------------------------------- | --------------------------------------- |
+| `pnpm --filter @retail-os/dashboard dev`       | Development server on port 3710         |
+| `pnpm --filter @retail-os/dashboard build`     | Static bundle in `apps/dashboard/dist/` |
+| `pnpm --filter @retail-os/dashboard preview`   | Serves the built bundle on port 3710    |
+| `pnpm --filter @retail-os/dashboard typecheck` | TypeScript check                        |
+| `pnpm --filter @retail-os/dashboard test`      | Vitest tests with jsdom                 |
+| `pnpm --filter @retail-os/dashboard lint`      | oxlint                                  |
 
 ## Structure
 
-The programming model v3 shape (ADR 0294 rule R12, decision 14):
+- `index.html` and `src/main.tsx`: browser entry and route definitions.
+- `src/routes/<name>/`: `<name>.route.ts` and the page `<name>.tsx`.
+- `src/components/<name>/`: panel shell, tables, forms and other shared components, with tests in
+  `__tests__/`.
+- `src/functions/`: HTTP requests and selected-store state.
+- `src/styles/app.css`: Tailwind CSS and HeroUI styles.
 
-```text
-stackra.config.ts                  the app definition: targets, area, name (ADR 0295)
-index.html                         stand-in until gen writes it; sets the light/dark class before paint
-src/
-├── dashboard.module.ts             the root module
-├── main.tsx                       stand-in entry until gen writes .stackra/entry/browser.ts (STA-339)
-├── routes/home/                   home.route.ts (path), home.tsx (page), __tests__/
-├── routes/staff|devices|receipts|loyalties|deliveries/
-│                                  operational panels the POS and integrations APIs already support
-├── components/panel-shell/        panel-shell.tsx, index.ts, __tests__/panel-shell.test.tsx
-├── components/resource-form/      HeroUI create and action forms
-├── components/resource-table/     HeroUI resource lists
-└── styles/app.css                 Tailwind + HeroUI styles
-```
+To add a page, create its folder under `src/routes/` and register the page in `src/main.tsx`.
 
-A route is a folder `routes/<name>/` with `<name>.route.ts` (or `<name>.layout.ts`) and its page
-`<name>.tsx`; until gen builds the route tree, `main.tsx` lists the routes. A component is a folder
-`x/{x.tsx, index.ts, __tests__/x.test.tsx}` exporting `XProps`. Run from the root with
-`pnpm --filter @retail-os/dashboard dev`.
+## Deployment
+
+`dist/` can be hosted as Cloudflare Workers static assets or on Cloudflare Pages. Because the app
+uses browser routes, configure a fallback to `index.html`.
+
+`src/functions/api-origin.function.ts` currently returns `http://localhost:4000`, and the dashboard
+uses the local development token. Change the API origin and complete
+[hosted identity setup](../../services/pos/identity.md) before deploying a working dashboard.
+Requests are direct `fetch` calls in `src/functions/api-get.function.ts` and
+`src/functions/api-send.function.ts`. Write requests include an `idempotency-key` header.
+
+See [AGENTS.md](AGENTS.md) for coding rules. Back to [Retail OS](../../README.md).
