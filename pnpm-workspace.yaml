@@ -91,6 +91,7 @@ catalogs:
     "@stackra/analytics": 0.37.1
     "@stackra/app": 0.37.1
     "@stackra/assets": 0.37.1
+    "@stackra/branding": 0.37.1
     "@stackra/builder": 0.37.1
     "@stackra/cache": 0.37.1
     "@stackra/calendar": 0.37.1
@@ -217,13 +218,21 @@ catalogs:
     '@stackra/market-packs': 0.37.1
   # HeroUI's design-system stylesheet (web and desktop).
   ui:
-    "@heroui/styles": 3.2.6
+    react-aria-components: 1.22.1
+    react-aria: 3.53.1
+    "@internationalized/date": 3.12.4
+    motion: 12.43.0
+    recharts: 3.10.1
+    lucide-react: 1.54.0
+    react-hook-form: 7.89.0
+    "@internationalized/number": 3.6.9
+    "@heroui/styles": 3.2.7
   # Web and PWA build-time styling and the service-worker runtime (Workbox).
   frontend:
     tailwindcss: 4.3.3
     "@tailwindcss/vite": 4.3.3
     "@vitejs/plugin-react": 6.1.1
-    "@heroui/react": 3.2.6
+    "@heroui/react": 3.2.7
     "@testing-library/react": 16.3.3
     "@testing-library/dom": 10.4.2
     workbox-expiration: 7.3.0

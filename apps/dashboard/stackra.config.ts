@@ -6,11 +6,10 @@
  * Runtime: node
  * Governing contract: ADR 0295 (decisions 1 and 2); ADR 0294 (rule R12); ADR 0082 (API areas).
  */
+import { ApiArea, defineApp, Target } from "@stackra/contracts";
 
-// shortcut: plain data until @stackra/app ships defineApp, Target and ApiArea (STA-339); then
-// `export default defineApp({ targets: [Target.Web], area: ApiArea.Admin, name: "Retail OS" })`.
-export default {
-  targets: ["web"],
-  area: "admin",
-  name: "Retail OS",
-};
+export default defineApp({
+  targets: [Target.Web],
+  area: ApiArea.Admin,
+  name: "Organza",
+});
