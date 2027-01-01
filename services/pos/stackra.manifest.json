@@ -103,7 +103,9 @@
     },
     {
       "key": "pricing",
-      "exports": [],
+      "class": "PricingModule",
+      "file": "src/modules/pricing/pricing.module.ts",
+      "exports": ["PricingService"],
       "dependsOn": []
     },
     {
@@ -12600,6 +12602,30 @@
         }
       },
       "from": "@stackra/logger"
+    },
+    {
+      "port": "RateSource",
+      "key": "money.RateSource",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryRateSourceDriver",
+          "from": "@stackra/money"
+        }
+      },
+      "from": "@stackra/money"
+    },
+    {
+      "port": "TaxProvider",
+      "key": "pricing.TaxProvider",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryTaxProviderDriver",
+          "from": "@stackra/pricing"
+        }
+      },
+      "from": "@stackra/pricing"
     },
     {
       "port": "PersonalDataStore",
