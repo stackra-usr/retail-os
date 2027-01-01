@@ -6,7 +6,8 @@
  * Governing contract: ADR 0294
  */
 import { Action, type ActionContext, Idempotency } from "@stackra/actions";
-import { ActorKind } from "@stackra/contracts";
+import { ActorKind, mintPublicId } from "@stackra/contracts";
+import { MessageKind, type OutboxDriver } from "@stackra/outbox/contracts";
 import type { CheckoutConfig } from "#config/checkout.config";
 import type { ProductRecordService } from "#modules/catalog/services/product-record.service";
 import type { CustomerRecordService } from "#modules/customers/services/customer-record.service";
@@ -29,7 +30,6 @@ import { FinalizeCashSaleOutput } from "#modules/sales/schemas/finalize-cash-sal
 import type { CashCheckoutService } from "#modules/sales/services/cash-checkout.service";
 import type { SaleAuditRecordService } from "#modules/sales/services/sale-audit-record.service";
 import type { SaleLineRecordService } from "#modules/sales/services/sale-line-record.service";
-import type { SaleOutboxRecordService } from "#modules/sales/services/sale-outbox-record.service";
 import type { SaleRecordService } from "#modules/sales/services/sale-record.service";
 import { shiftState } from "#modules/shifts/functions/shift-state.function";
 import type { DrawerMovementRecordService } from "#modules/shifts/services/drawer-movement-record.service";
@@ -58,7 +58,7 @@ export class FinalizeCashSaleAction extends Action({
     private readonly counters: ReceiptCounterRecordService,
     private readonly numbers: ReceiptService,
     private readonly audits: SaleAuditRecordService,
-    private readonly outbox: SaleOutboxRecordService,
+    private readonly outbox: OutboxDriver,
     private readonly checkout: CashCheckoutService,
     private readonly settings: CheckoutConfig,
     private readonly promotions: PromotionRecordService,
@@ -252,11 +252,27 @@ export class FinalizeCashSaleAction extends Action({
       actorUserId: ctx.actor.id,
       actionKey: "sale.finalize",
     });
-    await this.outbox.insert({
-      saleId: sale.id,
-      storeId: input.storeId,
-      eventName: "sale.completed",
-    });
+    const occurredAt = new Date();
+    await this.outbox.write([
+      {
+        id: mintPublicId("evt", occurredAt.getTime()),
+        kind: MessageKind.Event,
+        type: "pos.sale.completed.v1",
+        data: {
+          saleId: sale.id,
+          storeId: input.storeId,
+          receiptId: receipt.id,
+          totalMinor: planned.plan.total,
+        },
+        meta: {
+          actor: ctx.actor,
+          correlationId: ctx.idempotencyKey,
+        },
+        occurredAt,
+        attempts: 0,
+        availableAt: occurredAt,
+      },
+    ]);
     ctx.audit({ saleId: sale.id, receiptId: receipt.id });
     return FinalizeCashSaleOutput.create({
       saleId: sale.id,

@@ -2295,6 +2295,32 @@
         }
       }
     },
+    "/app/devices/acknowledged": {
+      "get": {
+        "operationId": "devices_device_acknowledged",
+        "summary": "DeviceAcknowledgedQuery",
+        "tags": ["devices"],
+        "x-stackra-action": "devices.device.acknowledged@1",
+        "x-stackra-permission": "devices.device.read",
+        "x-stackra-risk": "L0",
+        "x-stackra-refusals": ["input_invalid"],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "@stackra/devices#/schemas/devices.DeviceAcknowledgedOutput"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Refusal"
+          }
+        }
+      }
+    },
     "/app/waitlist-entries/admit": {
       "post": {
         "operationId": "identity_waitlist_entry_admit",

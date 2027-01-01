@@ -2513,6 +2513,31 @@
       "from": "@stackra/data-maintenance"
     },
     {
+      "key": "devices.device.acknowledged@1",
+      "kind": "query",
+      "module": "devices",
+      "class": "DeviceAcknowledgedQuery",
+      "file": "src/node/queries/device-acknowledged.query.ts",
+      "permission": "devices.device.read",
+      "risk": "L0",
+      "actors": ["user"],
+      "area": "app",
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/devices/acknowledged",
+        "derived": true
+      },
+      "toolOff": "a device's own sync bookkeeping, asked by the device runtime; nothing an agent decides on",
+      "input": {
+        "$ref": "@stackra/devices#/schemas/devices.DeviceAcknowledgedInput"
+      },
+      "output": {
+        "$ref": "@stackra/devices#/schemas/devices.DeviceAcknowledgedOutput"
+      },
+      "refusals": ["input_invalid"],
+      "from": "@stackra/devices"
+    },
+    {
       "key": "identity.waitlist_entry.admit@1",
       "kind": "action",
       "module": "identity",
@@ -4358,6 +4383,15 @@
       "from": "@stackra/data-maintenance"
     },
     {
+      "key": "devices.device.read",
+      "risk": "L0",
+      "class": "DevicePermissions",
+      "module": "devices",
+      "member": "read",
+      "file": "src/node/access/device.permissions.ts",
+      "from": "@stackra/devices"
+    },
+    {
       "key": "identity.account_deletion.request",
       "risk": "L4",
       "class": "AccountDeletionPermissions",
@@ -5163,6 +5197,30 @@
       "from": "@stackra/database"
     },
     {
+      "code": "device_hub_refused",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "devices",
+      "class": "DeviceHubRefusedError",
+      "from": "@stackra/devices"
+    },
+    {
+      "code": "device_unauthorized",
+      "kind": "unauthenticated",
+      "category": "unauthenticated",
+      "module": "devices",
+      "class": "DeviceUnauthorizedError",
+      "from": "@stackra/devices"
+    },
+    {
+      "code": "pairing_code_invalid",
+      "kind": "not_found",
+      "category": "not_found",
+      "module": "devices",
+      "class": "PairingCodeInvalidError",
+      "from": "@stackra/devices"
+    },
+    {
       "code": "catalogue_change_backdated",
       "kind": "validation",
       "category": "validation",
@@ -5513,6 +5571,30 @@
       "module": "loyalty_kit",
       "class": "NotOwnPrincipalError",
       "from": "@stackra/loyalty-kit"
+    },
+    {
+      "code": "actor_mismatch",
+      "kind": "forbidden",
+      "category": "forbidden",
+      "module": "outbox",
+      "class": "ActorMismatchError",
+      "from": "@stackra/outbox"
+    },
+    {
+      "code": "platform_personal_event",
+      "kind": "internal",
+      "category": "internal",
+      "module": "outbox",
+      "class": "PlatformPersonalEventError",
+      "from": "@stackra/outbox"
+    },
+    {
+      "code": "unknown_event",
+      "kind": "internal",
+      "category": "internal",
+      "module": "outbox",
+      "class": "UnknownEventError",
+      "from": "@stackra/outbox"
     },
     {
       "code": "job_claim_not_loaded",
@@ -12374,6 +12456,148 @@
       "from": "@stackra/database"
     },
     {
+      "port": "DeviceCommands",
+      "key": "devices.DeviceCommands",
+      "candidates": ["http"],
+      "classes": {
+        "http": {
+          "class": "HttpDeviceCommandsDriver",
+          "from": "@stackra/devices",
+          "deps": [
+            {
+              "class": {
+                "name": "DevicesConfig",
+                "from": "@stackra/devices"
+              }
+            },
+            {
+              "class": {
+                "name": "DeviceCredential",
+                "from": "@stackra/devices/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/devices"
+    },
+    {
+      "port": "DevicePairing",
+      "key": "devices.DevicePairing",
+      "candidates": ["http"],
+      "classes": {
+        "http": {
+          "class": "HttpDevicePairingDriver",
+          "from": "@stackra/devices",
+          "deps": [
+            {
+              "class": {
+                "name": "DevicesConfig",
+                "from": "@stackra/devices"
+              }
+            },
+            {
+              "class": {
+                "name": "DeviceCredential",
+                "from": "@stackra/devices/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "DeviceIdentity",
+                "from": "@stackra/devices/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "Storage",
+                "from": "@stackra/storage/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/devices"
+    },
+    {
+      "port": "DeviceTelemetry",
+      "key": "devices.DeviceTelemetry",
+      "candidates": ["http"],
+      "classes": {
+        "http": {
+          "class": "HttpDeviceTelemetryDriver",
+          "from": "@stackra/devices",
+          "deps": [
+            {
+              "class": {
+                "name": "DevicesConfig",
+                "from": "@stackra/devices"
+              }
+            },
+            {
+              "class": {
+                "name": "DeviceCredential",
+                "from": "@stackra/devices/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/devices"
+    },
+    {
+      "port": "DeviceRegistry",
+      "key": "devices.DeviceRegistry",
+      "candidates": ["memory"],
+      "classes": {
+        "memory": {
+          "class": "MemoryDeviceRegistryDriver",
+          "from": "@stackra/devices"
+        }
+      },
+      "from": "@stackra/devices"
+    },
+    {
+      "port": "DeviceCredential",
+      "key": "devices.DeviceCredential",
+      "candidates": ["stored"],
+      "classes": {
+        "stored": {
+          "class": "StoredDeviceCredentialDriver",
+          "from": "@stackra/devices",
+          "deps": [
+            {
+              "class": {
+                "name": "Storage",
+                "from": "@stackra/storage/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/devices"
+    },
+    {
+      "port": "DeviceIdentity",
+      "key": "devices.DeviceIdentity",
+      "candidates": ["stored"],
+      "classes": {
+        "stored": {
+          "class": "StoredDeviceIdentityDriver",
+          "from": "@stackra/devices",
+          "deps": [
+            {
+              "class": {
+                "name": "Storage",
+                "from": "@stackra/storage/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/devices"
+    },
+    {
       "port": "RateLimitBudget",
       "key": "actions.RateLimitBudget",
       "candidates": ["entitlement"],
@@ -13899,6 +14123,303 @@
         }
       },
       "from": "@stackra/money"
+    },
+    {
+      "port": "EventPublisher",
+      "key": "outbox.EventPublisher",
+      "candidates": ["broker", "inbox"],
+      "classes": {
+        "broker": {
+          "class": "BrokerEventPublisherDriver",
+          "from": "@stackra/outbox",
+          "deps": [
+            {
+              "class": {
+                "name": "BrokerPublisher",
+                "from": "@stackra/queue/contracts"
+              }
+            }
+          ]
+        },
+        "inbox": {
+          "class": "InboxEventPublisherDriver",
+          "from": "@stackra/outbox/node",
+          "deps": [
+            {
+              "class": {
+                "name": "InboxService",
+                "from": "@stackra/outbox/node"
+              }
+            }
+          ]
+        }
+      },
+      "selectedBy": "config:outbox.publisher",
+      "config": {
+        "class": "OutboxConfig",
+        "from": "@stackra/outbox"
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "SubscriberSource",
+      "key": "outbox.SubscriberSource",
+      "candidates": ["config"],
+      "classes": {
+        "config": {
+          "class": "ConfigSubscriberSourceDriver",
+          "from": "@stackra/outbox",
+          "deps": [
+            {
+              "class": {
+                "name": "EventsRelayConfig",
+                "from": "@stackra/outbox"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "InboxVerifier",
+      "key": "outbox.InboxVerifier",
+      "candidates": ["contract"],
+      "classes": {
+        "contract": {
+          "class": "ContractInboxVerifierDriver",
+          "from": "@stackra/outbox",
+          "deps": [
+            {
+              "class": {
+                "name": "RelayInboxConfig",
+                "from": "@stackra/outbox"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "EventSigner",
+      "key": "outbox.EventSigner",
+      "candidates": ["ed25519"],
+      "classes": {
+        "ed25519": {
+          "class": "Ed25519EventSignerDriver",
+          "from": "@stackra/outbox",
+          "deps": [
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "EventsRelayConfig",
+                "from": "@stackra/outbox"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "ChangeFeed",
+      "key": "outbox.ChangeFeed",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemoryChangeFeedDriver",
+          "from": "@stackra/outbox"
+        },
+        "postgres": {
+          "class": "PostgresChangeFeedDriver",
+          "from": "@stackra/outbox/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "DeliveryDriver",
+      "key": "outbox.DeliveryDriver",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemoryDeliveryDriver",
+          "from": "@stackra/outbox"
+        },
+        "postgres": {
+          "class": "PostgresDeliveryDriver",
+          "from": "@stackra/outbox/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "InboxDriver",
+      "key": "outbox.InboxDriver",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemoryInboxDriver",
+          "from": "@stackra/outbox"
+        },
+        "postgres": {
+          "class": "PostgresInboxDriver",
+          "from": "@stackra/outbox/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "OutboxDriver",
+      "key": "outbox.OutboxDriver",
+      "candidates": ["memory", "postgres"],
+      "classes": {
+        "memory": {
+          "class": "MemoryOutboxDriver",
+          "from": "@stackra/outbox"
+        },
+        "postgres": {
+          "class": "PostgresOutboxDriver",
+          "from": "@stackra/outbox/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "selectedBy": "config:outbox.driver",
+      "config": {
+        "class": "OutboxConfig",
+        "from": "@stackra/outbox"
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "EventOutbox",
+      "key": "events.EventOutbox",
+      "candidates": ["outbox"],
+      "classes": {
+        "outbox": {
+          "class": "OutboxEventOutboxDriver",
+          "from": "@stackra/outbox",
+          "deps": [
+            {
+              "class": {
+                "name": "OutboxDriver",
+                "from": "@stackra/outbox/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "DeviceSequenceStore",
+      "key": "actions.DeviceSequenceStore",
+      "candidates": ["postgres"],
+      "classes": {
+        "postgres": {
+          "class": "PostgresDeviceSequenceStoreDriver",
+          "from": "@stackra/outbox/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "OfflineCapStore",
+      "key": "actions.OfflineCapStore",
+      "candidates": ["postgres"],
+      "classes": {
+        "postgres": {
+          "class": "PostgresOfflineCapStoreDriver",
+          "from": "@stackra/outbox/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "from": "@stackra/outbox"
+    },
+    {
+      "port": "ReplicaLog",
+      "key": "actions.ReplicaLog",
+      "candidates": ["postgres"],
+      "classes": {
+        "postgres": {
+          "class": "PostgresReplicaLogDriver",
+          "from": "@stackra/outbox/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        }
+      },
+      "from": "@stackra/outbox"
     },
     {
       "port": "TaxProvider",
@@ -15801,6 +16322,16 @@
     {
       "name": "STACKRA_ENVIRONMENT",
       "kind": "config",
+      "type": "string",
+      "required": false,
+      "config": "outbox.relay_inbox",
+      "class": "RelayInboxConfig",
+      "field": "environment",
+      "from": "@stackra/outbox"
+    },
+    {
+      "name": "STACKRA_ENVIRONMENT",
+      "kind": "config",
       "type": "enum",
       "values": ["dev", "test", "preview", "staging", "production"],
       "required": false,
@@ -15969,6 +16500,28 @@
       "file": "src/node/commands/seed-pack-status.command.ts",
       "entry": "node",
       "from": "@stackra/database"
+    },
+    {
+      "name": "outbox:relay-deliveries",
+      "aliases": [],
+      "hidden": false,
+      "audit": false,
+      "bin": false,
+      "class": "RelayDeliveriesCommand",
+      "file": "src/node/commands/relay-deliveries.command.ts",
+      "entry": "node",
+      "from": "@stackra/outbox"
+    },
+    {
+      "name": "outbox:relay-replay",
+      "aliases": [],
+      "hidden": false,
+      "audit": false,
+      "bin": false,
+      "class": "RelayReplayCommand",
+      "file": "src/node/commands/relay-replay.command.ts",
+      "entry": "node",
+      "from": "@stackra/outbox"
     },
     {
       "name": "queue:failed",
@@ -19991,6 +20544,34 @@
     {
       "id": "loyalty_kit.0003_append_only_ledger_entries",
       "sha256": "f7aed6ee84cbe43c02674d25cf96f279bfff85a5f5f282f88063d5d48f7704f3"
+    },
+    {
+      "id": "outbox.0001_create_messages",
+      "sha256": "8fbf66940ab363db5ea241d15002c7edd2b88406e73c2b5af667b6f43400e809"
+    },
+    {
+      "id": "outbox.0002_create_inbox",
+      "sha256": "35ec4c4ce1645ab4943d1cfa37933b6e709aa57e7ed7b15e4a0b7c5ed5b2b6d1"
+    },
+    {
+      "id": "outbox.0003_create_offline_stores",
+      "sha256": "67610b5bac122d6e7606c1c42674fb56e972b94c3553b78542a370e3ea1d02c7"
+    },
+    {
+      "id": "outbox.0004_create_changes",
+      "sha256": "95fc4703280e1c1a4c87d002c518deba2bfff2d0a777f94fb60985626e5c06a6"
+    },
+    {
+      "id": "outbox.0005_create_deliveries",
+      "sha256": "4fef7214bb2373197d7cc6ec183740110118d8e823fe9ba9c91bb9cdcea6a007"
+    },
+    {
+      "id": "outbox.0006_contract_outbox_tenancy",
+      "sha256": "56b3c4daa5cf822db9fcf74b49532b704ab8e5708ff46db56069b74f7a3aa6bc"
+    },
+    {
+      "id": "outbox.0007_revoke_secure_change_partition",
+      "sha256": "63405198a72d79c8a46c19934d0ef393469b825ae7d6ef017989e30f6904facf"
     }
   ]
 }

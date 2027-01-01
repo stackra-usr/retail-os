@@ -195,6 +195,9 @@ catalogs:
     '@mikro-orm/pglite':
       specifier: 7.2.5
       version: 7.2.5
+    '@stackra/devices':
+      specifier: 0.37.1
+      version: 0.37.1
     '@stackra/ledger':
       specifier: 0.37.1
       version: 0.37.1
@@ -205,6 +208,9 @@ catalogs:
       specifier: 0.37.1
       version: 0.37.1
     '@stackra/money':
+      specifier: 0.37.1
+      version: 0.37.1
+    '@stackra/outbox':
       specifier: 0.37.1
       version: 0.37.1
     '@stackra/pricing':
@@ -1042,6 +1048,9 @@ importers:
       '@stackra/database':
         specifier: catalog:stackra
         version: 0.37.1(925537c49715fc6809761055914aa5cd)
+      '@stackra/devices':
+        specifier: 'catalog:'
+        version: 0.37.1(5264a44085217804ebae1659b643aacf)
       '@stackra/entitlements':
         specifier: catalog:stackra
         version: 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(@types/react@19.3.0)(cac@7.1.1)(commander@15.1.0)(react-devtools-core@6.1.5)(react@19.3.0)(supports-color@8.1.1)
@@ -1078,6 +1087,9 @@ importers:
       '@stackra/money':
         specifier: 'catalog:'
         version: 0.37.1(react@19.3.0)
+      '@stackra/outbox':
+        specifier: 'catalog:'
+        version: 0.37.1(@stackra/testing@0.37.1(@testing-library/dom@10.4.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.86.3(@babel/core@8.0.7)(@react-native/metro-config@0.89.1(@babel/core@8.0.7)(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(vite@8.3.7(@types/node@26.6.4)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(vitest@5.0.5))(@types/react@19.3.0)(cac@7.1.1)(commander@15.1.0)(react-devtools-core@6.1.5)(react@19.3.0)(supports-color@8.1.1)
       '@stackra/pricing':
         specifier: 'catalog:'
         version: 0.37.1(a593337391a5f4e2ca046e0643f2d618)
