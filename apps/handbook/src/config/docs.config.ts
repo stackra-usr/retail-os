@@ -18,7 +18,7 @@ export class HandbookDocsConfig extends DocsConfig {
   override readonly description = "Retail OS product handbook.";
 
   /** Documents the HandbookDocsConfig colors declaration in this file. */
-  override readonly colors = { primary: "#0B0D0F", light: "#F5F6F3", dark: "#6B6B6B" };
+  override readonly colors = { primary: "#17130F", light: "#F7F2EA", dark: "#6B1E33" };
 
   /** Documents the HandbookDocsConfig logo declaration in this file. */
   override readonly logo = { light: "logo/light.svg", dark: "logo/dark.svg", href: "/" };
