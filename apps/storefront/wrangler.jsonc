@@ -1,7 +1,20 @@
 {
   "name": "retail-os-storefront",
-  "main": "worker.mjs",
+  "main": "main.mjs",
   "compatibility_date": "2026-06-01",
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "STOREFRONTS",
+      "database_name": "retail-os-storefront",
+      "database_id": "d2923a47-6754-4152-97e9-dd799a6a8c32"
+    }
+  ],
+  "services": [{ "binding": "POS", "service": "retail-os-pos-production" }],
+  "vars": {
+    "CF_ZONE_ID": "431bec815f0051df63f8ecb9240c1ee1",
+    "STOREFRONT_CNAME": "shops.figentra.store"
+  }
 }

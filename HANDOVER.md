@@ -1,8 +1,17 @@
 # Retail OS handover
 
-**Public sites** — [Landing page](apps/landing/public/index.html) and [storefront rollout](apps/storefront/README.md) are local implementations awaiting staging.
+**Public sites** — [Organza](https://figentra.store) is live. The
+[storefront rollout](apps/storefront/README.md) covers owner publication, merchant domains and
+unpaid pickup requests. The storefront management route and D1 schema are deployed. Merchant
+traffic, provider access and live POS owner verification remain release gates.
 
-**Till and payments update** — [Merchant payments decision](services/merchant-payments.md). The rebuilt till has a demo roster. Online checkout requires an injected authenticated shift. Card and split checkout remain disabled. The historical notes below predate this change.
+**Backend** — Generated POS and integrations wiring now includes SchedulerService. Verify PostgreSQL
+migrations before replacing live services and confirm scheduled executions in Cloudflare logs. HTTP
+health alone does not verify the scheduler.
+
+**Till and payments update** — [Merchant payments decision](services/merchant-payments.md). The
+rebuilt till has a demo roster. Online checkout requires an injected authenticated shift. Card and
+split checkout remain disabled. The historical notes below predate this change.
 
 **Repository** [stackra-usr/retail-os](https://github.com/stackra-usr/retail-os) · **Branch**
 `cursor/complete-pos-surfaces-6ba0` · **Reviewed code**

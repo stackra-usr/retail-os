@@ -1,30 +1,44 @@
-# Public storefront rollout
+# Merchant storefront
 
-The [landing site](../landing/public/index.html) is a static Workers Assets app. The storefront
-Worker renders up to 100 published products per shop. Neither app has a production route in
-source. Run `node apps/storefront/worker.test.mjs` on Node 24 for local SQL and routing tests.
+The [landing site](https://figentra.store) and www redirect are live. The storefront Worker has a
+separate D1 projection and a POS service binding. Its route on api.figentra.store covers only
+/manage/*. The API gateway owns existing service traffic.
 
-## Before rollout
+## Publishing
 
-1. Fix the missing SchedulerService binding on POS and integrations. Check scheduled events in
-   Workers Logs for both services across multiple minutes. HTTP health checks alone missed this.
-2. Create a staging D1 database, apply schema.sql once and bind it as STOREFRONTS. Use a separate
-   trusted publisher to project only public POS catalog data. No browser writes. A missing binding
-   returns 503. Test two merchants with overlapping SKUs. Never use a shared default merchant.
-3. Add a dashboard domain screen and tenant-authorized backend. Validate slugs against route()
-   and all existing DNS labels. Normalize hostnames to lowercase ASCII IDNA, require a public
-   registrable domain, reject wildcards, and reserve each hostname globally before onboarding.
-   Show the default URL, DNS instructions, verification state, renewal and disconnect controls.
-4. Configure Cloudflare for SaaS fallback origin and test with a controlled hostname. Create a
-   custom hostname per approved claim. Only the server can publish a domains row after merchant
-   ownership challenge, matching provider ID, active hostname and active SSL. Refresh valid_until
-   (Unix seconds) on verified provider checks. Delete the mapping before disconnect or reassignment.
-   Reverify every transfer. Keep the default shop URL active when a custom domain expires.
-5. Stage wildcard routing for single labels under figentra.store. Explicitly exclude the apex,
-   www, app, docs, auth, api and every existing non-store DNS label from wildcard interception.
-   Check certificate coverage and test the fallback with the original hostname preserved.
-6. Inventory and back up the existing apex A records and www CNAME before cutover. Verify staging
-   first, then attach the landing app to the apex and redirect www. Roll back by detaching new
-   routes and restoring previous DNS records. Keep both backend services behind the gateway.
+The dashboard's /storefront screen reads the selected store, owner permission and currency from the
+POS service. A missing permission denies management. Publish or refresh replaces the public catalog
+in one D1 batch with active, available products. A failure rolls back the batch. Changes are
+owner-triggered. No background process copies bearer tokens. Re-publish after price or stock
+changes. The public catalog currently displays up to 100 items.
 
-Cart, payments, orders, real catalog publication and self-service domain management remain pending.
+Each merchant chooses a unique, stable slug under figentra.store. Reserved hosts and nested names
+cannot be claimed. Custom hosts require a merchant TXT challenge, the provider record, and active
+SSL. The scheduled check runs every ten minutes. Verified leases expire after twelve hours without
+renewal. Domain removal disables serving before provider deletion.
+
+## Checkout
+
+The cart uses server-side prices. Checkout records an unpaid pickup request and gives the shopper a
+private tracking code. A retry of the same request cannot create a second order. The dashboard queue
+supports ready, declined and collected transitions. Recheck stock and finalize payment at the till.
+Pickup requests do not capture money, reserve POS inventory or issue fiscal receipts.
+
+## Deployment and verification
+
+- Apply schema.sql, catalog.sql, checkout.sql and domains.sql once, in that order, to a new D1
+  database. These have been applied to retail-os-storefront. Never replay the initial migration on a
+  live database.
+- Run each of worker.test.mjs, main.test.mjs and domains.test.mjs with Node 24. These use SQLite and
+  simulated providers. Verify the POS selected-store response includes canManageStorefront and
+  currency before merchant onboarding.
+- Configure Cloudflare for SaaS fallback routing, a verified CNAME target and the CF_SAAS_TOKEN
+  Worker secret scoped to custom hostnames. Keep custom domains disabled without this access. The
+  dashboard never receives the secret.
+- Before enabling merchant traffic, verify wildcard DNS and TLS in staging. Protect the apex, www,
+  api, app, docs and auth destinations and existing DNS records. Test two shops, unknown hosts,
+  revoked domains, authorized publication and pickup fulfillment. Do not send traffic to an
+  unverified shop.
+- Verify PostgreSQL migration state before deploying new backend bundles. Validate scheduler success
+  in Workers Logs separately from HTTP health checks. The storefront refresh trigger is independent
+  of both backend schedulers.
