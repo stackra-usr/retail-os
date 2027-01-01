@@ -77,6 +77,8 @@
     "@stackra/events": "catalog:stackra",
     "@stackra/iam": "catalog:stackra",
     "@stackra/integrations": "catalog:stackra",
+    "@stackra/locking": "catalog:stackra",
+    "@stackra/logger": "catalog:stackra",
     "@stackra/model": "catalog:stackra",
     "@stackra/queue": "catalog:stackra",
     "@stackra/scheduler": "catalog:stackra",
@@ -106,7 +108,8 @@
     "testcontainers": "catalog:",
     "tsdown": "catalog:build",
     "typescript": "catalog:build",
-    "vitest": "catalog:quality"
+    "vitest": "catalog:quality",
+    "wrangler": "catalog:"
   },
   "engines": {
     "node": ">=24.0.0"

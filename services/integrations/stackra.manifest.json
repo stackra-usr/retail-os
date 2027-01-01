@@ -1219,6 +1219,14 @@
       "from": "@stackra/errors"
     },
     {
+      "code": "lock_unavailable",
+      "kind": "unavailable",
+      "category": "unavailable",
+      "module": "locking",
+      "class": "LockUnavailableError",
+      "from": "@stackra/locking"
+    },
+    {
       "code": "job_claim_not_loaded",
       "kind": "internal",
       "category": "internal",
@@ -5114,6 +5122,207 @@
       "from": "@stackra/iam"
     },
     {
+      "port": "CacheLock",
+      "key": "cache.CacheLock",
+      "candidates": ["locks"],
+      "classes": {
+        "locks": {
+          "class": "LocksCacheLockDriver",
+          "from": "@stackra/locking",
+          "deps": [
+            {
+              "class": {
+                "name": "Locks",
+                "from": "@stackra/locking"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/locking"
+    },
+    {
+      "port": "LockDriver",
+      "key": "locking.LockDriver",
+      "candidates": ["memory", "postgres", "valkey", "durable_object"],
+      "classes": {
+        "memory": {
+          "class": "MemoryLockDriver",
+          "from": "@stackra/locking",
+          "deps": [
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        },
+        "postgres": {
+          "class": "PostgresLockDriver",
+          "from": "@stackra/locking/node",
+          "deps": [
+            {
+              "class": {
+                "name": "Database",
+                "from": "@stackra/database"
+              }
+            }
+          ],
+          "runtimes": ["node", "worker"]
+        },
+        "valkey": {
+          "class": "ValkeyLockDriver",
+          "from": "@stackra/locking/node",
+          "deps": [
+            {
+              "class": {
+                "name": "LockingConfig",
+                "from": "@stackra/locking"
+              }
+            }
+          ]
+        },
+        "durable_object": {
+          "class": "DurableObjectLockDriver",
+          "from": "@stackra/locking/worker",
+          "deps": [
+            {
+              "class": {
+                "name": "LockingConfig",
+                "from": "@stackra/locking"
+              }
+            }
+          ]
+        }
+      },
+      "selectedBy": "config:locking.driver",
+      "config": {
+        "class": "LockingConfig",
+        "from": "@stackra/locking"
+      },
+      "from": "@stackra/locking"
+    },
+    {
+      "port": "Logger",
+      "key": "contracts.Logger",
+      "candidates": ["channel"],
+      "classes": {
+        "channel": {
+          "class": "ChannelLoggerDriver",
+          "from": "@stackra/logger",
+          "deps": [
+            {
+              "class": {
+                "name": "LoggingConfig",
+                "from": "@stackra/logger"
+              }
+            },
+            {
+              "class": {
+                "name": "LogReporter",
+                "from": "@stackra/logger/contracts"
+              }
+            },
+            {
+              "class": {
+                "name": "Clock",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/logger"
+    },
+    {
+      "port": "LogReporter",
+      "key": "logger.LogReporter",
+      "candidates": ["console", "otlp"],
+      "classes": {
+        "console": {
+          "class": "ConsoleLogReporterDriver",
+          "from": "@stackra/logger"
+        },
+        "otlp": {
+          "class": "OtlpLogReporterDriver",
+          "from": "@stackra/logger",
+          "deps": [
+            {
+              "class": {
+                "name": "OtlpConfig",
+                "from": "@stackra/logger"
+              }
+            },
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "selectedBy": "config:logger.logging.reporter",
+      "config": {
+        "class": "LoggingConfig",
+        "from": "@stackra/logger"
+      },
+      "from": "@stackra/logger"
+    },
+    {
+      "port": "Metrics",
+      "key": "contracts.Metrics",
+      "candidates": ["otlp"],
+      "classes": {
+        "otlp": {
+          "class": "OtlpMetricsDriver",
+          "from": "@stackra/logger",
+          "deps": [
+            {
+              "class": {
+                "name": "OtlpConfig",
+                "from": "@stackra/logger"
+              }
+            },
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/logger"
+    },
+    {
+      "port": "Tracer",
+      "key": "contracts.Tracer",
+      "candidates": ["otlp"],
+      "classes": {
+        "otlp": {
+          "class": "OtlpTracerDriver",
+          "from": "@stackra/logger",
+          "deps": [
+            {
+              "class": {
+                "name": "OtlpConfig",
+                "from": "@stackra/logger"
+              }
+            },
+            {
+              "class": {
+                "name": "SecretStore",
+                "from": "@stackra/config/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/logger"
+    },
+    {
       "port": "BrokerPublisher",
       "key": "queue.BrokerPublisher",
       "candidates": ["memory", "topic", "valkey", "cloudflare_queues"],
@@ -6273,6 +6482,26 @@
       "from": "@stackra/cache"
     },
     {
+      "name": "LOCKING_VALKEY_URL",
+      "kind": "secret",
+      "type": "string",
+      "required": false,
+      "config": "locking",
+      "class": "LockingConfig",
+      "field": "valkeyUrl",
+      "from": "@stackra/locking"
+    },
+    {
+      "name": "OTEL_EXPORTER_OTLP_ENDPOINT",
+      "kind": "public",
+      "type": "string",
+      "required": false,
+      "config": "logger.otlp",
+      "class": "OtlpConfig",
+      "field": "fallbackEndpoint",
+      "from": "@stackra/logger"
+    },
+    {
       "name": "QUEUE_BROKER_VALKEY_URL",
       "kind": "secret",
       "type": "string",
@@ -7421,6 +7650,10 @@
     {
       "id": "tenancy.0009_create_share_parties",
       "sha256": "0478b6a79a4fa6ef484e5b6162ed55235544861329beb301d262105f67e29d1b"
+    },
+    {
+      "id": "locking.0001_create_lock_tokens",
+      "sha256": "b4005055c8cf63a9599df3705cea2358f292568637114c27fd20c1b6b49f71e8"
     }
   ]
 }

@@ -195,6 +195,7 @@ catalogs:
     # The schemas `stackra gen` compiles from shape classes import zod, so every member that authors
     # shapes depends on it; authored code never imports it, except through the `@Field(zod)` hatch.
     # 4.1 or later is needed for codecs and `.exactOptional()` (Stackra ADR 0294 decision 26).
+    wrangler: 4.148.0
     zod: 4.6.7
     # The test-only peers @stackra/database/testing loads from a service's devDependencies: Faker for factories and
     # Testcontainers for the integration tier's Postgres (`usePostgres`, the generated tenant-isolation test). The
