@@ -11,7 +11,20 @@
 version: 3
 # The one key the pinned CLI's schema requires, even when it is empty; a later Stackra version
 # drops it.
-environments: {}
+environments:
+  production:
+    # Public hosted-identity values (ZITADEL at auth.figentra.store). Secrets stay in the Secrets Store.
+    config:
+      identity:
+        issuer: https://auth.figentra.store
+        clientId: "406472395419890820"
+      identity.bff:
+        redirectUri: https://api.figentra.store/pos/api/auth/callback
+        returnOrigins:
+          - https://app.figentra.store
+        postLogoutUri: https://app.figentra.store/
+      identity.idp_admin:
+        url: https://auth.figentra.store
 
 # Hosted identity secrets. Names only: values live in the deployment secret store.
 secrets:

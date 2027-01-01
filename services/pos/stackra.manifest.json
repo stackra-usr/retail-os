@@ -280,8 +280,8 @@
       "from": "@stackra/privacy/contracts"
     },
     {
-      "class": "LocalIdpAdminDriver",
-      "file": "src/modules/identity/drivers/local-idp-admin.driver.ts",
+      "class": "ZitadelIdpAdminDriver",
+      "file": "src/modules/identity/drivers/zitadel-idp-admin.driver.ts",
       "replaces": "IdpAdmin",
       "from": "@stackra/identity/contracts"
     }

@@ -48,6 +48,9 @@ targets:
             storeId: CF_SECRETS_STORE_ID
             secrets:
               STACKRA_TENANT_ROOT_KEYS: retail_os_pos_{environment}_tenant_root_keys
+              IDENTITY_BFF_COOKIE_KEY: retail_os_pos_{environment}_bff_cookie_key
+              IDENTITY_BFF_CLIENT_SECRET: retail_os_pos_{environment}_bff_client_secret
+              IDENTITY_IDP_ADMIN_TOKEN: retail_os_pos_{environment}_idp_admin_token
       integrations:
         path: services/integrations
         service:

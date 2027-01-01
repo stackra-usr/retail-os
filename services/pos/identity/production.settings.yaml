@@ -1,12 +1,12 @@
 environment: production
-issuer: https://zitadel.example.invalid
-clientId: REPLACE_WITH_PRODUCTION_CLIENT_ID
-idpAdminUrl: https://zitadel.example.invalid
-appOrigin: https://pos.example.invalid
-redirectUri: https://pos.example.invalid/api/auth/callback
-postLogoutUri: https://pos.example.invalid/
+issuer: https://auth.figentra.store
+clientId: "406472395419890820"
+idpAdminUrl: https://auth.figentra.store
+appOrigin: https://api.figentra.store
+redirectUri: https://api.figentra.store/pos/api/auth/callback
+postLogoutUri: https://app.figentra.store/
 returnOrigins:
-  - https://pos.example.invalid
+  - https://app.figentra.store
 selfRegistration: false
 invitationsRequired: true
 mfaRequiredForPrivilegedStaff: true
