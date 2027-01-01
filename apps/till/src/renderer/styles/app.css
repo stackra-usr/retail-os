@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "@stackra/tokens/fonts/fonts.css";
+@import "@stackra/tokens/themes/stackra/web.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Organza Brand Theme Tokens (from assets/brand/organza/tokens/theme.json & heroui/web.css) */
+:root,
+.light,
+[data-theme="light"] {
+  --background: oklch(0.985 0.006 79.78);
+  --foreground: oklch(0.1901 0.0102 67.15);
+  --surface: oklch(1 0 0);
+  --surface-foreground: oklch(0.1901 0.0102 67.15);
+  --surface-secondary: oklch(0.9628 0.0119 79.78);
+  --surface-secondary-foreground: oklch(0.1901 0.0102 67.15);
+  --surface-tertiary: oklch(0.9175 0.0121 79.78);
+  --surface-tertiary-foreground: oklch(0.1901 0.0102 67.15);
+  --overlay: oklch(1 0 0);
+  --overlay-foreground: oklch(0.1901 0.0102 67.15);
+  --default: oklch(0.9175 0.0121 79.78);
+  --default-foreground: oklch(0.1901 0.0102 67.15);
+  --accent: oklch(0.36 0.125 12.5);
+  --accent-foreground: oklch(1 0 0);
+  --organza-burgundy: #6b1d35;
+  --organza-ivory: #f7f2ea;
+  --organza-ink: #17130f;
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: oklch(0.158 0.005 248);
+  --foreground: oklch(0.972 0.004 122);
+  --surface: oklch(0.195 0.006 250);
+  --surface-foreground: oklch(0.972 0.004 122);
+  --surface-secondary: oklch(0.235 0.007 250);
+  --surface-secondary-foreground: oklch(0.972 0.004 122);
+  --surface-tertiary: oklch(0.285 0.007 250);
+  --surface-tertiary-foreground: oklch(0.972 0.004 122);
+  --overlay: oklch(0.215 0.006 250);
+  --overlay-foreground: oklch(0.972 0.004 122);
+  --default: oklch(0.285 0.007 250);
+  --default-foreground: oklch(0.972 0.004 122);
+  --accent: oklch(0.56 0.15 12.5);
+  --accent-foreground: oklch(1 0 0);
+  --organza-burgundy: #a93c5d;
+  --organza-ivory: #f7f2ea;
+  --organza-ink: #0b0d0f;
+}
+
+html[dir="rtl"] {
+  font-family: "IBM Plex Sans Arabic", "Geist", system-ui, sans-serif;
+}
+
+.organza-display {
+  font-family: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+html[dir="rtl"] .organza-display {
+  font-family: "El Messiri", "IBM Plex Sans Arabic", serif;
+  font-style: normal;
+}

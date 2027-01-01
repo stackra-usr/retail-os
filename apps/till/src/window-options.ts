@@ -1,19 +1,41 @@
 /**
  * Stackra file contract:
- * Purpose: the options every window of @retail-os/till opens with. The renderer gets no Node: context
- *          isolation and the sandbox stay on; hardware access goes through the main process (owner decision).
- * Boundary: builds the options object; opens no window. Part of the stand-in main process (src/main.ts).
+ * Purpose: the options every window of @retail-os/till opens with, built on @stackra/platform/desktop's
+ *          browserWindowOptions. The renderer gets no Node: context isolation and sandbox stay on; hardware
+ *          access goes exclusively through the preload bridge into main.
+ * Boundary: main process only.
  * Runtime: node
- * Governing contract: ADR 0251 (Electron hardening); ADR 0058 (desktop is Electron).
+ * Governing contract: ADR 0251 (decision 3: Electron hardening); ADR 0253; ADR 0295 (decision 8)
  */
+import { browserWindowOptions } from "@stackra/platform/desktop";
 import type { BrowserWindowConstructorOptions } from "electron";
 
-/** Window options with the renderer locked down; size is the only thing a caller may change. */
-export function windowOptions(width = 1360, height = 860): BrowserWindowConstructorOptions {
+export function windowOptions(preloadPath?: string): BrowserWindowConstructorOptions {
+  const base = browserWindowOptions({
+    width: 1440,
+    height: 900,
+    minWidth: 1024,
+    minHeight: 700,
+    title: "Organza Till",
+    ...(preloadPath !== undefined ? { preload: preloadPath } : {}),
+  } as never);
+
   return {
-    width,
-    height,
-    title: "Retail OS Till",
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
+    ...base,
+    title: "Organza Till",
+    width: 1440,
+    height: 900,
+    minWidth: 1024,
+    minHeight: 700,
+    backgroundColor: "#F7F2EA",
+    webPreferences: {
+      ...base.webPreferences,
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false,
+      webSecurity: true,
+      webviewTag: false,
+      ...(preloadPath !== undefined ? { preload: preloadPath } : {}),
+    },
   };
 }

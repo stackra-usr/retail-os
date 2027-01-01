@@ -45,6 +45,7 @@ trustPolicyExclude:
   # Expo SDK 57 packages the staff app pins were published by a maintainer before the 58 line
   # moved to GitHub Actions trusted publishing. gitHead values match the expo/expo tags.
   - "expo@57.0.31"
+  - "expo@57.0.29"
   - "expo-build-properties@57.0.22"
   - "expo-constants@57.0.22"
   - "expo-dev-client@57.0.20"
@@ -134,6 +135,7 @@ catalogs:
     "@stackra/media": 0.37.1
     "@stackra/model": 0.37.1
     "@stackra/money": 0.37.1
+    "@stackra/native-customer-display": 0.37.1
     "@stackra/navigation": 0.37.1
     "@stackra/notifications": 0.37.1
     "@stackra/outbox": 0.37.1

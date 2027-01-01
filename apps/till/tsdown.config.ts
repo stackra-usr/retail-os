@@ -1,11 +1,29 @@
 /**
  * Stackra file contract:
- * Purpose: build config of @retail-os/till — the Electron main process (`src/main.ts`) to dist/main.mjs.
- *          `electron` is provided by the runtime, so it stays external.
- * Boundary: build configuration only.
+ * Purpose: build config of @retail-os/till — Electron main process (ESM) and sandboxed preload script (CJS).
+ * Boundary: build configuration only; `electron` is provided by the runtime and stays external.
  * Runtime: node
  * Governing contract: ADR 0295
  */
-import { library } from "@stackra/tsdown-config";
+import { defineConfig } from "tsdown";
 
-export default library({ main: "src/main.ts" }, { external: ["electron"] });
+export default defineConfig([
+  {
+    entry: { main: "src/main.ts" },
+    format: ["esm"],
+    outDir: "dist",
+    clean: false,
+    external: ["electron"],
+    platform: "node",
+    dts: false,
+  },
+  {
+    entry: { preload: "src/preload.ts" },
+    format: ["cjs"],
+    outDir: "dist",
+    clean: false,
+    external: ["electron"],
+    platform: "node",
+    dts: false,
+  },
+]);

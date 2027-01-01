@@ -1,20 +1,55 @@
 /**
  * Stackra file contract:
- * Purpose: Electron main process of @retail-os/till — opens one window on the bundled renderer and quits when
- *          the last window closes (except on macOS). A stand-in for the desktop entry gen writes (ADR 0295 decision 7).
- * Boundary: window lifecycle only; hardware and OS access go through the main process, never the renderer.
+ * Purpose: Electron main process of @retail-os/till — initializes @stackra/peripherals (all 7 POS ports) and
+ *          @stackra/devices, registers Stackra IPC bridges on `stackra:invoke`, forwards BarcodeScanner events
+ *          to the renderer, and opens the hardened Organza Till window.
+ * Boundary: window lifecycle and hardware bridges only; renderer never touches Node or hardware directly.
  * Runtime: node
- * Governing contract: ADR 0295 (decisions 7 and 8); ADR 0058 (desktop is Electron).
+ * Governing contract: ADR 0251; ADR 0253; ADR 0295 (decisions 7 and 8); ADR 0058
  */
-import { app, BrowserWindow } from "electron";
+import { fileURLToPath } from "node:url";
 
-import { windowOptions } from "./window-options";
+import { app, BrowserWindow, ipcMain } from "electron";
 
-// shortcut: authored until stackra gen writes `.stackra/entry/electron.ts` (createApp returns a DesktopApp, STA-339);
-// then delete this file and window-options.ts.
+import { createTillDevice } from "#src/devices/till-device";
+import { createTillBridgeDispatcher } from "#src/hardware/till-bridges";
+import { createTillPeripherals } from "#src/hardware/till-peripherals";
+import { windowOptions } from "#src/window-options";
+
+let mainWin: BrowserWindow | undefined;
+
+const peripherals = createTillPeripherals();
+const device = createTillDevice();
+const dispatcher = createTillBridgeDispatcher({
+  kit: peripherals,
+  device,
+});
+
+ipcMain.handle("stackra:invoke", (_event, channel: string, input?: unknown) =>
+  dispatcher.invoke(channel, input),
+);
+
+peripherals.barcodeScanner.onScan((code) => {
+  if (mainWin && !mainWin.isDestroyed()) {
+    mainWin.webContents.send("peripherals:barcode-scan", code);
+  }
+});
+
 async function open(): Promise<void> {
-  const window = new BrowserWindow(windowOptions());
-  await window.loadFile(new URL("../src/renderer/index.html", import.meta.url).pathname);
+  const preloadPath = fileURLToPath(new URL("./preload.cjs", import.meta.url));
+  const iconPath = fileURLToPath(new URL("../assets/app-icon-1024.png", import.meta.url));
+  mainWin = new BrowserWindow({
+    ...windowOptions(preloadPath),
+    icon: iconPath,
+  });
+
+  const devUrl = process.env.TILL_RENDERER_URL;
+  if (devUrl) {
+    await mainWin.loadURL(devUrl);
+  } else {
+    const rendererHtml = fileURLToPath(new URL("./renderer/index.html", import.meta.url));
+    await mainWin.loadFile(rendererHtml);
+  }
 }
 
 app.on("window-all-closed", () => {

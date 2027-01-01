@@ -1,23 +1,21 @@
 # Stackra file contract:
-# Purpose: electron-builder packaging for @retail-os/till (MR7). Signing, notarisation and the update feed are
-#          wired by the release pipeline (MR7-MR9: macOS notarisation, Azure Trusted Signing, electron-updater from
-#          R2 with beta/stable channels and staged rollouts); credentials come from sops, never this file.
-# Owner: the app owner · Secrets: forbidden
-appId: com.retailos.till
-productName: "Retail OS Till"
+# Purpose: electron-builder configuration of @retail-os/till (Organza Till).
+# Boundary: packaging metadata only; no secrets.
+# Runtime: node
+# Governing contract: ADR 0058; ADR 0295
+appId: com.organza.till
+productName: Organza Till
 directories:
   output: release
 files:
-  - dist/**
-  - src/renderer/**
+  - dist/**/*
+  - assets/**/*
+  - package.json
 mac:
-  category: public.app-category.productivity
   icon: assets/app-icon-1024.png
-  hardenedRuntime: true
-  target: [dmg, zip]
+  category: public.app-category.business
 win:
-  target: [nsis]
   icon: assets/app-icon-1024.png
 linux:
-  target: [AppImage]
   icon: assets/app-icon-1024.png
+  category: Office

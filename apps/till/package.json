@@ -2,7 +2,7 @@
   "name": "@retail-os/till",
   "version": "0.0.1",
   "private": true,
-  "description": "Retail OS cashier till.",
+  "description": "Organza fashion POS cashier till (Electron + Stackra UI, Panel, SDUI, Peripherals & Devices).",
   "keywords": [
     "stackra"
   ],
@@ -24,10 +24,14 @@
     ]
   },
   "scripts": {
-    "dev": "tsdown && electron .",
+    "dev": "tsdown && vite build && electron .",
+    "dev:renderer": "vite --port 3720 --strictPort",
     "start": "electron .",
-    "build": "tsdown",
-    "package": "tsdown && electron-builder --config electron-builder.yml",
+    "build": "tsdown && vite build",
+    "build:main": "tsdown",
+    "build:renderer": "vite build",
+    "preview": "vite preview --port 3720 --strictPort",
+    "package": "tsdown && vite build && electron-builder --config electron-builder.yml",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint .",
     "test": "vitest run",
@@ -36,20 +40,50 @@
     "clean": "rm -rf dist release coverage .turbo"
   },
   "dependencies": {
-    "@stackra/container": "catalog:stackra"
+    "@heroui/react": "catalog:frontend",
+    "@heroui/styles": "catalog:ui",
+    "@stackra/container": "catalog:stackra",
+    "@stackra/contracts": "catalog:stackra",
+    "@stackra/devices": "catalog:stackra",
+    "@stackra/experience": "catalog:stackra",
+    "@stackra/i18n": "catalog:stackra",
+    "@stackra/icons": "catalog:stackra",
+    "@stackra/money": "catalog:stackra",
+    "@stackra/native-customer-display": "catalog:stackra",
+    "@stackra/navigation": "catalog:stackra",
+    "@stackra/panel": "catalog:stackra",
+    "@stackra/peripherals": "catalog:stackra",
+    "@stackra/platform": "catalog:stackra",
+    "@stackra/shortcuts": "catalog:stackra",
+    "@stackra/storage": "catalog:stackra",
+    "@stackra/theming": "catalog:stackra",
+    "@stackra/tokens": "catalog:stackra",
+    "@stackra/ui": "catalog:stackra",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "@stackra/validation": "catalog:stackra",
+    "zod": "catalog:default"
   },
   "devDependencies": {
-    "@stackra/tokens": "catalog:stackra",
     "@stackra/tsdown-config": "catalog:stackra",
     "@stackra/typescript-config": "catalog:stackra",
     "@stackra/vitest-config": "catalog:stackra",
+    "@tailwindcss/vite": "catalog:frontend",
+    "@testing-library/dom": "catalog:frontend",
+    "@testing-library/react": "catalog:frontend",
     "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:frontend",
     "electron": "catalog:build",
     "electron-builder": "catalog:desktop",
+    "jsdom": "catalog:quality",
     "oxfmt": "catalog:quality",
     "oxlint": "catalog:quality",
+    "tailwindcss": "catalog:frontend",
     "tsdown": "catalog:build",
     "typescript": "catalog:build",
+    "vite": "catalog:build",
     "vitest": "catalog:quality"
   },
   "engines": {
@@ -62,6 +96,6 @@
       "node",
       "browser"
     ],
-    "summary": "Use it for in-store cash checkout."
+    "summary": "Use it for in-store fashion POS checkout, peripherals and customer display."
   }
 }
