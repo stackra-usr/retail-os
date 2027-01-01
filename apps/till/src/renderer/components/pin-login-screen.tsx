@@ -56,7 +56,7 @@ export function PinLoginScreen({
     lang === "ar" ? (dark ? organzaArDark : organzaArLight) : dark ? organzaEnDark : organzaEnLight;
 
   const submitPin = (candidate: string) => {
-    const match = tillCatalog.staffRoster.find((s) => s.pin === candidate);
+    const match = selectedStaff.pin === candidate ? selectedStaff : null;
     if (match) {
       setError(null);
       onUnlock(match);
@@ -175,12 +175,7 @@ export function PinLoginScreen({
                 </Button>
               </Grid>
 
-              <Button
-                size="lg"
-                variant="primary"
-                className="w-full"
-                onPress={() => submitPin(pin || selectedStaff.pin)}
-              >
+              <Button size="lg" variant="primary" className="w-full" onPress={() => submitPin(pin)}>
                 {m.pin.unlock}
               </Button>
             </Stack>

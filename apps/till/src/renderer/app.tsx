@@ -107,6 +107,7 @@ function createTillContainer(): Container {
 }
 
 interface TillAppProps {
+  readonly checkoutSession?: import("#src/renderer/api/cash-sale").CheckoutSession | undefined;
   readonly initialCashier?: StaffMember | null;
   readonly initialTab?: (typeof tillState._types)["TillTab"];
   readonly initialLocale?: Locale;
@@ -115,11 +116,13 @@ interface TillAppProps {
 function TillWorkspace({
   dark,
   onToggleDark,
+  checkoutSession,
   initialCashier = null,
   initialTab = "register",
 }: {
   readonly dark: boolean;
   readonly onToggleDark: () => void;
+  readonly checkoutSession?: import("#src/renderer/api/cash-sale").CheckoutSession | undefined;
   readonly initialCashier?: StaffMember | null;
   readonly initialTab?: (typeof tillState._types)["TillTab"];
 }): ReactElement {
@@ -147,7 +150,7 @@ function TillWorkspace({
   const lineSeq = useRef(1);
 
   const [shift, setShift] = useState<(typeof tillState._types)["ShiftState"] | null>(() => ({
-    id: "SHF-001",
+    id: checkoutSession?.shiftId ?? "SHF-001",
     openedAt: "2027-01-01T04:00:00.000Z",
     openedBy: initialCashier ?? tillCatalog.staffRoster[0],
     openingFloatMinor: 100_000,
@@ -762,31 +765,38 @@ function TillWorkspace({
         }}
       />
 
-      <PaymentModal
-        open={paymentOpen}
-        cashier={cashier}
-        lines={cart}
-        promo={appliedPromo}
-        offlineMode={offlineMode}
-        onClose={() => setPaymentOpen(false)}
-        onComplete={(sale) => {
-          setCompletedSales((prev) => [sale, ...prev]);
-          setShift((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  cashSalesMinor: prev.cashSalesMinor + sale.cashTenderMinor,
-                  cardSalesMinor: prev.cardSalesMinor + sale.cardTenderMinor,
-                  transactionCount: prev.transactionCount + 1,
-                }
-              : prev,
-          );
-          setCart([]);
-          setAppliedPromo(null);
-          setPromoCodeInput("");
-          setPaymentOpen(false);
-        }}
-      />
+      {paymentOpen && (
+        <PaymentModal
+          session={
+            checkoutSession &&
+            checkoutSession.staffUserId === cashier.id &&
+            shift?.id === checkoutSession.shiftId
+              ? checkoutSession
+              : undefined
+          }
+          cashier={cashier}
+          lines={cart}
+          promo={appliedPromo}
+          offlineMode={offlineMode}
+          onClose={() => setPaymentOpen(false)}
+          onComplete={(sale) => {
+            setCompletedSales((prev) => [sale, ...prev]);
+            setShift((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    cashSalesMinor: prev.cashSalesMinor + sale.cashTenderMinor - sale.changeMinor,
+                    cardSalesMinor: prev.cardSalesMinor + sale.cardTenderMinor,
+                    transactionCount: prev.transactionCount + 1,
+                  }
+                : prev,
+            );
+            setCart([]);
+            setAppliedPromo(null);
+            setPromoCodeInput("");
+          }}
+        />
+      )}
 
       <Modal isOpen={paletteOpen} onOpenChange={setPaletteOpen} aria-label={m.nav.paletteHint}>
         <Stack gap="sm">
@@ -833,6 +843,7 @@ function TillWorkspace({
 
 /** Root Organza Till application wired with Stackra DesignSystemProvider, I18nProvider, ContainerProvider (SDUI), IconRegistryProvider and PanelShell. */
 export function App({
+  checkoutSession,
   initialCashier = null,
   initialTab = "register",
   initialLocale = Locale.En,
@@ -861,6 +872,7 @@ export function App({
               <TillWorkspace
                 dark={dark}
                 onToggleDark={() => setDark((v) => !v)}
+                checkoutSession={checkoutSession}
                 initialCashier={initialCashier}
                 initialTab={initialTab}
               />

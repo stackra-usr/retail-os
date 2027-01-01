@@ -5,6 +5,8 @@
  * Runtime: node
  * Governing contract: ADR 0361
  */
+import { timingSafeEqual } from "node:crypto";
+import type { StaffPinRecordService } from "#modules/devices/services/staff-pin-record.service";
 import { Action, type ActionContext, Idempotency } from "@stackra/actions";
 import { ActorKind } from "@stackra/contracts";
 import type { StaffAccessLoaderService } from "#modules/stores/services/staff-access-loader.service";
@@ -29,6 +31,7 @@ export class SwitchStaffAction extends Action({
     private readonly devices: DeviceRecordService,
     private readonly sessions: TillSessionRecordService,
     private readonly staff: StaffMemberRecordService,
+    private readonly pins: StaffPinRecordService,
   ) {
     super();
   }
@@ -43,12 +46,21 @@ export class SwitchStaffAction extends Action({
     const member = await this.staff.byUser(input.staffUserId);
     if (!member || member.status !== "active") throw DeviceRejectedError.create();
     const decision = await this.access.decide({ ...ctx.actor, id: member.userId }, device.storeId);
+    if (!decision.allowed || !/^\d{4,8}$/.test(input.pin)) throw DeviceRejectedError.create();
+    const enrolled = await this.pins.byUser(member.userId);
+    const candidate = sha256Hex(`${member.userId}:${input.pin}`);
+    if (
+      !enrolled ||
+      !/^[a-f0-9]{64}$/.test(enrolled.pinHash) ||
+      !timingSafeEqual(Buffer.from(enrolled.pinHash), Buffer.from(candidate))
+    ) {
+      throw DeviceRejectedError.create();
+    }
     const session = await this.sessions.lockByDevice(device.id);
-    const pinVerified = /^\d{4,8}$/.test(input.pin);
     const switched = this.tills.switchTo({
       signedIn: true,
       accessAllowed: decision.allowed,
-      pinVerified,
+      pinVerified: true,
       store: device.storeId,
       device: {
         store: device.storeId,
