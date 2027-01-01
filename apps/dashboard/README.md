@@ -52,10 +52,19 @@ To add a page, create its folder under `src/routes/` and register the page in `s
 `dist/` can be hosted as Cloudflare Workers static assets or on Cloudflare Pages. Because the app
 uses browser routes, configure a fallback to `index.html`.
 
-`src/functions/api-origin.function.ts` currently returns `http://localhost:4000`, and the dashboard
-uses the local development token. Change the API origin and complete
-[hosted identity setup](../../services/pos/identity.md) before deploying a working dashboard.
-Requests are direct `fetch` calls in `src/functions/api-get.function.ts` and
-`src/functions/api-send.function.ts`. Write requests include an `idempotency-key` header.
+The dashboard is deployed as the Cloudflare Worker `retail-os-dashboard` at
+<https://app.figentra.store> (workers.dev:
+<https://retail-os-dashboard.figentra-technologies-l-l-c.workers.dev>).
+[`wrangler.jsonc`](wrangler.jsonc) names the Worker, sets `compatibility_date` to `2026-12-01`, and
+sets `not_found_handling` to `single-page-application`. Build it for production with
+`VITE_API_ORIGIN=https://api.figentra.store/pos pnpm --filter @retail-os/dashboard build`.
+
+`src/functions/api-origin.function.ts` reads the build-time `VITE_API_ORIGIN` and falls back to
+`http://localhost:4000` when it is unset. The dashboard's requests use paths such as `/app/stores`
+and add no `/pos` prefix, so the production origin includes it. The dashboard uses the local
+development token. Complete [hosted identity setup](../../services/pos/identity.md) before the
+hosted dashboard can sign users in. Requests are direct `fetch` calls in
+`src/functions/api-get.function.ts` and `src/functions/api-send.function.ts`. Write requests include
+an `idempotency-key` header.
 
 See [AGENTS.md](AGENTS.md) for coding rules. Back to [Retail OS](../../README.md).

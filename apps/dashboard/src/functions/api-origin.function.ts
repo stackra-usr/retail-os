@@ -8,5 +8,6 @@
 
 /** Gateway origin used by the merchant dashboard. */
 export function apiOrigin(): string {
-  return "http://localhost:4000";
+  const configured = import.meta.env.VITE_API_ORIGIN?.trim();
+  return configured ? configured.replace(/\/+$/, "") : "http://localhost:4000";
 }
