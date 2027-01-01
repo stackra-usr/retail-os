@@ -3710,6 +3710,37 @@
           }
         }
       },
+      "checkout.PosMarketSettings": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "string",
+            "maxLength": 8,
+            "default": "eg"
+          },
+          "currency": {
+            "type": "string",
+            "maxLength": 3,
+            "default": "EGP"
+          },
+          "locale": {
+            "type": "string",
+            "maxLength": 16,
+            "default": "ar-EG"
+          },
+          "vatRateBps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 1400
+          },
+          "receiptPrefix": {
+            "type": "string",
+            "maxLength": 8,
+            "default": "RCP"
+          }
+        }
+      },
       "customers.Customer": {
         "type": "object",
         "required": ["name", "email", "id", "createdAt", "updatedAt", "tenantId"],

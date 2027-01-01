@@ -265,6 +265,19 @@
       ]
     },
     {
+      "name": "Setting",
+      "kind": "setting",
+      "target": "field",
+      "from": "@stackra/settings",
+      "targets": [
+        "PosMarketSettings.market",
+        "PosMarketSettings.currency",
+        "PosMarketSettings.locale",
+        "PosMarketSettings.vatRateBps",
+        "PosMarketSettings.receiptPrefix"
+      ]
+    },
+    {
       "name": "Journaled",
       "kind": "journaled",
       "target": "class",
@@ -5571,6 +5584,38 @@
       "module": "loyalty_kit",
       "class": "NotOwnPrincipalError",
       "from": "@stackra/loyalty-kit"
+    },
+    {
+      "code": "bundled_pack_source_refused",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "market_packs",
+      "class": "BundledPackSourceRefusedError",
+      "from": "@stackra/market-packs"
+    },
+    {
+      "code": "pack_not_found",
+      "kind": "not_found",
+      "category": "not_found",
+      "module": "market_packs",
+      "class": "PackNotFoundError",
+      "from": "@stackra/market-packs"
+    },
+    {
+      "code": "pack_rejected",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "market_packs",
+      "class": "PackRejectedError",
+      "from": "@stackra/market-packs"
+    },
+    {
+      "code": "subject_market_missing",
+      "kind": "failed_precondition",
+      "category": "precondition_failed",
+      "module": "market_packs",
+      "class": "SubjectMarketMissingError",
+      "from": "@stackra/market-packs"
     },
     {
       "code": "actor_mismatch",
@@ -14113,6 +14158,79 @@
       "from": "@stackra/loyalty-kit"
     },
     {
+      "port": "ResolvedPackSource",
+      "key": "market_packs.ResolvedPackSource",
+      "candidates": ["bundled", "memory", "store"],
+      "classes": {
+        "bundled": {
+          "class": "BundledResolvedPackSourceDriver",
+          "from": "@stackra/market-packs",
+          "deps": [
+            {
+              "class": {
+                "name": "MarketPacksConfig",
+                "from": "@stackra/market-packs"
+              }
+            },
+            {
+              "class": {
+                "name": "Logger",
+                "from": "@stackra/contracts"
+              }
+            }
+          ]
+        },
+        "memory": {
+          "class": "MemoryResolvedPackSourceDriver",
+          "from": "@stackra/market-packs"
+        },
+        "store": {
+          "class": "StoreResolvedPackSourceDriver",
+          "from": "@stackra/market-packs",
+          "deps": [
+            {
+              "class": {
+                "name": "PackStore",
+                "from": "@stackra/market-packs"
+              }
+            },
+            {
+              "class": {
+                "name": "MarketPacksConfig",
+                "from": "@stackra/market-packs"
+              }
+            }
+          ]
+        }
+      },
+      "selectedBy": "config:market_packs.source",
+      "config": {
+        "class": "MarketPacksConfig",
+        "from": "@stackra/market-packs"
+      },
+      "from": "@stackra/market-packs"
+    },
+    {
+      "port": "PackStore",
+      "key": "market_packs.PackStore",
+      "candidates": ["filesystem"],
+      "classes": {
+        "filesystem": {
+          "class": "FilesystemPackStoreDriver",
+          "from": "@stackra/market-packs",
+          "deps": [
+            {
+              "class": {
+                "name": "FileSystem",
+                "from": "@stackra/filesystem/contracts"
+              }
+            }
+          ]
+        }
+      },
+      "from": "@stackra/market-packs"
+    },
+    {
       "port": "RateSource",
       "key": "money.RateSource",
       "candidates": ["memory"],
@@ -16322,6 +16440,17 @@
     {
       "name": "STACKRA_ENVIRONMENT",
       "kind": "config",
+      "type": "enum",
+      "values": ["dev", "preview", "test", "staging", "production"],
+      "required": false,
+      "config": "market_packs",
+      "class": "MarketPacksConfig",
+      "field": "environment",
+      "from": "@stackra/market-packs"
+    },
+    {
+      "name": "STACKRA_ENVIRONMENT",
+      "kind": "config",
       "type": "string",
       "required": false,
       "config": "outbox.relay_inbox",
@@ -16382,6 +16511,17 @@
       "class": "LoyaltyKitConfig",
       "field": "ledger",
       "from": "@stackra/loyalty-kit"
+    },
+    {
+      "name": "STACKRA_MARKET_PACKS_SOURCE",
+      "kind": "config",
+      "type": "enum",
+      "values": ["bundled", "memory", "store"],
+      "required": false,
+      "config": "market_packs",
+      "class": "MarketPacksConfig",
+      "field": "source",
+      "from": "@stackra/market-packs"
     },
     {
       "name": "STACKRA_PRIVACY_STORE",
@@ -16797,6 +16937,36 @@
       }
     }
   },
+  "settings": [
+    {
+      "key": "pos_market",
+      "class": "PosMarketSettings",
+      "module": "checkout",
+      "file": "src/modules/checkout/settings/pos-market.settings.ts",
+      "keys": [
+        {
+          "path": "market",
+          "type": "string"
+        },
+        {
+          "path": "currency",
+          "type": "string"
+        },
+        {
+          "path": "locale",
+          "type": "string"
+        },
+        {
+          "path": "vatRateBps",
+          "type": "integer"
+        },
+        {
+          "path": "receiptPrefix",
+          "type": "string"
+        }
+      ]
+    }
+  ],
   "encore": {
     "resources": [
       {
@@ -17401,6 +17571,37 @@
           "items": {
             "type": "string"
           }
+        }
+      }
+    },
+    "checkout.PosMarketSettings": {
+      "type": "object",
+      "properties": {
+        "market": {
+          "type": "string",
+          "maxLength": 8,
+          "default": "eg"
+        },
+        "currency": {
+          "type": "string",
+          "maxLength": 3,
+          "default": "EGP"
+        },
+        "locale": {
+          "type": "string",
+          "maxLength": 16,
+          "default": "ar-EG"
+        },
+        "vatRateBps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000,
+          "default": 1400
+        },
+        "receiptPrefix": {
+          "type": "string",
+          "maxLength": 8,
+          "default": "RCP"
         }
       }
     },

@@ -214,6 +214,7 @@ catalogs:
     '@stackra/settings': 0.37.1
     '@stackra/devices': 0.37.1
     '@stackra/outbox': 0.37.1
+    '@stackra/market-packs': 0.37.1
   # HeroUI's design-system stylesheet (web and desktop).
   ui:
     "@heroui/styles": 3.2.6
