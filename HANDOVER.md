@@ -1,5 +1,7 @@
 # Retail OS handover
 
+**Public sites** — [Landing page](apps/landing/public/index.html) and [storefront rollout](apps/storefront/README.md) are local implementations awaiting staging.
+
 **Till and payments update** — [Merchant payments decision](services/merchant-payments.md). The rebuilt till has a demo roster. Online checkout requires an injected authenticated shift. Card and split checkout remain disabled. The historical notes below predate this change.
 
 **Repository** [stackra-usr/retail-os](https://github.com/stackra-usr/retail-os) · **Branch**
