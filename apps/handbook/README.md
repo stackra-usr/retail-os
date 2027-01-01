@@ -38,6 +38,9 @@ Worker `retail-os-handbook`, which serves those static assets and needs no backe
 variables or secrets. [`wrangler.jsonc`](wrangler.jsonc) names the Worker, sets
 `compatibility_date` to `2026-12-01`, and sets `not_found_handling` to `404-page`.
 
-Live site: <https://retail-os-handbook.figentra-technologies-l-l-c.workers.dev>
+Live site: <https://docs.figentra.store>
+
+The `workers.dev` address still works:
+<https://retail-os-handbook.figentra-technologies-l-l-c.workers.dev>
 
 See [AGENTS.md](AGENTS.md) for coding rules. Back to [Retail OS](../../README.md).
