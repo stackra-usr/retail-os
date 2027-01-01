@@ -1,0 +1,34 @@
+{
+  "$description": "Organza radii, Couture: crisp 0 and 2 px for everything in the product (buttons, fields, cards, sheets, media). The label tab's 1/8 ratio belongs to the mark and icon tiles only; 'full' is for avatars and switch thumbs only.",
+  "$extensions": {
+    "com.organza.i18n": {
+      "ar": {
+        "description": "انحناءات أورجانزا بطابع «الكوتور»: صفر أو <bdi>2 px</bdi> لكل شيء في المنتج، من الأزرار والحقول إلى البطاقات واللوحات والصور. ونسبة الثُمن في لسان الملصق تخص الرمز وبلاطات الأيقونات وحدها، والاستدارة الكاملة للصور الشخصية ومقابض المفاتيح فقط.",
+        "status": "awaiting native review",
+        "review": "awaiting Qossai Alqawasmi"
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$description": "cards, media, sheets, the header"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "buttons, fields, chips (HeroUI --radius and --field-radius)"
+    },
+    "tab": {
+      "$type": "dimension",
+      "$value": "12.5%",
+      "$description": "the label tab: radius / side = 0.125 (logo/construction.json); marks and icon tiles only"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$description": "avatars and switch thumbs only"
+    }
+  }
+}

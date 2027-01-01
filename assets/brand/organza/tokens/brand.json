@@ -1,0 +1,45 @@
+{
+  "name": "organza",
+  "version": "2.0.0",
+  "status": "Approved: Couture",
+  "tier": "trade",
+  "layers": [
+    "@stackra/tokens stackra theme (schema)",
+    "Shared base 2.0.0 (heroui/web.css at the kit root)",
+    "Organza Couture (this folder)"
+  ],
+  "decided": {
+    "idea": "Couture: Atelier's O and name on a white page with a black primary, burgundy for sale and new in, and the label tab woven in burgundy shot organza.",
+    "type": "Bodoni Moda (display, Latin): large sizes, and its italic for the large display headlines with El Messiri (display, Arabic); Geist and IBM Plex Sans Arabic for UI text, 12 px floor.",
+    "decorative": {
+      "weft": "The rose-champagne weft of the shot organza: fabric artwork only. Never text or a button: its hue sits near danger red.",
+      "champagne": "As Atelier: foil, stitching and hairline rules only; use it only as foil.",
+      "burgundy": "Merchandising only (sale, new in) and the shot-organza tile. Never danger, never a band."
+    }
+  },
+  "tokens": {
+    "color": "palette.json",
+    "aliases": "aliases.json"
+  },
+  "themes": [
+    "base",
+    "dark"
+  ],
+  "inherits": [
+    "font",
+    "typography",
+    "spacing",
+    "radius",
+    "motion",
+    "elevation",
+    "neutrals",
+    "semantics"
+  ],
+  "fonts": {
+    "display": "Bodoni Moda",
+    "arabicDisplay": "El Messiri",
+    "latin": "Geist",
+    "arabic": "IBM Plex Sans Arabic",
+    "mono": "Geist Mono"
+  }
+}

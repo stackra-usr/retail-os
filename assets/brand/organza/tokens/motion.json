@@ -1,0 +1,92 @@
+{
+  "$description": "Organza motion, Couture: UI morphs in 250 ms on one curve (shared-element and sheet transitions; no bounce, no overshoot). The logo moves as liquid fabric: the bands, fold and veil of the tile drift on a 7 s eased alternate loop, out of phase, with no sweep and no flash; the tile settles in 1.2 s and the name fades in whole. Reduced motion: UI opacity only at 'fast', and the still tile.",
+  "motion": {
+    "easing": {
+      "morph": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.23,
+          1,
+          0.32,
+          1
+        ]
+      },
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
+      "settle": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0.7,
+          0.2,
+          1
+        ]
+      },
+      "drift": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.42,
+          0,
+          0.58,
+          1
+        ]
+      }
+    },
+    "duration": {
+      "instant": {
+        "$type": "duration",
+        "$value": "100ms"
+      },
+      "fast": {
+        "$type": "duration",
+        "$value": "150ms"
+      },
+      "morph": {
+        "$type": "duration",
+        "$value": "250ms"
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "400ms"
+      },
+      "fade": {
+        "$type": "duration",
+        "$value": "900ms"
+      },
+      "settle": {
+        "$type": "duration",
+        "$value": "1200ms"
+      },
+      "drift": {
+        "$type": "duration",
+        "$value": "3500ms"
+      }
+    },
+    "stagger": {
+      "$type": "duration",
+      "$value": "40ms"
+    },
+    "loop": {
+      "drift": {
+        "$type": "string",
+        "$value": "3500ms drift infinite alternate at 5x the Couture sway; band-a, band-b, fold and veil out of phase by 0, 1/2, 1/4 and 3/4 of a leg"
+      }
+    }
+  }
+}

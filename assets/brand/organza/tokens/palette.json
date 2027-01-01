@@ -1,0 +1,74 @@
+[
+  {
+    "name": "ink",
+    "value": "#17130F"
+  },
+  {
+    "name": "white",
+    "value": "#FFFFFF"
+  },
+  {
+    "name": "ivory",
+    "value": "#F7F2EA"
+  },
+  {
+    "name": "ink-hover",
+    "value": "#2E2721"
+  },
+  {
+    "name": "ink-pressed",
+    "value": "#0B0907"
+  },
+  {
+    "name": "ivory-hover",
+    "value": "#FFFDF8"
+  },
+  {
+    "name": "ivory-pressed",
+    "value": "#E6DED1"
+  },
+  {
+    "name": "umber",
+    "value": "#3A2F2A"
+  },
+  {
+    "name": "burgundy",
+    "value": "#6B1E33"
+  },
+  {
+    "name": "burgundy-hover",
+    "value": "#5A1829"
+  },
+  {
+    "name": "burgundy-pressed",
+    "value": "#4A1322"
+  },
+  {
+    "name": "burgundy-soft",
+    "value": "#F3E1E3"
+  },
+  {
+    "name": "burgundy-on-dark",
+    "value": "#E8B4BC"
+  },
+  {
+    "name": "wine-night",
+    "value": "#3A1A22"
+  },
+  {
+    "name": "weft",
+    "value": "#D9A88F"
+  },
+  {
+    "name": "champagne",
+    "value": "#CBA977"
+  },
+  {
+    "name": "family-ink",
+    "value": "#0B0D0F"
+  },
+  {
+    "name": "family-paper",
+    "value": "#F5F6F3"
+  }
+]

@@ -1,0 +1,1310 @@
+{
+  "$description": "Organza colour, Couture: a white page, a black primary, burgundy #6B1E33 in the core palette for merchandising and the fabric tile, champagne on foil only. DTCG. Generated with the identity build; the roles are the @stackra/tokens ColorRole set plus Couture's merch roles. Neutrals are OKLab mixes of ink, white and ivory.",
+  "color": {
+    "brand": {
+      "ink": {
+        "$type": "color",
+        "$value": "#17130F",
+        "$description": "The Couture primary: text and buttons."
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "The Couture page."
+      },
+      "ivory": {
+        "$type": "color",
+        "$value": "#F7F2EA"
+      },
+      "ink-hover": {
+        "$type": "color",
+        "$value": "#2E2721"
+      },
+      "ink-pressed": {
+        "$type": "color",
+        "$value": "#0B0907"
+      },
+      "ivory-hover": {
+        "$type": "color",
+        "$value": "#FFFDF8"
+      },
+      "ivory-pressed": {
+        "$type": "color",
+        "$value": "#E6DED1"
+      },
+      "umber": {
+        "$type": "color",
+        "$value": "#3A2F2A"
+      },
+      "burgundy": {
+        "$type": "color",
+        "$value": "#6B1E33",
+        "$description": "Merchandising (sale, new in) and the shot-organza tile. Never danger, never a band of colour across a page."
+      },
+      "burgundy-hover": {
+        "$type": "color",
+        "$value": "#5A1829"
+      },
+      "burgundy-pressed": {
+        "$type": "color",
+        "$value": "#4A1322"
+      },
+      "burgundy-soft": {
+        "$type": "color",
+        "$value": "#F3E1E3"
+      },
+      "burgundy-on-dark": {
+        "$type": "color",
+        "$value": "#E8B4BC",
+        "$description": "Burgundy's rose for the ink page: merchandising text on dark grounds. The tab stays burgundy on dark (rules §25)."
+      },
+      "wine-night": {
+        "$type": "color",
+        "$value": "#3A1A22",
+        "$description": "The fabric's night ground (dark-appearance icon) and merch-soft on dark."
+      },
+      "weft": {
+        "$type": "color",
+        "$value": "#D9A88F",
+        "$description": "The rose-champagne weft thread of the fabric artwork only. Never text or a button: it sits near danger red."
+      },
+      "champagne": {
+        "$type": "color",
+        "$value": "#CBA977",
+        "$description": "Foil only (print): foil, stitching and hairline rules. Never text, a button or a screen colour."
+      },
+      "family-ink": {
+        "$type": "color",
+        "$value": "#0B0D0F",
+        "$description": "The family dark ground (rules §28): every brand dark page sits on it."
+      },
+      "family-paper": {
+        "$type": "color",
+        "$value": "#F5F6F3",
+        "$description": "The family paper: text on the family ink."
+      }
+    },
+    "core": {
+      "ink": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "ivory": {
+        "$type": "color",
+        "$value": "{color.brand.ivory}"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "burgundy": {
+        "$type": "color",
+        "$value": "{color.brand.burgundy}"
+      }
+    },
+    "light": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "surface-secondary": {
+        "$type": "color",
+        "$value": "{color.brand.ivory}"
+      },
+      "surface-tertiary": {
+        "$type": "color",
+        "$value": "#E8E3DB"
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "default": {
+        "$type": "color",
+        "$value": "#E8E3DB"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "accent-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "field-background": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "segment": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#DFDFDE"
+      },
+      "separator": {
+        "$type": "color",
+        "$value": "#EAE9E9"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "merch": {
+        "$type": "color",
+        "$value": "{color.brand.burgundy}"
+      },
+      "merch-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "merch-soft": {
+        "$type": "color",
+        "$value": "{color.brand.burgundy-soft}"
+      },
+      "merch-soft-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.burgundy}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#676461"
+      },
+      "field-placeholder": {
+        "$type": "color",
+        "$value": "#676461"
+      },
+      "field-border": {
+        "$type": "color",
+        "$value": "#969492"
+      },
+      "surface-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "surface-secondary-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "surface-tertiary-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "overlay-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "default-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "field-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "segment-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#40731A"
+      },
+      "success-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#B54F05"
+      },
+      "warning-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#9E1421"
+      },
+      "danger-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.white}"
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{color.brand.ink-hover}"
+      },
+      "accent-pressed": {
+        "$type": "color",
+        "$value": "{color.brand.ink-pressed}"
+      },
+      "accent-soft": {
+        "$type": "color",
+        "$value": "{color.brand.ivory}"
+      },
+      "accent-soft-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "merch-hover": {
+        "$type": "color",
+        "$value": "{color.brand.burgundy-hover}"
+      },
+      "merch-pressed": {
+        "$type": "color",
+        "$value": "{color.brand.burgundy-pressed}"
+      }
+    },
+    "dark": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.brand.family-ink}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-paper}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#131518"
+      },
+      "surface-secondary": {
+        "$type": "color",
+        "$value": "#1C1E21"
+      },
+      "surface-tertiary": {
+        "$type": "color",
+        "$value": "#282A2D"
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "#171A1C"
+      },
+      "default": {
+        "$type": "color",
+        "$value": "#282A2D"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.brand.ivory}"
+      },
+      "accent-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "field-background": {
+        "$type": "color",
+        "$value": "#1C1E21"
+      },
+      "segment": {
+        "$type": "color",
+        "$value": "#373B3F"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#373B3F"
+      },
+      "separator": {
+        "$type": "color",
+        "$value": "#24272A"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.brand.ivory}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.brand.ivory}"
+      },
+      "merch": {
+        "$type": "color",
+        "$value": "{color.brand.burgundy-on-dark}"
+      },
+      "merch-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ink}"
+      },
+      "merch-soft": {
+        "$type": "color",
+        "$value": "{color.brand.wine-night}"
+      },
+      "merch-soft-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.burgundy-on-dark}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#A1A5A9"
+      },
+      "field-placeholder": {
+        "$type": "color",
+        "$value": "#A1A5A9"
+      },
+      "field-border": {
+        "$type": "color",
+        "$value": "#717579"
+      },
+      "surface-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-paper}"
+      },
+      "surface-secondary-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-paper}"
+      },
+      "surface-tertiary-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-paper}"
+      },
+      "overlay-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-paper}"
+      },
+      "default-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-paper}"
+      },
+      "field-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-paper}"
+      },
+      "segment-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-paper}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#7AB953"
+      },
+      "success-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-ink}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#F87D38"
+      },
+      "warning-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-ink}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#F45058"
+      },
+      "danger-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.family-ink}"
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{color.brand.ivory-hover}"
+      },
+      "accent-pressed": {
+        "$type": "color",
+        "$value": "{color.brand.ivory-pressed}"
+      },
+      "accent-soft": {
+        "$type": "color",
+        "$value": "{color.brand.umber}"
+      },
+      "accent-soft-foreground": {
+        "$type": "color",
+        "$value": "{color.brand.ivory}"
+      }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "#0000008C",
+      "$description": "55 % black behind sheets and dialogs, both modes (Couture)"
+    },
+    "backdrop": {
+      "light": {
+        "$type": "color",
+        "$value": "#0000008C"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#0000008C"
+      }
+    }
+  },
+  "$extensions": {
+    "com.organza.contrast": {
+      "method": "WCAG 2.2 relative luminance",
+      "pairs": [
+        {
+          "mode": "light",
+          "foreground": "foreground",
+          "background": "background",
+          "fg": "#17130F",
+          "bg": "#FFFFFF",
+          "ratio": 18.48,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "muted",
+          "background": "background",
+          "fg": "#676461",
+          "bg": "#FFFFFF",
+          "ratio": 5.88,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "light",
+          "foreground": "link",
+          "background": "background",
+          "fg": "#17130F",
+          "bg": "#FFFFFF",
+          "ratio": 18.48,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "surface-foreground",
+          "background": "surface",
+          "fg": "#17130F",
+          "bg": "#FFFFFF",
+          "ratio": 18.48,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "muted",
+          "background": "surface",
+          "fg": "#676461",
+          "bg": "#FFFFFF",
+          "ratio": 5.88,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "light",
+          "foreground": "surface-secondary-foreground",
+          "background": "surface-secondary",
+          "fg": "#17130F",
+          "bg": "#F7F2EA",
+          "ratio": 16.58,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "muted",
+          "background": "surface-secondary",
+          "fg": "#676461",
+          "bg": "#F7F2EA",
+          "ratio": 5.28,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "light",
+          "foreground": "surface-tertiary-foreground",
+          "background": "surface-tertiary",
+          "fg": "#17130F",
+          "bg": "#E8E3DB",
+          "ratio": 14.47,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "muted",
+          "background": "surface-tertiary",
+          "fg": "#676461",
+          "bg": "#E8E3DB",
+          "ratio": 4.6,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "light",
+          "foreground": "overlay-foreground",
+          "background": "overlay",
+          "fg": "#17130F",
+          "bg": "#FFFFFF",
+          "ratio": 18.48,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "muted",
+          "background": "overlay",
+          "fg": "#676461",
+          "bg": "#FFFFFF",
+          "ratio": 5.88,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "light",
+          "foreground": "default-foreground",
+          "background": "default",
+          "fg": "#17130F",
+          "bg": "#E8E3DB",
+          "ratio": 14.47,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "accent-foreground",
+          "background": "accent",
+          "fg": "#FFFFFF",
+          "bg": "#17130F",
+          "ratio": 18.48,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "accent-foreground",
+          "background": "accent-hover",
+          "fg": "#FFFFFF",
+          "bg": "#2E2721",
+          "ratio": 14.7,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "accent-foreground",
+          "background": "accent-pressed",
+          "fg": "#FFFFFF",
+          "bg": "#0B0907",
+          "ratio": 19.88,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "accent-soft-foreground",
+          "background": "accent-soft",
+          "fg": "#17130F",
+          "bg": "#F7F2EA",
+          "ratio": 16.58,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "field-foreground",
+          "background": "field-background",
+          "fg": "#17130F",
+          "bg": "#FFFFFF",
+          "ratio": 18.48,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "field-placeholder",
+          "background": "field-background",
+          "fg": "#676461",
+          "bg": "#FFFFFF",
+          "ratio": 5.88,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "light",
+          "foreground": "segment-foreground",
+          "background": "segment",
+          "fg": "#17130F",
+          "bg": "#FFFFFF",
+          "ratio": 18.48,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "success-foreground",
+          "background": "success",
+          "fg": "#FFFFFF",
+          "bg": "#40731A",
+          "ratio": 5.7,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "light",
+          "foreground": "warning-foreground",
+          "background": "warning",
+          "fg": "#FFFFFF",
+          "bg": "#B54F05",
+          "ratio": 5.14,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "light",
+          "foreground": "danger-foreground",
+          "background": "danger",
+          "fg": "#FFFFFF",
+          "bg": "#9E1421",
+          "ratio": 8.15,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "danger",
+          "background": "background",
+          "fg": "#9E1421",
+          "bg": "#FFFFFF",
+          "ratio": 8.15,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "success",
+          "background": "background",
+          "fg": "#40731A",
+          "bg": "#FFFFFF",
+          "ratio": 5.7,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "light",
+          "foreground": "merch",
+          "background": "background",
+          "fg": "#6B1E33",
+          "bg": "#FFFFFF",
+          "ratio": 11.3,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "merch",
+          "background": "surface-secondary",
+          "fg": "#6B1E33",
+          "bg": "#F7F2EA",
+          "ratio": 10.14,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "merch-foreground",
+          "background": "merch",
+          "fg": "#FFFFFF",
+          "bg": "#6B1E33",
+          "ratio": 11.3,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "merch-soft-foreground",
+          "background": "merch-soft",
+          "fg": "#6B1E33",
+          "bg": "#F3E1E3",
+          "ratio": 8.98,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "merch-foreground",
+          "background": "merch-hover",
+          "fg": "#FFFFFF",
+          "bg": "#5A1829",
+          "ratio": 13.15,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "merch-foreground",
+          "background": "merch-pressed",
+          "fg": "#FFFFFF",
+          "bg": "#4A1322",
+          "ratio": 14.92,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "light",
+          "foreground": "field-border",
+          "background": "field-background",
+          "fg": "#969492",
+          "bg": "#FFFFFF",
+          "ratio": 3.02,
+          "kind": "non-text",
+          "required": 3,
+          "wcag": "1.4.11 pass"
+        },
+        {
+          "mode": "light",
+          "foreground": "focus",
+          "background": "background",
+          "fg": "#17130F",
+          "bg": "#FFFFFF",
+          "ratio": 18.48,
+          "kind": "non-text",
+          "required": 3,
+          "wcag": "1.4.11 pass"
+        },
+        {
+          "mode": "light",
+          "foreground": "accent",
+          "background": "background",
+          "fg": "#17130F",
+          "bg": "#FFFFFF",
+          "ratio": 18.48,
+          "kind": "non-text",
+          "required": 3,
+          "wcag": "1.4.11 pass"
+        },
+        {
+          "mode": "light",
+          "foreground": "tab",
+          "background": "background",
+          "fg": "#6B1E33",
+          "bg": "#FFFFFF",
+          "ratio": 11.3,
+          "kind": "non-text",
+          "required": 3,
+          "wcag": "1.4.11 pass"
+        },
+        {
+          "mode": "light",
+          "foreground": "border",
+          "background": "background",
+          "fg": "#DFDFDE",
+          "bg": "#FFFFFF",
+          "ratio": 1.33,
+          "kind": "non-text",
+          "required": null,
+          "wcag": "decorative (cards also carry a shadow ring)"
+        },
+        {
+          "mode": "light",
+          "foreground": "O on the burgundy tab",
+          "background": "symbol",
+          "fg": "#F7F2EA",
+          "bg": "#6B1E33",
+          "ratio": 10.14,
+          "kind": "logo",
+          "required": 3,
+          "wcag": "1.4.11 pass (graphical object)"
+        },
+        {
+          "mode": "light",
+          "foreground": "O on the fabric's darkest ground",
+          "background": "symbol",
+          "fg": "#F7F2EA",
+          "bg": "#4A1322",
+          "ratio": 13.39,
+          "kind": "logo",
+          "required": 3,
+          "wcag": "1.4.11 pass (graphical object)"
+        },
+        {
+          "mode": "light",
+          "foreground": "O on the fabric's lightest band",
+          "background": "symbol",
+          "fg": "#F7F2EA",
+          "bg": "#7C2C44",
+          "ratio": 8.19,
+          "kind": "logo",
+          "required": 3,
+          "wcag": "1.4.11 pass (graphical object)"
+        },
+        {
+          "mode": "light",
+          "foreground": "O on the Atelier ink tab",
+          "background": "symbol",
+          "fg": "#F7F2EA",
+          "bg": "#17130F",
+          "ratio": 16.58,
+          "kind": "logo",
+          "required": 3,
+          "wcag": "1.4.11 pass (graphical object)"
+        },
+        {
+          "mode": "light",
+          "foreground": "champagne",
+          "background": "background",
+          "fg": "#CBA977",
+          "bg": "#FFFFFF",
+          "ratio": 2.21,
+          "kind": "decorative",
+          "required": null,
+          "wcag": "foil, stitching and hairline rules on print only: never text, a control or a screen colour"
+        },
+        {
+          "mode": "light",
+          "foreground": "weft",
+          "background": "background",
+          "fg": "#D9A88F",
+          "bg": "#FFFFFF",
+          "ratio": 2.11,
+          "kind": "decorative",
+          "required": null,
+          "wcag": "fabric artwork only (the shot-organza weft): never text or a button, its hue sits near danger red"
+        },
+        {
+          "mode": "dark",
+          "foreground": "foreground",
+          "background": "background",
+          "fg": "#F5F6F3",
+          "bg": "#0B0D0F",
+          "ratio": 17.95,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "muted",
+          "background": "background",
+          "fg": "#A1A5A9",
+          "bg": "#0B0D0F",
+          "ratio": 7.85,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "link",
+          "background": "background",
+          "fg": "#F7F2EA",
+          "bg": "#0B0D0F",
+          "ratio": 17.47,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "surface-foreground",
+          "background": "surface",
+          "fg": "#F5F6F3",
+          "bg": "#131518",
+          "ratio": 16.86,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "muted",
+          "background": "surface",
+          "fg": "#A1A5A9",
+          "bg": "#131518",
+          "ratio": 7.38,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "surface-secondary-foreground",
+          "background": "surface-secondary",
+          "fg": "#F5F6F3",
+          "bg": "#1C1E21",
+          "ratio": 15.4,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "muted",
+          "background": "surface-secondary",
+          "fg": "#A1A5A9",
+          "bg": "#1C1E21",
+          "ratio": 6.74,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "surface-tertiary-foreground",
+          "background": "surface-tertiary",
+          "fg": "#F5F6F3",
+          "bg": "#282A2D",
+          "ratio": 13.27,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "muted",
+          "background": "surface-tertiary",
+          "fg": "#A1A5A9",
+          "bg": "#282A2D",
+          "ratio": 5.8,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "overlay-foreground",
+          "background": "overlay",
+          "fg": "#F5F6F3",
+          "bg": "#171A1C",
+          "ratio": 16.12,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "muted",
+          "background": "overlay",
+          "fg": "#A1A5A9",
+          "bg": "#171A1C",
+          "ratio": 7.05,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "default-foreground",
+          "background": "default",
+          "fg": "#F5F6F3",
+          "bg": "#282A2D",
+          "ratio": 13.27,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "accent-foreground",
+          "background": "accent",
+          "fg": "#17130F",
+          "bg": "#F7F2EA",
+          "ratio": 16.58,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "accent-foreground",
+          "background": "accent-hover",
+          "fg": "#17130F",
+          "bg": "#FFFDF8",
+          "ratio": 18.18,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "accent-foreground",
+          "background": "accent-pressed",
+          "fg": "#17130F",
+          "bg": "#E6DED1",
+          "ratio": 13.84,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "accent-soft-foreground",
+          "background": "accent-soft",
+          "fg": "#F7F2EA",
+          "bg": "#3A2F2A",
+          "ratio": 11.63,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "field-foreground",
+          "background": "field-background",
+          "fg": "#F5F6F3",
+          "bg": "#1C1E21",
+          "ratio": 15.4,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "field-placeholder",
+          "background": "field-background",
+          "fg": "#A1A5A9",
+          "bg": "#1C1E21",
+          "ratio": 6.74,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "segment-foreground",
+          "background": "segment",
+          "fg": "#F5F6F3",
+          "bg": "#373B3F",
+          "ratio": 10.41,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "success-foreground",
+          "background": "success",
+          "fg": "#0B0D0F",
+          "bg": "#7AB953",
+          "ratio": 8.24,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "warning-foreground",
+          "background": "warning",
+          "fg": "#0B0D0F",
+          "bg": "#F87D38",
+          "ratio": 7.4,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "danger-foreground",
+          "background": "danger",
+          "fg": "#0B0D0F",
+          "bg": "#F45058",
+          "ratio": 5.69,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "danger",
+          "background": "background",
+          "fg": "#F45058",
+          "bg": "#0B0D0F",
+          "ratio": 5.69,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "success",
+          "background": "background",
+          "fg": "#7AB953",
+          "bg": "#0B0D0F",
+          "ratio": 8.24,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "merch",
+          "background": "background",
+          "fg": "#E8B4BC",
+          "bg": "#0B0D0F",
+          "ratio": 10.83,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "merch",
+          "background": "surface-secondary",
+          "fg": "#E8B4BC",
+          "bg": "#1C1E21",
+          "ratio": 9.3,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "merch-foreground",
+          "background": "merch",
+          "fg": "#17130F",
+          "bg": "#E8B4BC",
+          "ratio": 10.28,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "merch-soft-foreground",
+          "background": "merch-soft",
+          "fg": "#E8B4BC",
+          "bg": "#3A1A22",
+          "ratio": 8.65,
+          "kind": "text",
+          "required": 4.5,
+          "wcag": "AAA"
+        },
+        {
+          "mode": "dark",
+          "foreground": "field-border",
+          "background": "field-background",
+          "fg": "#717579",
+          "bg": "#1C1E21",
+          "ratio": 3.6,
+          "kind": "non-text",
+          "required": 3,
+          "wcag": "1.4.11 pass"
+        },
+        {
+          "mode": "dark",
+          "foreground": "focus",
+          "background": "background",
+          "fg": "#F7F2EA",
+          "bg": "#0B0D0F",
+          "ratio": 17.47,
+          "kind": "non-text",
+          "required": 3,
+          "wcag": "1.4.11 pass"
+        },
+        {
+          "mode": "dark",
+          "foreground": "accent",
+          "background": "background",
+          "fg": "#F7F2EA",
+          "bg": "#0B0D0F",
+          "ratio": 17.47,
+          "kind": "non-text",
+          "required": 3,
+          "wcag": "1.4.11 pass"
+        },
+        {
+          "mode": "dark",
+          "foreground": "tab",
+          "background": "background",
+          "fg": "#6B1E33",
+          "bg": "#0B0D0F",
+          "ratio": 1.72,
+          "kind": "non-text",
+          "required": null,
+          "wcag": "logo surface (1.4.11 exempt); the ivory O on it is the contrast that counts"
+        },
+        {
+          "mode": "dark",
+          "foreground": "border",
+          "background": "background",
+          "fg": "#373B3F",
+          "bg": "#0B0D0F",
+          "ratio": 1.72,
+          "kind": "non-text",
+          "required": null,
+          "wcag": "decorative (cards also carry a shadow ring)"
+        },
+        {
+          "mode": "dark",
+          "foreground": "O on the burgundy tab",
+          "background": "symbol",
+          "fg": "#F7F2EA",
+          "bg": "#6B1E33",
+          "ratio": 10.14,
+          "kind": "logo",
+          "required": 3,
+          "wcag": "1.4.11 pass (graphical object)"
+        },
+        {
+          "mode": "dark",
+          "foreground": "O on the night fabric",
+          "background": "symbol",
+          "fg": "#F7F2EA",
+          "bg": "#3A1A22",
+          "ratio": 13.95,
+          "kind": "logo",
+          "required": 3,
+          "wcag": "1.4.11 pass (graphical object)"
+        },
+        {
+          "mode": "dark",
+          "foreground": "champagne",
+          "background": "background",
+          "fg": "#CBA977",
+          "bg": "#0B0D0F",
+          "ratio": 8.79,
+          "kind": "decorative",
+          "required": null,
+          "wcag": "foil, stitching and hairline rules on print only: never text, a control or a screen colour"
+        },
+        {
+          "mode": "dark",
+          "foreground": "weft",
+          "background": "background",
+          "fg": "#D9A88F",
+          "bg": "#0B0D0F",
+          "ratio": 9.22,
+          "kind": "decorative",
+          "required": null,
+          "wcag": "fabric artwork only (the shot-organza weft): never text or a button, its hue sits near danger red"
+        }
+      ]
+    }
+  }
+}

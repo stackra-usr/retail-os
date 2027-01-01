@@ -1,0 +1,112 @@
+{
+  "kit": "organza",
+  "direction": "Couture",
+  "status": "APPROVED",
+  "note": "CMYK is a naive sRGB conversion, not FOGRA39; Pantone is matched on a printer proof. Needs a printer proof before any print run.",
+  "colours": [
+    {
+      "name": "ink",
+      "hex": "#17130F",
+      "rgb": [
+        23,
+        19,
+        15
+      ],
+      "cmyk": {
+        "c": 0,
+        "m": 17,
+        "y": 35,
+        "k": 91
+      },
+      "pantone": null
+    },
+    {
+      "name": "white",
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "cmyk": {
+        "c": 0,
+        "m": 0,
+        "y": 0,
+        "k": 0
+      },
+      "pantone": null
+    },
+    {
+      "name": "ivory",
+      "hex": "#F7F2EA",
+      "rgb": [
+        247,
+        242,
+        234
+      ],
+      "cmyk": {
+        "c": 0,
+        "m": 2,
+        "y": 5,
+        "k": 3
+      },
+      "pantone": null
+    },
+    {
+      "name": "burgundy",
+      "hex": "#6B1E33",
+      "rgb": [
+        107,
+        30,
+        51
+      ],
+      "cmyk": {
+        "c": 0,
+        "m": 72,
+        "y": 52,
+        "k": 58
+      },
+      "pantone": null
+    },
+    {
+      "name": "weft",
+      "hex": "#D9A88F",
+      "rgb": [
+        217,
+        168,
+        143
+      ],
+      "cmyk": {
+        "c": 0,
+        "m": 23,
+        "y": 34,
+        "k": 15
+      },
+      "pantone": null
+    },
+    {
+      "name": "champagne",
+      "hex": "#CBA977",
+      "rgb": [
+        203,
+        169,
+        119
+      ],
+      "cmyk": {
+        "c": 0,
+        "m": 17,
+        "y": 41,
+        "k": 20
+      },
+      "pantone": null
+    }
+  ],
+  "$extensions": {
+    "com.organza.i18n": {
+      "ar": {
+        "status": "معتمد"
+      },
+      "status": "awaiting native review"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$description": "Organza elevation, Couture: flat. Cards are a hairline ring on the white page, overlays a short ink-tinted shadow. Liquid Glass is for the header only (never content); sheets and dialogs sit on a 55 % black scrim. Mirrors the theme's shadows.",
+  "$extensions": {
+    "com.organza.i18n": {
+      "ar": {
+        "description": "عمق أورجانزا بطابع «الكوتور»: مسطّح. البطاقة إطار رفيع على الصفحة البيضاء، والطبقات العائمة ظل قصير مشوب بالحبر. والزجاج السائل للترويسة وحدها، لا للمحتوى أبدًا؛ وتقوم اللوحات والحوارات فوق غشاء أسود بنسبة <bdi>55%</bdi>. وهي تطابق ظلال السمة.",
+        "status": "awaiting native review",
+        "review": "awaiting Qossai Alqawasmi"
+      }
+    }
+  },
+  "elevation": {
+    "surface": {
+      "light": {
+        "$type": "shadow",
+        "$value": "0px 0px 0px 1px oklch(0.1901 0.0102 67.15 / 0.08)"
+      },
+      "dark": {
+        "$type": "shadow",
+        "$value": "0px 0px 0px 1px oklch(0.27 0.007 250), inset 0px 1px 0px 0px oklch(1 0 0 / 0.02)"
+      }
+    },
+    "overlay": {
+      "light": {
+        "$type": "shadow",
+        "$value": "0px 0px 0px 1px oklch(0.1901 0.0102 67.15 / 0.08), 0px 12px 32px -8px oklch(0.1901 0.0102 67.15 / 0.16)"
+      },
+      "dark": {
+        "$type": "shadow",
+        "$value": "0px 0px 0px 1px oklch(0.35 0.008 250), 0px 16px 32px -8px oklch(0 0 0 / 0.55)"
+      }
+    },
+    "field": {
+      "light": {
+        "$type": "shadow",
+        "$value": "0px 1px 0px 0px oklch(0.1901 0.0102 67.15 / 0.04)"
+      },
+      "dark": {
+        "$type": "shadow",
+        "$value": "0px 1px 0px 0px oklch(0 0 0 / 0.2)"
+      }
+    }
+  },
+  "glass": {
+    "header": {
+      "$type": "number",
+      "$value": 0.82,
+      "$description": "header background opacity over the page, with backdrop blur; the header is the only glass surface"
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "header backdrop blur"
+    },
+    "allowed": {
+      "$type": "string",
+      "$value": "header, tab bar and toolbar chrome only; never cards, product media or text blocks"
+    }
+  },
+  "scrim": {
+    "$type": "color",
+    "$value": "#0000008C",
+    "$description": "55 % black under sheets and dialogs"
+  }
+}

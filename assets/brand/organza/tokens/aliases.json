@@ -1,0 +1,119 @@
+[
+  {
+    "name": "background",
+    "target": "white",
+    "themes": {
+      "dark": {
+        "ref": "family-ink"
+      }
+    }
+  },
+  {
+    "name": "foreground",
+    "target": "ink",
+    "themes": {
+      "dark": {
+        "ref": "family-paper"
+      }
+    }
+  },
+  {
+    "name": "accent",
+    "target": "ink",
+    "themes": {
+      "dark": {
+        "ref": "ivory"
+      }
+    }
+  },
+  {
+    "name": "accent-foreground",
+    "target": "white",
+    "themes": {
+      "dark": {
+        "ref": "ink"
+      }
+    }
+  },
+  {
+    "name": "accent-hover",
+    "target": "ink-hover",
+    "themes": {
+      "dark": {
+        "ref": "ivory-hover"
+      }
+    }
+  },
+  {
+    "name": "accent-pressed",
+    "target": "ink-pressed",
+    "themes": {
+      "dark": {
+        "ref": "ivory-pressed"
+      }
+    }
+  },
+  {
+    "name": "accent-soft",
+    "target": "ivory",
+    "themes": {
+      "dark": {
+        "ref": "umber"
+      }
+    }
+  },
+  {
+    "name": "accent-soft-foreground",
+    "target": "ink",
+    "themes": {
+      "dark": {
+        "ref": "ivory"
+      }
+    }
+  },
+  {
+    "name": "focus",
+    "target": "ink",
+    "themes": {
+      "dark": {
+        "ref": "ivory"
+      }
+    }
+  },
+  {
+    "name": "link",
+    "target": "ink",
+    "themes": {
+      "dark": {
+        "ref": "ivory"
+      }
+    }
+  },
+  {
+    "name": "merch",
+    "target": "burgundy",
+    "themes": {
+      "dark": {
+        "ref": "burgundy-on-dark"
+      }
+    }
+  },
+  {
+    "name": "merch-foreground",
+    "target": "white",
+    "themes": {
+      "dark": {
+        "ref": "ink"
+      }
+    }
+  },
+  {
+    "name": "merch-soft",
+    "target": "burgundy-soft",
+    "themes": {
+      "dark": {
+        "ref": "wine-night"
+      }
+    }
+  }
+]

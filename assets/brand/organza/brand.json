@@ -1,0 +1,21 @@
+{
+  "id": "organza",
+  "name": {
+    "en": "Organza",
+    "ar": "أورجانزا"
+  },
+  "tagline": {
+    "en": "Know every piece.",
+    "ar": "لكل قطعة حكاية. ولكل تفصيل قيمة."
+  },
+  "status": "approved",
+  "direction": "Couture — the shot-organza fabric tile with the Didone O; burgundy, ink, ivory and white; Bodoni Moda Italic headlines (rules §8, 2026-10-27). Atelier archived in versions/atelier-root/.",
+  "fonts": {
+    "display": "Bodoni Moda",
+    "arabic": "El Messiri",
+    "ui": "Geist",
+    "uiArabic": "IBM Plex Sans Arabic"
+  },
+  "theme": "tokens/theme.json",
+  "symbol": "logo/symbol.svg"
+}

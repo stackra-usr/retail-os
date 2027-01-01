@@ -1,0 +1,14 @@
+{
+  "id": "organza",
+  "group": "family",
+  "status": "approved",
+  "primary": "horizontal",
+  "name": {
+    "en": "Organza",
+    "ar": "أورجانزا"
+  },
+  "line": {
+    "en": "Retail software for fashion, jewellery, beauty and uniforms.",
+    "ar": "حلول لإدارة تجارة الأزياء والمجوهرات ومنتجات التجميل والزيّ الموحّد، مع تفاصيل الأصناف وتنوّعاتها."
+  }
+}

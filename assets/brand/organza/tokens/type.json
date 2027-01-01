@@ -1,0 +1,296 @@
+{
+  "$description": "Organza type, Couture. Display faces (Bodoni Moda, El Messiri) are for the logo, marketing and print only; product UI is Geist and IBM Plex Sans Arabic, 12 px floor. Headlines (display, h1) are set in Bodoni Moda Italic; the wordmark and spaced labels stay roman. Arabic has no italic: El Messiri headlines stay upright. Bodoni Moda is never set below 28 px on screen: its hairline is 0.018 em (computed from the wordmark O), under 0.5 px below that.",
+  "$extensions": {
+    "com.organza.i18n": {
+      "ar": {
+        "description": "خطوط أورجانزا بطابع «الكوتور». خطّا العرض <bdi>Bodoni Moda</bdi> و<bdi>El Messiri</bdi> للشعار والتسويق والمطبوعات فقط، وواجهة المنتج بخطَّي <bdi>Geist</bdi> و<bdi>IBM Plex Sans Arabic</bdi> بحدّ أدنى <bdi>12 px</bdi>. تُكتب العناوين الكبرى بخط <bdi>Bodoni Moda Italic</bdi>، ويبقى الشعار النصي والوسوم المتباعدة قائمة. ولا مائل في العربية، فعناوين <bdi>El Messiri</bdi> قائمة دائمًا. ولا يُكتب <bdi>Bodoni Moda</bdi> على الشاشة بأقل من <bdi>28 px</bdi>، لأن خطه الشعري <bdi>0.018 em</bdi>، فيصير دون نصف بكسل تحت هذا الحجم.",
+        "status": "awaiting native review",
+        "review": "awaiting Qossai Alqawasmi"
+      }
+    }
+  },
+  "numerals": {
+    "$type": "string",
+    "$description": "Digit set for Arabic copy, per market. One setting per rendered sample, never mixed. Default latn in every market, Egypt included; arab is an opt-in setting.",
+    "default": "latn",
+    "markets": {
+      "gulf": "latn",
+      "egypt": "latn"
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "Bodoni Moda",
+          "ui-serif",
+          "Georgia",
+          "serif"
+        ]
+      },
+      "display-ar": {
+        "$type": "fontFamily",
+        "$value": [
+          "El Messiri",
+          "IBM Plex Sans Arabic",
+          "serif"
+        ]
+      },
+      "ui": {
+        "$type": "fontFamily",
+        "$value": [
+          "Geist",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "ui-ar": {
+        "$type": "fontFamily",
+        "$value": [
+          "IBM Plex Sans Arabic",
+          "Geist",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "Geist Mono",
+          "ui-monospace",
+          "monospace"
+        ]
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "heavy": {
+        "$type": "fontWeight",
+        "$value": 800
+      }
+    },
+    "style": {
+      "headline": {
+        "$type": "string",
+        "$value": "italic",
+        "$description": "Bodoni Moda Italic for marketing headlines (Couture, rules §8)"
+      }
+    },
+    "minimum": {
+      "display": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$description": "smallest Bodoni Moda size on screen; print: 9 pt"
+      },
+      "ui": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "the Couture text floor"
+      }
+    }
+  },
+  "typography": {
+    "marketing": {
+      "display": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": 600,
+          "fontSize": "64px",
+          "lineHeight": 1.02,
+          "letterSpacing": "-0.01em",
+          "fontStyle": "italic"
+        }
+      },
+      "h1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": 600,
+          "fontSize": "44px",
+          "lineHeight": 1.08,
+          "letterSpacing": "0em",
+          "fontStyle": "italic"
+        }
+      },
+      "h2": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": 600,
+          "fontSize": "32px",
+          "lineHeight": 1.15,
+          "letterSpacing": "0em",
+          "fontStyle": "italic"
+        }
+      },
+      "h3": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": 600,
+          "fontSize": "24px",
+          "lineHeight": 1.2,
+          "letterSpacing": "0em"
+        }
+      },
+      "label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": 600,
+          "fontSize": "28px",
+          "lineHeight": 1.2,
+          "letterSpacing": "0.14em"
+        },
+        "$description": "spaced capitals, the wordmark's tracking; the 'garment label' voice"
+      },
+      "display-ar": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display-ar}",
+          "fontWeight": 600,
+          "fontSize": "60px",
+          "lineHeight": 1.3,
+          "letterSpacing": "0em"
+        }
+      },
+      "h1-ar": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display-ar}",
+          "fontWeight": 600,
+          "fontSize": "42px",
+          "lineHeight": 1.35,
+          "letterSpacing": "0em"
+        }
+      },
+      "h2-ar": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display-ar}",
+          "fontWeight": 600,
+          "fontSize": "32px",
+          "lineHeight": 1.4,
+          "letterSpacing": "0em"
+        }
+      }
+    },
+    "ui": {
+      "h1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontWeight": 600,
+          "fontSize": "40px",
+          "lineHeight": 1.1,
+          "letterSpacing": "-0.03em"
+        }
+      },
+      "h2": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontWeight": 600,
+          "fontSize": "28px",
+          "lineHeight": 1.2,
+          "letterSpacing": "-0.02em"
+        }
+      },
+      "h3": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontWeight": 600,
+          "fontSize": "20px",
+          "lineHeight": 1.3,
+          "letterSpacing": "-0.015em"
+        }
+      },
+      "body": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontWeight": 400,
+          "fontSize": "16px",
+          "lineHeight": 1.6,
+          "letterSpacing": "0em"
+        }
+      },
+      "small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontWeight": 400,
+          "fontSize": "14px",
+          "lineHeight": 1.5,
+          "letterSpacing": "0em"
+        }
+      },
+      "caption": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontWeight": 500,
+          "fontSize": "12px",
+          "lineHeight": 1.4,
+          "letterSpacing": "0em"
+        }
+      },
+      "eyebrow": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontWeight": 500,
+          "fontSize": "11px",
+          "lineHeight": 1.4,
+          "letterSpacing": "0.14em"
+        },
+        "$description": "Geist capitals at the wordmark tracking for section labels in product UI"
+      },
+      "body-ar": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.ui-ar}",
+          "fontWeight": 400,
+          "fontSize": "17px",
+          "lineHeight": 1.8,
+          "letterSpacing": "0em"
+        }
+      },
+      "small-ar": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.ui-ar}",
+          "fontWeight": 400,
+          "fontSize": "15px",
+          "lineHeight": 1.7,
+          "letterSpacing": "0em"
+        }
+      },
+      "h1-ar": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.ui-ar}",
+          "fontWeight": 600,
+          "fontSize": "38px",
+          "lineHeight": 1.35,
+          "letterSpacing": "0em"
+        }
+      }
+    }
+  }
+}
