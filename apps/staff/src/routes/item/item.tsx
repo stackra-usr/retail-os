@@ -1,104 +1,77 @@
 /**
  * Stackra file contract:
- * Purpose: the page of the item route, used here as a store detail screen.
- * Boundary: presentation and live API reads.
+ * Purpose: Garment SKU detail screen with @stackra/ui/native Barcode and cross-branch availability.
+ * Boundary: 100% @stackra/ui/native presentation.
  * Runtime: react-native
- * Governing contract: ADR 0294 (decision 14, rule R7).
+ * Governing contract: ADR 0294; ADR 0302.
  */
-import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { Card, Spinner } from "heroui-native";
-import { useEffect, useState } from "react";
+import { useRoute } from "@react-navigation/native";
+import { Locale } from "@stackra/i18n";
+import { useLocale } from "@stackra/i18n/react";
+import {
+  Barcode,
+  Card,
+  Cluster,
+  EmptyState,
+  Heading,
+  MoneyValue,
+  PropertyList,
+  Screen,
+  Stack,
+  StatusBadge,
+  Text,
+} from "@stackra/ui/native";
 
-import { Screen } from "#src/components/screen";
-import { apiGet } from "#src/functions/api-get.function";
-import type { HomeStackParamList } from "#src/navigation/home-stack-param-list";
+import { useStaffState } from "#src/hooks/use-staff-state";
 
-type StockList = { levels: { sku: string; onHand: number; version: number }[] };
-type SaleList = {
-  sales: {
-    saleId: string;
-    receiptId: string;
-    totalMinor: number;
-    taxMinor: number;
-    state: string;
-  }[];
-};
+interface ItemRoute {
+  key: string;
+  name: string;
+  params?: { id?: string; storeId?: string };
+}
 
-/** The store page, titled with its `id` param. */
-export function Item({ route }: NativeStackScreenProps<HomeStackParamList, "Item">) {
-  const [stock, setStock] = useState<StockList["levels"]>([]);
-  const [sales, setSales] = useState<SaleList["sales"]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+export function Item() {
+  const route = useRoute<ItemRoute>();
+  const { locale } = useLocale();
+  const state = useStaffState();
+  const sku = route.params?.id as string | undefined;
+  const garment = state.catalog.find((g) => g.sku === sku) ?? state.catalog[0];
 
-  useEffect(() => {
-    const storeId = encodeURIComponent(route.params.id);
-    void Promise.all([
-      apiGet<StockList>(`/app/stocks?storeId=${storeId}`),
-      apiGet<SaleList>(`/app/sales?storeId=${storeId}`),
-    ])
-      .then(([stockBody, salesBody]) => {
-        setStock(stockBody.levels);
-        setSales(salesBody.sales);
-        setError(null);
-      })
-      .catch(() => setError("Stock and sales could not be loaded."))
-      .finally(() => setLoading(false));
-  }, [route.params.id]);
+  if (!garment) {
+    return (
+      <Screen label="Garment Detail" className="p-4">
+        <EmptyState reason="no-data" title="Garment not found" />
+      </Screen>
+    );
+  }
 
   return (
-    <Screen>
-      <Card>
-        <Card.Body>
-          <Card.Title>{`Store ${route.params.id}`}</Card.Title>
-          <Card.Description>
-            {`${stock.length} stock row(s) and ${sales.length} sale(s).`}
-          </Card.Description>
-        </Card.Body>
-      </Card>
-      {loading ? <Spinner /> : null}
-      {error ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"Store detail unavailable"}</Card.Title>
-            <Card.Description>{error}</Card.Description>
-          </Card.Body>
+    <Screen label={garment.sku} className="p-4">
+      <Stack gap="md">
+        <Card className="p-4">
+          <Stack gap="md">
+            <Cluster justify="between" align="center">
+              <Stack gap="xs">
+                <Heading level={2}>{locale === Locale.Ar ? garment.nameAr : garment.name}</Heading>
+                <Text tone="muted">{garment.sku} · {garment.collection}</Text>
+              </Stack>
+              <MoneyValue amount={garment.priceEgp} currency="EGP" />
+            </Cluster>
+            <Barcode value={garment.barcode} label={garment.barcode} />
+            <PropertyList
+              items={garment.variants.map((v, i) => ({
+                id: `item-${i}`,
+                label: `${v.branchName} · ${v.size} / ${v.color}`,
+                value: (
+                  <StatusBadge tone={v.onHand <= garment.reorderAt ? "warning" : "success"}>
+                    {`${v.onHand} pcs`}
+                  </StatusBadge>
+                ),
+              }))}
+            />
+          </Stack>
         </Card>
-      ) : null}
-      {!loading && !error && stock.length === 0 ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"No stock rows"}</Card.Title>
-            <Card.Description>{"This store has no stock levels listed."}</Card.Description>
-          </Card.Body>
-        </Card>
-      ) : null}
-      {stock.map((level) => (
-        <Card key={level.sku}>
-          <Card.Body>
-            <Card.Title>{level.sku}</Card.Title>
-            <Card.Description>{`${level.onHand} on hand · version ${level.version}`}</Card.Description>
-          </Card.Body>
-        </Card>
-      ))}
-      {!loading && !error && sales.length === 0 ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"No sales"}</Card.Title>
-            <Card.Description>{"This store has no finalized sales listed."}</Card.Description>
-          </Card.Body>
-        </Card>
-      ) : null}
-      {sales.map((sale) => (
-        <Card key={sale.saleId}>
-          <Card.Body>
-            <Card.Title>{sale.saleId}</Card.Title>
-            <Card.Description>
-              {`${sale.totalMinor} minor units · tax ${sale.taxMinor} · ${sale.state}`}
-            </Card.Description>
-          </Card.Body>
-        </Card>
-      ))}
+      </Stack>
     </Screen>
   );
 }

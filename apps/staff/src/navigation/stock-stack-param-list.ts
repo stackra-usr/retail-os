@@ -8,8 +8,10 @@
 
 /** The routes of the Stock tab's stack and their params. */
 export type StockStackParamList = {
-  /** The Stock screen; takes no params. */
-  Stock: undefined;
+  /** The Stock hub screen with optional initial section (inventory, alerts, transfers, stocktake). */
+  Stock: { readonly section?: string } | undefined;
   /** Receive units of one SKU at the selected store. */
   Receive: undefined;
+  /** Garment SKU detail screen. */
+  Item: { readonly id: string; readonly storeId?: string };
 };

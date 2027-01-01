@@ -1,97 +1,169 @@
 /**
  * Stackra file contract:
- * Purpose: the page of the home route: stores the signed-in staff member may enter.
- * Boundary: presentation, navigation and live API reads.
+ * Purpose: Floor Home screen rendered via @stackra/experience DocumentRenderer (SDUI) plus shift clock in/out and boutique switcher.
+ * Boundary: presentation, SDUI verb handling and store actions.
  * Runtime: react-native
- * Governing contract: ADR 0294 (decision 14, rule R7).
+ * Governing contract: ADR 0110; ADR 0294; ADR 0302.
  */
 import { useNavigation } from "@react-navigation/native";
-import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Button, Card, Spinner } from "heroui-native";
-import { useEffect, useState } from "react";
+import { DocumentRenderer } from "@stackra/experience/native";
+import { Locale } from "@stackra/i18n";
+import { useLocale, useTranslation } from "@stackra/i18n/react";
+import {
+  Button,
+  Card,
+  Cluster,
+  Heading,
+  NumberField,
+  PropertyList,
+  Screen,
+  Section,
+  Stack,
+  StatusBadge,
+  Text,
+  toast,
+} from "@stackra/ui/native";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { Screen } from "#src/components/screen";
-import { apiGet } from "#src/functions/api-get.function";
-import { apiSend } from "#src/functions/api-send.function";
-import type { HomeStackParamList } from "#src/navigation/home-stack-param-list";
+import { buildFloorHomeDocument } from "#src/experience/floor-home.document";
+import { staffStore } from "#src/functions/staff-store";
+import { useStaffState } from "#src/hooks/use-staff-state";
 
-type StoreList = { stores: { id: string; name: string; status: string }[] };
+interface TabNav {
+  navigate: (screen: string, params?: Record<string, unknown>) => void;
+}
 
-/** The Home tab's page. */
 export function Home() {
-  const navigation = useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
-  const [stores, setStores] = useState<StoreList["stores"]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [openingId, setOpeningId] = useState<string | null>(null);
+  const navigation = useNavigation<TabNav>();
+  const { t: rawT } = useTranslation();
+  const t = useCallback((k: string) => rawT(k as never), [rawT]);
+  const { locale } = useLocale();
+  const state = useStaffState();
+  const isArabic = locale === Locale.Ar;
+  const [floatEgp, setFloatEgp] = useState<number>(2500);
 
   useEffect(() => {
-    void apiGet<StoreList>("/app/stores")
-      .then((body) => {
-        setStores(body.stores);
-        setError(null);
-      })
-      .catch(() => setError("Stores could not be loaded. Store the local token in Settings."))
-      .finally(() => setLoading(false));
+    void staffStore.syncWithGateway();
   }, []);
 
+  const floorDocument = useMemo(
+    () => buildFloorHomeDocument(state, t, isArabic),
+    [state, t, isArabic],
+  );
+
+  function handleNavigate(route: string) {
+    if (route === "ScanTab") {
+      navigation.navigate("ScanTab");
+    } else if (route === "SalesTab") {
+      navigation.navigate("SalesTab");
+    } else if (route === "ClientsTab") {
+      navigation.navigate("CustomersTab");
+    } else if (route.startsWith("StockTab")) {
+      const section = route.split(":")[1];
+      navigation.navigate("StockTab", { screen: "Stock", params: { section } });
+    }
+  }
+
   return (
-    <Screen>
-      <Card>
-        <Card.Body>
-          <Card.Title>{"Stores"}</Card.Title>
-          <Card.Description>{"Open a store to review stock and recent sales."}</Card.Description>
-        </Card.Body>
-      </Card>
-      {loading ? <Spinner /> : null}
-      {error ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"Stores unavailable"}</Card.Title>
-            <Card.Description>{error}</Card.Description>
-          </Card.Body>
-        </Card>
-      ) : null}
-      {!loading && !error && stores.length === 0 ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"No stores"}</Card.Title>
-            <Card.Description>
-              {"No store is listed for this staff member. Ask an owner for a store grant."}
-            </Card.Description>
-          </Card.Body>
-        </Card>
-      ) : null}
-      {stores.map((store) => (
-        <Card key={store.id}>
-          <Card.Body className="gap-3">
-            <Card.Title>{store.name}</Card.Title>
-            <Card.Description>{store.status}</Card.Description>
-            <Button
-              variant="secondary"
-              isDisabled={openingId !== null}
-              onPress={() => {
-                setOpeningId(store.id);
-                setError(null);
-                void apiSend(
-                  `/app/stores/${encodeURIComponent(store.id)}/select`,
-                  {
-                    storeId: store.id,
-                  },
-                  "PUT",
-                )
-                  .then(() => navigation.navigate("Item", { id: store.id }))
-                  .catch(() =>
-                    setError("The store could not be selected. Check the local token and grant."),
-                  )
-                  .finally(() => setOpeningId(null));
-              }}
-            >
-              {openingId === store.id ? "Opening…" : "Open store"}
-            </Button>
-          </Card.Body>
-        </Card>
-      ))}
+    <Screen label={t("staff::floor.title")} className="p-4">
+      <Stack gap="lg">
+        {/* Server-Driven UI L2 Document rendered by @stackra/experience/native */}
+        <Stack gap="md">
+          <DocumentRenderer document={floorDocument} onNavigate={handleNavigate} />
+        </Stack>
+
+        {/* My Shift & Clock In/Out */}
+        <Section title={t("staff::floor.shiftSection")}>
+          <Card className="p-4">
+            <Stack gap="md">
+              <Cluster justify="between" align="center">
+                <Heading level={3}>{state.session.staffName}</Heading>
+                <StatusBadge tone={state.activeShift ? "success" : "warning"}>
+                  {state.activeShift ? t("staff::floor.shiftOpen") : t("staff::floor.shiftClosed")}
+                </StatusBadge>
+              </Cluster>
+
+              {state.activeShift ? (
+                <>
+                  <PropertyList
+                    items={[
+                      { id: "id", label: "Shift ID", value: state.activeShift.id },
+                      { id: "opened", label: "Clocked In", value: state.activeShift.openedAt },
+                      { id: "float", label: t("staff::floor.floatLabel"), value: `EGP ${state.activeShift.openingFloatEgp.toLocaleString()}` },
+                    ]}
+                  />
+                  <Button
+                    variant="secondary"
+                    startIcon="log-out"
+                    isFullWidth
+                    onPress={() => {
+                      void staffStore.clockOutShift();
+                      toast.info(t("staff::floor.shiftClosed"));
+                    }}
+                  >
+                    {t("staff::floor.clockOut")}
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <NumberField
+                    label={t("staff::floor.floatLabel")}
+                    value={floatEgp}
+                    onChange={(v) => setFloatEgp(v ?? 0)}
+                    minValue={0}
+                  />
+                  <Button
+                    variant="primary"
+                    startIcon="clock"
+                    isFullWidth
+                    onPress={() => {
+                      void staffStore.clockInShift(floatEgp);
+                      toast.success(t("staff::floor.shiftOpen"));
+                    }}
+                  >
+                    {t("staff::floor.clockIn")}
+                  </Button>
+                </>
+              )}
+            </Stack>
+          </Card>
+        </Section>
+
+        {/* Boutique Switcher */}
+        <Section title={t("staff::floor.boutiques")}>
+          <Stack gap="sm">
+            {state.branches.map((branch) => {
+              const isActive = branch.id === state.activeBranchId;
+              return (
+                <Card key={branch.id} className="p-3">
+                  <Cluster justify="between" align="center">
+                    <Stack gap="xs">
+                      <Text type="body">{isArabic ? branch.nameAr : branch.name}</Text>
+                      <Text tone="muted" type="caption">
+                        {branch.city}
+                      </Text>
+                    </Stack>
+                    {isActive ? (
+                      <StatusBadge tone="accent">{t("staff::floor.activeBranch")}</StatusBadge>
+                    ) : (
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onPress={() => {
+                          void staffStore.selectActiveBranch(branch.id);
+                          toast.info(isArabic ? branch.nameAr : branch.name);
+                        }}
+                      >
+                        {t("staff::floor.switchBranch")}
+                      </Button>
+                    )}
+                  </Cluster>
+                </Card>
+              );
+            })}
+          </Stack>
+        </Section>
+      </Stack>
     </Screen>
   );
 }

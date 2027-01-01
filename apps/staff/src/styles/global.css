@@ -3,5 +3,16 @@
 
 @import "heroui-native/styles";
 @import "@stackra/tokens/themes/stackra/native.css";
+@import "./organza-theme.css";
 
 @source "../../node_modules/heroui-native/lib";
+@source "../../node_modules/@stackra/ui/dist";
+@source "../../node_modules/@stackra/panel/dist";
+@source "../../node_modules/@stackra/experience/dist";
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}

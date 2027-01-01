@@ -1,37 +1,57 @@
 {
   "expo": {
-    "name": "Retail OS Staff",
-    "slug": "staff",
-    "scheme": "staff",
+    "name": "Organza Staff",
+    "slug": "organza-staff",
+    "scheme": "organza-staff",
     "version": "0.0.1",
-    "orientation": "default",
+    "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/app-icon-ios-1024.png",
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/organza-splash-light-256.png"
+    },
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.retailos.staff",
-      "config": { "usesNonExemptEncryption": false }
+      "bundleIdentifier": "store.organza.staff",
+      "supportsTablet": true
     },
     "android": {
-      "package": "com.retailos.staff",
-      "predictiveBackGestureEnabled": false,
+      "package": "store.organza.staff",
       "adaptiveIcon": {
         "foregroundImage": "./assets/app-icon-android-foreground-1024.png",
-        "backgroundColor": "#FFFFFF"
+        "monochromeImage": "./assets/app-icon-android-monochrome-1024.png",
+        "backgroundColor": "#6B1E33"
       }
     },
     "plugins": [
-      "react-native-bottom-tabs",
-      ["expo-build-properties", { "ios": { "enableSceneSupport": true } }],
       [
         "expo-splash-screen",
         {
-          "image": "./assets/st-tile-light-256.png",
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/organza-splash-light-256.png",
           "imageWidth": 96,
-          "backgroundColor": "#F5F6F3",
           "dark": {
-            "image": "./assets/st-tile-dark-256.png",
-            "backgroundColor": "#0B0D0F"
+            "backgroundColor": "#0B0D0F",
+            "image": "./assets/organza-splash-dark-256.png"
+          }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Organza Staff to scan garment barcodes and shelf labels."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "18.0"
+          },
+          "android": {
+            "minSdkVersion": 26,
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36
           }
         }
       ]

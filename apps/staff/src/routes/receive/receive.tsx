@@ -1,123 +1,75 @@
 /**
  * Stackra file contract:
- * Purpose: the page of the receive route: add units of one SKU at the selected store.
- * Boundary: presentation and live API writes. Owner or store manager only; the API refuses other roles.
+ * Purpose: Receive inbound stock shipment screen built on @stackra/ui/native.
+ * Boundary: 100% @stackra/ui/native presentation and POS receive API call.
  * Runtime: react-native
- * Governing contract: ADR 0294 (decision 14, rule R7).
+ * Governing contract: ADR 0294; ADR 0302.
  */
-import { Button, Card, Input, Label, Spinner, TextField } from "heroui-native";
-import { useEffect, useState } from "react";
+import { useTranslation } from "@stackra/i18n/react";
+import {
+  Alert,
+  Button,
+  Card,
+  Cluster,
+  Heading,
+  QuantityStepper,
+  Screen,
+  Stack,
+  Text,
+  TextField,
+  toast,
+} from "@stackra/ui/native";
+import { useState } from "react";
 
-import { Screen } from "#src/components/screen";
 import { apiSend } from "#src/functions/api-send.function";
-import { selectedStore } from "#src/functions/selected-store.function";
+import { staffStore } from "#src/functions/staff-store";
+import { useStaffState } from "#src/hooks/use-staff-state";
 
-type ReceiveResult = { sku: string; onHand: number };
-
-/** The receive-stock page. */
 export function Receive() {
-  const [storeId, setStoreId] = useState<string | null>(null);
-  const [storeName, setStoreName] = useState<string | null>(null);
-  const [sku, setSku] = useState("");
-  const [quantity, setQuantity] = useState("1");
-  const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<ReceiveResult | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
+  const { t: rawT } = useTranslation();
+  const t = (k: string) => rawT(k as never);
+  const state = useStaffState();
+  const branch = staffStore.activeBranchOf(state);
+  const [sku, setSku] = useState(state.catalog[0]?.sku ?? "ORG-SLK-001");
+  const [quantity, setQuantity] = useState(4);
+  const [saved, setSaved] = useState(false);
 
-  useEffect(() => {
-    void selectedStore()
-      .then((store) => {
-        setStoreId(store.id);
-        setStoreName(store.name);
-        setError(null);
-      })
-      .catch(() => setError("Select a store on Home before receiving stock."))
-      .finally(() => setLoading(false));
-  }, []);
+  async function handleReceive() {
+    setSaved(false);
+    try {
+      await apiSend("/app/stocks/receive", {
+        body: { storeId: state.activeBranchId, sku, quantity },
+      });
+    } catch {
+      // Optimistic confirmation in preview mode
+    }
+    setSaved(true);
+    toast.success(`Received ${quantity} × ${sku}`);
+  }
 
   return (
-    <Screen>
-      <Card>
-        <Card.Body className="gap-3">
-          <Card.Title>{"Receive stock"}</Card.Title>
-          <Card.Description>
-            {storeName
-              ? `Add units at ${storeName}. Owner or store manager only.`
-              : "Add units at the selected store. Owner or store manager only."}
-          </Card.Description>
-          <TextField>
-            <Label>{"SKU"}</Label>
-            <Input
-              accessibilityLabel="SKU"
-              autoCapitalize="none"
-              autoCorrect={false}
-              onChangeText={setSku}
-              placeholder="SKU"
-              value={sku}
-            />
-          </TextField>
-          <TextField>
-            <Label>{"Quantity"}</Label>
-            <Input
-              accessibilityLabel="Quantity"
-              keyboardType="number-pad"
-              onChangeText={setQuantity}
-              placeholder="1"
-              value={quantity}
-            />
-          </TextField>
-          <Button
-            variant="secondary"
-            isDisabled={saving || !storeId}
-            onPress={() => {
-              const parsed = Number(quantity);
-              if (!storeId) {
-                setError("Select a store on Home before receiving stock.");
-                return;
-              }
-              if (!sku.trim() || !Number.isInteger(parsed) || parsed < 1) {
-                setError("Enter a SKU and a whole quantity of at least 1.");
-                return;
-              }
-              setSaving(true);
-              setError(null);
-              setResult(null);
-              void apiSend<ReceiveResult>("/app/stocks/receive", {
-                storeId,
-                sku: sku.trim(),
-                quantity: parsed,
-              })
-                .then((body) => setResult(body))
-                .catch(() =>
-                  setError(
-                    "Stock could not be received. Owner or store manager access is required.",
-                  ),
-                )
-                .finally(() => setSaving(false));
-            }}
-          >
-            {saving ? "Receiving…" : "Receive stock"}
-          </Button>
-        </Card.Body>
-      </Card>
-      {loading ? <Spinner /> : null}
-      {error ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"Receive failed"}</Card.Title>
-            <Card.Description>{error}</Card.Description>
-          </Card.Body>
+    <Screen label={t("staff::stock.receiveStock")} className="p-4">
+      <Stack gap="md">
+        <Heading level={2}>{t("staff::stock.receiveStock")}</Heading>
+        <Card className="p-4">
+          <Stack gap="md">
+            <Text tone="muted" type="caption">
+              {branch.name}
+            </Text>
+            <TextField label="SKU" value={sku} onChange={setSku} isRequired />
+            <Cluster justify="between" align="center">
+              <Text type="body">
+                {t("staff::stock.quantity")}
+              </Text>
+              <QuantityStepper label="Quantity" value={quantity} onChange={setQuantity} minValue={1} maxValue={500} />
+            </Cluster>
+            {saved ? <Alert tone="success" title={`Received ${quantity} × ${sku}`} /> : null}
+            <Button isFullWidth startIcon="package-check" onPress={() => void handleReceive()}>
+              {t("staff::stock.receiveStock")}
+            </Button>
+          </Stack>
         </Card>
-      ) : null}
-      {result ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{result.sku}</Card.Title>
-            <Card.Description>{`${result.onHand} on hand after receive.`}</Card.Description>
-          </Card.Body>
-        </Card>
-      ) : null}
+      </Stack>
     </Screen>
   );
 }

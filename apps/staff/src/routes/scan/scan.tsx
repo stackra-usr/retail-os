@@ -1,126 +1,163 @@
 /**
  * Stackra file contract:
- * Purpose: the page of the scan route: barcode lookup against the selected store catalog.
- * Boundary: presentation and live API reads. Camera scanning stays unbound; the barcode is typed.
+ * Purpose: Barcode & camera scan lookup screen with multi-branch size/color availability and @stackra/ui/native Barcode.
+ * Boundary: 100% @stackra/ui/native UI + expo-camera on native.
  * Runtime: react-native
- * Governing contract: ADR 0294 (decision 14, rule R7).
+ * Governing contract: ADR 0294; ADR 0302.
  */
-import { Button, Card, Input, Label, Spinner, TextField } from "heroui-native";
-import { useEffect, useState } from "react";
+import { useNavigation } from "@react-navigation/native";
+import { Locale } from "@stackra/i18n";
+import { useLocale, useTranslation } from "@stackra/i18n/react";
+import {
+  Alert,
+  Barcode,
+  Button,
+  Card,
+  Cluster,
+  EmptyState,
+  Heading,
+  MoneyValue,
+  PropertyList,
+  Screen,
+  SearchField,
+  Separator,
+  Stack,
+  StatusBadge,
+  Text,
+} from "@stackra/ui/native";
+import { useState } from "react";
+import { Platform } from "react-native";
 
-import { Screen } from "#src/components/screen";
-import { apiGet } from "#src/functions/api-get.function";
-import { selectedStore } from "#src/functions/selected-store.function";
+import { staffStore } from "#src/functions/staff-store";
+import { useStaffState } from "#src/hooks/use-staff-state";
 
-type ScanResult = {
-  sku: string;
-  name: string;
-  priceMinor: number;
-  taxMinor: number;
-  onHand: number;
-};
+interface ScanNav {
+  navigate: (screen: string, params?: Record<string, unknown>) => void;
+}
 
-/** The Scan tab's page. */
 export function Scan() {
-  const [storeId, setStoreId] = useState<string | null>(null);
-  const [storeName, setStoreName] = useState<string | null>(null);
-  const [barcode, setBarcode] = useState("");
-  const [result, setResult] = useState<ScanResult | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [looking, setLooking] = useState(false);
-  const [searched, setSearched] = useState(false);
+  const navigation = useNavigation<ScanNav>();
+  const { t: rawT } = useTranslation();
+  const t = (k: string) => rawT(k as never);
+  const { locale } = useLocale();
+  const state = useStaffState();
+  const isArabic = locale === Locale.Ar;
 
-  useEffect(() => {
-    void selectedStore()
-      .then((store) => {
-        setStoreId(store.id);
-        setStoreName(store.name);
-        setError(null);
-      })
-      .catch(() => setError("Select a store on Home before scanning a barcode."))
-      .finally(() => setLoading(false));
-  }, []);
+  const [code, setCode] = useState(state.catalog[0]?.barcode ?? "6221004820014");
+  const [cameraOpen, setCameraOpen] = useState(false);
+
+  const match = staffStore.findGarmentByCode(code);
 
   return (
-    <Screen>
-      <Card>
-        <Card.Body className="gap-3">
-          <Card.Title>{"Scan"}</Card.Title>
-          <Card.Description>
-            {storeName
-              ? `Look up a barcode at ${storeName}.`
-              : "Look up a barcode at the selected store."}
-          </Card.Description>
-          <TextField>
-            <Label>{"Barcode"}</Label>
-            <Input
-              accessibilityLabel="Barcode"
-              autoCapitalize="none"
-              autoCorrect={false}
-              onChangeText={setBarcode}
-              placeholder="Barcode"
-              value={barcode}
+    <Screen label={t("staff::scan.title")} className="p-4">
+      <Stack gap="md">
+        <Stack gap="xs">
+          <Heading level={2}>{t("staff::scan.title")}</Heading>
+          <Text tone="muted" type="caption">
+            {t("staff::scan.subtitle")}
+          </Text>
+        </Stack>
+
+        <Card className="p-4">
+          <Stack gap="md">
+            <Cluster justify="between" align="center">
+              <Text type="body">{t("staff::scan.cameraReady")}</Text>
+              <Button
+                size="sm"
+                variant={cameraOpen ? "secondary" : "primary"}
+                startIcon="camera"
+                onPress={() => setCameraOpen((v) => !v)}
+              >
+                {cameraOpen ? t("staff::scan.cameraStop") : t("staff::scan.cameraStart")}
+              </Button>
+            </Cluster>
+            {cameraOpen && Platform.OS === "web" ? (
+              <Alert tone="accent" title={t("staff::scan.cameraReady")} description={t("staff::scan.cameraWebNote")} />
+            ) : null}
+            <SearchField
+              label={t("staff::scan.barcodeLabel")}
+              placeholder={t("staff::scan.barcodePlaceholder")}
+              value={code}
+              onChange={setCode}
             />
-          </TextField>
-          <Button
-            variant="secondary"
-            isDisabled={looking || !storeId}
-            onPress={() => {
-              if (!storeId) {
-                setError("Select a store on Home before scanning a barcode.");
-                return;
-              }
-              if (!barcode.trim()) {
-                setError("Enter a barcode to look up.");
-                setResult(null);
-                setSearched(true);
-                return;
-              }
-              setLooking(true);
-              setError(null);
-              setResult(null);
-              setSearched(true);
-              void apiGet<ScanResult>(
-                `/app/products/scan?barcode=${encodeURIComponent(barcode.trim())}&storeId=${encodeURIComponent(storeId)}`,
-              )
-                .then((body) => setResult(body))
-                .catch(() => setError("No matching product was found for that barcode."))
-                .finally(() => setLooking(false));
-            }}
-          >
-            {looking ? "Looking up…" : "Look up"}
-          </Button>
-        </Card.Body>
-      </Card>
-      {loading || looking ? <Spinner /> : null}
-      {error ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"Lookup failed"}</Card.Title>
-            <Card.Description>{error}</Card.Description>
-          </Card.Body>
+            <Stack gap="xs">
+              <Text type="caption" tone="muted">
+                {t("staff::scan.sampleTags")}
+              </Text>
+              <Cluster gap="xs">
+                {state.catalog.map((g) => (
+                  <Button
+                    key={g.sku} size="sm" shape="pill" variant={code === g.barcode || code === g.sku ? "primary" : "secondary"} onPress={() => setCode(g.barcode)}>
+                    {g.sku}
+                  </Button>
+                ))}
+              </Cluster>
+            </Stack>
+          </Stack>
         </Card>
-      ) : null}
-      {!loading && !looking && searched && !error && !result ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"No product"}</Card.Title>
-            <Card.Description>{"No product matched that barcode."}</Card.Description>
-          </Card.Body>
-        </Card>
-      ) : null}
-      {result ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{result.name}</Card.Title>
-            <Card.Description>{`SKU ${result.sku}`}</Card.Description>
-            <Card.Description>
-              {`${result.priceMinor} minor units · tax ${result.taxMinor} · ${result.onHand} on hand`}
-            </Card.Description>
-          </Card.Body>
-        </Card>
-      ) : null}
+
+        {match ? (
+          <Card className="p-4">
+            <Stack gap="md">
+              <Cluster justify="between" align="center">
+                <Stack gap="xs">
+                  <Heading level={3}>{isArabic ? match.nameAr : match.name}</Heading>
+                  <Text tone="muted" type="caption">
+                    {match.sku} · {match.collection}
+                  </Text>
+                </Stack>
+                <MoneyValue amount={match.priceEgp} currency="EGP" />
+              </Cluster>
+
+              <Barcode value={match.barcode} label={match.barcode} />
+
+              <Separator />
+
+              <Text type="body">
+                {t("staff::stock.branchAvailability")}
+              </Text>
+              <PropertyList
+                items={match.variants.map((v, i) => ({
+                  id: `scan-${i}`,
+                  label: `${v.branchName} · ${v.size} / ${v.color}`,
+                  value: (
+                    <StatusBadge
+                      tone={v.onHand === 0 ? "danger" : v.onHand <= match.reorderAt ? "warning" : "success"}
+                    >
+                      {v.onHand === 0
+                        ? t("staff::scan.out")
+                        : v.onHand <= match.reorderAt
+                          ? `${v.onHand} (${t("staff::scan.low")})`
+                          : `${v.onHand} ${t("staff::scan.inStock")}`}
+                    </StatusBadge>
+                  ),
+                }))}
+              />
+
+              <Cluster gap="sm">
+                <Button
+                  size="sm"
+                  variant="primary"
+                  startIcon="arrow-left-right"
+                  onPress={() => navigation.navigate("StockTab", { screen: "Stock", params: { section: "transfers" } })}
+                >
+                  {t("staff::stock.requestTransfer")}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  startIcon="package-plus"
+                  onPress={() => navigation.navigate("StockTab", { screen: "Receive" })}
+                >
+                  {t("staff::stock.receiveStock")}
+                </Button>
+              </Cluster>
+            </Stack>
+          </Card>
+        ) : (
+          <EmptyState reason="no-results" title={t("staff::scan.notFound")} />
+        )}
+      </Stack>
     </Screen>
   );
 }

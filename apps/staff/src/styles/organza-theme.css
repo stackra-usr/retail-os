@@ -1,0 +1,71 @@
+/* Organza Couture Native Theme — derived from assets/brand/organza/tokens/theme.json (format: stackra.theme-diff/2).
+   Light: white ground (#FFFFFF), ink primary (#17130F), ivory secondary (#F7F2EA), Couture burgundy (#6B1E33).
+   Dark: family ink (#0B0D0F), ivory accent (#F7F2EA), Couture burgundy (#6B1E33). */
+
+@layer theme {
+  :root {
+    @variant light {
+      --background: #FFFFFF;
+      --foreground: #17130F;
+      --surface: #FFFFFF;
+      --surface-foreground: #17130F;
+      --surface-secondary: #F7F2EA;
+      --surface-secondary-foreground: #17130F;
+      --surface-tertiary: #E8E3DB;
+      --surface-tertiary-foreground: #17130F;
+      --overlay: #FFFFFF;
+      --overlay-foreground: #17130F;
+      --default: #E8E3DB;
+      --default-foreground: #17130F;
+      --muted: #5C534B;
+      --accent: #6B1E33;
+      --accent-foreground: #FFFFFF;
+      --accent-hover: #561729;
+      --accent-pressed: #431120;
+      --accent-soft: #F7E8EC;
+      --accent-soft-foreground: #6B1E33;
+      --core: #17130F;
+      --core-foreground: #F7F2EA;
+      --border: #E2DBD0;
+      --separator: #EDE7DD;
+      --focus: #6B1E33;
+      --link: #6B1E33;
+      --field-background: #FFFFFF;
+      --field-foreground: #17130F;
+      --field-placeholder: #7A7067;
+      --field-border: #D4CBBF;
+    }
+
+    @variant dark {
+      --background: #0B0D0F;
+      --foreground: #F5F6F3;
+      --surface: #131518;
+      --surface-foreground: #F5F6F3;
+      --surface-secondary: #1C1E21;
+      --surface-secondary-foreground: #F5F6F3;
+      --surface-tertiary: #282A2D;
+      --surface-tertiary-foreground: #F5F6F3;
+      --overlay: #171A1C;
+      --overlay-foreground: #F5F6F3;
+      --default: #282A2D;
+      --default-foreground: #F5F6F3;
+      --muted: #A4A09B;
+      --accent: #A93855;
+      --accent-foreground: #FFFFFF;
+      --accent-hover: #BF4665;
+      --accent-pressed: #8F2B46;
+      --accent-soft: #2D141C;
+      --accent-soft-foreground: #F5CBD6;
+      --core: #F7F2EA;
+      --core-foreground: #17130F;
+      --border: #2C2F33;
+      --separator: #23262A;
+      --focus: #D16C86;
+      --link: #E38EA3;
+      --field-background: #131518;
+      --field-foreground: #F5F6F3;
+      --field-placeholder: #8B8782;
+      --field-border: #34383D;
+    }
+  }
+}

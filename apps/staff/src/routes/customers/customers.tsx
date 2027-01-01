@@ -1,111 +1,137 @@
 /**
  * Stackra file contract:
- * Purpose: the page of the customers route: list and look up customer records.
- * Boundary: presentation and live API reads. Create and consent writes stay on the dashboard.
+ * Purpose: Client lookup and loyalty management screen (tiers, points earn/redeem).
+ * Boundary: 100% @stackra/ui/native presentation and loyalty actions.
  * Runtime: react-native
- * Governing contract: ADR 0294 (decision 14, rule R7).
+ * Governing contract: ADR 0294; ADR 0302.
  */
-import { Card, Input, Label, Spinner, TextField } from "heroui-native";
-import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "@stackra/i18n/react";
+import {
+  Avatar,
+  Button,
+  Card,
+  Cluster,
+  EmptyState,
+  Heading,
+  MoneyValue,
+  ProgressBar,
+  PropertyList,
+  Screen,
+  SearchField,
+  Stack,
+  StatusBadge,
+  Text,
+  toast,
+} from "@stackra/ui/native";
+import { useMemo, useState } from "react";
 
-import { Screen } from "#src/components/screen";
-import { apiGet } from "#src/functions/api-get.function";
+import { staffStore } from "#src/functions/staff-store";
+import { useStaffState } from "#src/hooks/use-staff-state";
 
-type CustomerList = {
-  customers: {
-    customerId: string;
-    name: string;
-    email: string;
-    marketing: string;
-    contactable: boolean;
-  }[];
-};
+const TIERS = ["ALL", "Atelier VIP", "Couture Gold", "Silk Member"] as const;
 
-/** The Customers tab's page. */
 export function Customers() {
-  const [customers, setCustomers] = useState<CustomerList["customers"]>([]);
+  const { t: rawT } = useTranslation();
+  const t = (k: string) => rawT(k as never);
+  const state = useStaffState();
   const [query, setQuery] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [tier, setTier] = useState<string>("ALL");
 
-  useEffect(() => {
-    void apiGet<CustomerList>("/app/customers")
-      .then((body) => {
-        setCustomers(body.customers);
-        setError(null);
-      })
-      .catch(() => setError("Customers could not be loaded. Store the local token in Settings."))
-      .finally(() => setLoading(false));
-  }, []);
-
-  const matches = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    if (!needle) return customers;
-    return customers.filter(
-      (customer) =>
-        customer.name.toLowerCase().includes(needle) ||
-        customer.email.toLowerCase().includes(needle) ||
-        customer.customerId.toLowerCase().includes(needle),
-    );
-  }, [customers, query]);
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return state.clients.filter((c) => {
+      const okTier = tier === "ALL" || c.tier === tier;
+      const okQuery =
+        !q || c.name.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q) || c.tier.toLowerCase().includes(q);
+      return okTier && okQuery;
+    });
+  }, [state.clients, query, tier]);
 
   return (
-    <Screen>
-      <Card>
-        <Card.Body className="gap-3">
-          <Card.Title>{"Customers"}</Card.Title>
-          <Card.Description>{"Look up a customer by name, email or id."}</Card.Description>
-          <TextField>
-            <Label>{"Lookup"}</Label>
-            <Input
-              accessibilityLabel="Customer lookup"
-              autoCapitalize="none"
-              autoCorrect={false}
-              onChangeText={setQuery}
-              placeholder="Name, email or id"
-              value={query}
-            />
-          </TextField>
-        </Card.Body>
-      </Card>
-      {loading ? <Spinner /> : null}
-      {error ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"Customers unavailable"}</Card.Title>
-            <Card.Description>{error}</Card.Description>
-          </Card.Body>
-        </Card>
-      ) : null}
-      {!loading && !error && customers.length === 0 ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"No customers"}</Card.Title>
-            <Card.Description>{"No customer records are listed."}</Card.Description>
-          </Card.Body>
-        </Card>
-      ) : null}
-      {!loading && !error && customers.length > 0 && matches.length === 0 ? (
-        <Card>
-          <Card.Body>
-            <Card.Title>{"No match"}</Card.Title>
-            <Card.Description>{"No customer matches that lookup."}</Card.Description>
-          </Card.Body>
-        </Card>
-      ) : null}
-      {matches.map((customer) => (
-        <Card key={customer.customerId}>
-          <Card.Body>
-            <Card.Title>{customer.name}</Card.Title>
-            <Card.Description>{customer.email}</Card.Description>
-            <Card.Description>
-              {`${customer.customerId} · marketing ${customer.marketing} · ${
-                customer.contactable ? "contactable" : "not contactable"
-              }`}
-            </Card.Description>
-          </Card.Body>
-        </Card>
-      ))}
+    <Screen label={t("staff::clients.title")} className="p-4">
+      <Stack gap="md">
+        <Heading level={2}>{t("staff::clients.title")}</Heading>
+        <SearchField
+          label={t("staff::clients.title")}
+          placeholder={t("staff::clients.searchPlaceholder")}
+          value={query}
+          onChange={setQuery}
+        />
+        <Cluster gap="xs">
+          {TIERS.map((tr) => (
+            <Button key={tr} size="sm" shape="pill" variant={tier === tr ? "primary" : "secondary"} onPress={() => setTier(tr)}>
+              {tr === "ALL" ? t("staff::clients.allTiers") : tr}
+            </Button>
+          ))}
+        </Cluster>
+
+        {filtered.length === 0 ? (
+          <EmptyState reason="no-results" title={t("staff::clients.title")} />
+        ) : (
+          filtered.map((client) => {
+            const pct = Math.min(100, Math.round((client.points / Math.max(1, client.nextTierPoints)) * 100));
+            return (
+              <Card key={client.id} className="p-4">
+                <Stack gap="sm">
+                  <Cluster justify="between" align="center">
+                    <Cluster gap="sm" align="center">
+                      <Avatar name={client.name} size="md" />
+                      <Stack gap="xs">
+                        <Text type="body">{client.name}</Text>
+                        <Text tone="muted" type="caption">
+                          {`${client.phone} · Size ${client.preferredSize}`}
+                        </Text>
+                      </Stack>
+                    </Cluster>
+                    <StatusBadge tone={client.tier === "Atelier VIP" ? "accent" : "success"}>
+                      {client.tier}
+                    </StatusBadge>
+                  </Cluster>
+
+                  <PropertyList
+                    items={[
+                      { id: "pts", label: t("staff::clients.points"), value: `${client.points.toLocaleString()} pts` },
+                      {
+                        id: "spend",
+                        label: t("staff::clients.lifetimeSpend"),
+                        value: <MoneyValue amount={client.lifetimeSpendEgp} currency="EGP" />,
+                      },
+                      { id: "visit", label: t("staff::clients.lastVisit"), value: client.lastVisit },
+                    ]}
+                  />
+
+                  <ProgressBar label={t("staff::clients.tierProgress")} value={pct} maxValue={100} />
+
+                  <Cluster gap="sm">
+                    <Button
+                      size="sm"
+                      variant="primary"
+                      startIcon="sparkles"
+                      onPress={() => {
+                        void staffStore.adjustClientLoyalty(client.id, 50);
+                        toast.success(`+50 pts → ${client.name}`);
+                      }}
+                    >
+                      {t("staff::clients.earnPoints")}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      isDisabled={client.points < 100}
+                      onPress={() => {
+                        void staffStore.adjustClientLoyalty(client.id, -100);
+                        toast.info(`-100 pts → ${client.name}`);
+                      }}
+                    >
+                      {t("staff::clients.redeemPoints")}
+                    </Button>
+                  </Cluster>
+                </Stack>
+              </Card>
+            );
+          })
+        )}
+      </Stack>
     </Screen>
   );
 }
