@@ -19,6 +19,7 @@ import { ensurePosResourcesRegistered } from "#src/panel/ensure-pos-resources-re
 import { POS_RESOURCES } from "#src/panel/pos-resources.constant";
 import { ensurePosWidgetsRegistered } from "#src/panel/pos-widgets";
 import { ensureSduiBlocksRegistered } from "#src/panel/sdui/ensure-sdui-blocks-registered.function";
+import { Storefront } from "#src/routes/storefront/storefront";
 import { Home } from "#src/routes/home/home";
 import { PosResourcePage } from "#src/routes/pos-resource/pos-resource-page";
 import { createDashboardContainer } from "#src/runtime/dashboard-container";
@@ -34,6 +35,7 @@ const router = createBrowserRouter([
     element: <OrganzaShell />,
     children: [
       { path: "/", element: <Home /> },
+      { path: "/storefront", element: <Storefront /> },
       ...POS_RESOURCES.flatMap((service) => {
         const listRoute = {
           path: service.path,

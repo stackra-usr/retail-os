@@ -56,10 +56,14 @@ export function OrganzaShell(): ReactElement {
 
   const isDark = resolvedColorScheme === "dark";
   const isArabic = locale.startsWith("ar");
+  const storeLabel = isArabic ? "المتجر الإلكتروني" : "Online store";
   const activeStoreId = readCachedStoreId();
 
   const currentResource = useMemo(
-    () => POS_RESOURCES.find((r) => location.pathname === r.path || location.pathname.startsWith(`${r.path}/`)),
+    () =>
+      POS_RESOURCES.find(
+        (r) => location.pathname === r.path || location.pathname.startsWith(`${r.path}/`),
+      ),
     [location.pathname],
   );
 
@@ -106,6 +110,23 @@ export function OrganzaShell(): ReactElement {
           },
         }));
 
+      if (
+        group === "growth" &&
+        (!query ||
+          storeLabel.toLowerCase().includes(query) ||
+          "storefront domains pickup".includes(query))
+      ) {
+        children.unshift({
+          id: "storefront",
+          label: storeLabel,
+          icon: Icons.Globe,
+          isCurrent: location.pathname === "/storefront",
+          onPress: () => {
+            setMobileOpen(false);
+            void navigate("/storefront");
+          },
+        });
+      }
       if (children.length > 0) {
         grouped.push({
           id: `group-${group}`,
@@ -116,7 +137,7 @@ export function OrganzaShell(): ReactElement {
     }
 
     return grouped;
-  }, [location.pathname, navFilter, navigate, t]);
+  }, [location.pathname, navFilter, navigate, t, storeLabel]);
 
   const breadcrumbItems = useMemo(() => {
     const items: { id: string; label: string; onPress?: () => void }[] = [
@@ -128,7 +149,9 @@ export function OrganzaShell(): ReactElement {
         },
       },
     ];
-    if (currentResource) {
+    if (location.pathname === "/storefront") {
+      items.push({ id: "storefront", label: storeLabel });
+    } else if (currentResource) {
       items.push({
         id: currentResource.slug,
         label: isArabic ? currentResource.titleAr : currentResource.titleEn,
@@ -137,7 +160,7 @@ export function OrganzaShell(): ReactElement {
       items.push({ id: "overview", label: t("dashboard::nav.overview" as I18nKey) });
     }
     return items;
-  }, [currentResource, isArabic, navigate, t]);
+  }, [currentResource, isArabic, navigate, t, storeLabel, location.pathname]);
 
   return (
     <PanelShell panel={MERCHANT_PANEL_REF}>
@@ -181,7 +204,11 @@ export function OrganzaShell(): ReactElement {
                   variant="ghost"
                   size="sm"
                   icon={isDark ? Icons.Sun : Icons.Moon}
-                  label={isDark ? t("dashboard::shell.theme.light" as I18nKey) : t("dashboard::shell.theme.dark" as I18nKey)}
+                  label={
+                    isDark
+                      ? t("dashboard::shell.theme.light" as I18nKey)
+                      : t("dashboard::shell.theme.dark" as I18nKey)
+                  }
                   onPress={() => setColorScheme(isDark ? "light" : "dark")}
                 />
               </div>
@@ -216,7 +243,9 @@ export function OrganzaShell(): ReactElement {
                 <Text tone="muted" className="truncate">
                   {t("dashboard::common.apiOrigin" as I18nKey)}: {apiOrigin()}
                 </Text>
-                <StatusBadge tone="accent">{t("dashboard::shell.session.local" as I18nKey)}</StatusBadge>
+                <StatusBadge tone="accent">
+                  {t("dashboard::shell.session.local" as I18nKey)}
+                </StatusBadge>
               </div>
             }
           />
