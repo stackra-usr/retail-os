@@ -1,6 +1,14 @@
-# POS service
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/banners/pos-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/banners/pos-light.svg">
+    <img src="../../assets/banners/pos-light.svg" alt="Organza POS service" width="100%">
+  </picture>
+</p>
 
-Retail point of sale and checkout.
+# Organza POS service
+
+Organza point of sale and checkout. Package: `@retail-os/service-pos` (will become `@organza/service-pos`).
 
 `@retail-os/service-pos` is a Stackra service targeting Node and PostgreSQL.
 
@@ -41,6 +49,14 @@ Run `pnpm gen` after changing a declaration and commit the updated `stackra.mani
 `openapi.json`. See [AGENTS.md](AGENTS.md) for coding rules. The normal build does not emit a
 service bundle; the service runtime builds the service at deployment.
 
+## Deployment
+
+The hosted service is declared under `targets.cloudflare-workers` in the
+[root Runway configuration](../../runway.yaml). Its Worker name is
+`retail-os-pos-{environment}`. The API gateway routes `/pos` to this service, and the service
+connects to Neon PostgreSQL through Cloudflare Hyperdrive. See
+[Deploy with Runway](../../README.md#deploy-with-runway).
+
 ## Identity and release status
 
 `/api/auth` handles login, callback, session and logout. While the issuer in
@@ -57,4 +73,6 @@ node scripts/validate-identity-settings.mjs --require-complete
 Live ZITADEL sign-in is not configured or verified. Read [identity.md](identity.md) before exposing
 business actions, and [the operations runbook](../operations.md) before a pilot.
 
-Back to [Retail OS](../../README.md).
+---
+
+[Back to Organza](../../README.md) · [Coding rules](AGENTS.md) · [Brand kit](../../assets/brand/organza/README.md)

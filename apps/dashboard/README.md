@@ -1,6 +1,14 @@
-# @retail-os/dashboard
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/banners/dashboard-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/banners/dashboard-light.svg">
+    <img src="../../assets/banners/dashboard-light.svg" alt="Organza Dashboard" width="100%">
+  </picture>
+</p>
 
-Retail OS merchant dashboard.
+# Organza Dashboard
+
+Organza merchant dashboard. Package: `@retail-os/dashboard` (will become `@organza/dashboard`).
 
 A Vite and React 19 application using React Router 7, HeroUI v3 and Tailwind CSS v4.
 
@@ -53,10 +61,9 @@ To add a page, create its folder under `src/routes/` and register the page in `s
 uses browser routes, configure a fallback to `index.html`.
 
 The dashboard is deployed as the Cloudflare Worker `retail-os-dashboard` at
-<https://app.figentra.store> (workers.dev:
-<https://retail-os-dashboard.figentra-technologies-l-l-c.workers.dev>).
-[`wrangler.jsonc`](wrangler.jsonc) names the Worker, sets `compatibility_date` to `2026-12-01`, and
-sets `not_found_handling` to `single-page-application`. Build it for production with
+<https://app.figentra.store>. [`wrangler.jsonc`](wrangler.jsonc) names the Worker, sets
+`compatibility_date` to `2026-12-01`, and sets `not_found_handling` to `single-page-application`.
+Build it for production with
 `VITE_API_ORIGIN=https://api.figentra.store/pos pnpm --filter @retail-os/dashboard build`.
 
 `src/functions/api-origin.function.ts` reads the build-time `VITE_API_ORIGIN` and falls back to
@@ -67,4 +74,7 @@ hosted dashboard can sign users in. Requests are direct `fetch` calls in
 `src/functions/api-get.function.ts` and `src/functions/api-send.function.ts`. Write requests include
 an `idempotency-key` header.
 
-See [AGENTS.md](AGENTS.md) for coding rules. Back to [Retail OS](../../README.md).
+---
+
+[Back to Organza](../../README.md) · [Coding rules](AGENTS.md) ·
+[Brand kit](../../assets/brand/organza/README.md)

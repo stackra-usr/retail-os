@@ -1,12 +1,14 @@
-# Retail OS services
+# Organza services
 
 | Service                                | Owns                                                                                        | Does not own                                              |
 | -------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | [POS](pos/README.md)                   | Staff sessions, stores, tills, merchandise, transactions and reporting                      | Third-party credentials and vendor callbacks              |
 | [Integrations](integrations/README.md) | App marketplace, installations, merchant consent, vendor connections and webhook deliveries | Direct writes to POS tables and execution of partner code |
 
-Both are Node-targeted Stackra services backed by PostgreSQL. The dashboard, desktop till and mobile
-app are clients.
+Both are Stackra services backed by PostgreSQL. They run on Node locally and are deployed as
+Cloudflare Workers, reaching Neon PostgreSQL through Hyperdrive behind the
+[API gateway](https://api.figentra.store/healthz). The dashboard, desktop till and mobile app are
+clients.
 
 ## Boundaries
 
@@ -99,4 +101,4 @@ deployment status.
 | vision       | video-allowance, video-analysis                                                                                                                      |
 | workforce    | payroll, workforce                                                                                                                                   |
 
-Back to [Retail OS](../README.md).
+Back to [Organza](../README.md).

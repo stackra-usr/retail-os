@@ -1,9 +1,16 @@
 # assets
 
-This folder is reserved for Retail OS brand and language sources. It currently contains only
-`.gitkeep` files and documentation.
+This folder holds Organza brand and language sources, along with the banners used in the READMEs.
+
+## banners/
+
+Light and dark SVG banners for the repository and each app and service, plus the 1280 × 640
+`social-preview.png`. They are made from the [Organza brand kit](brand/organza/README.md) and are
+covered by its [licence](brand/organza/LICENSE).
 
 ## brand/
+
+The current identity is the [Organza brand kit](brand/organza/README.md).
 
 For source files of the product's own brand: marks (`logo.svg`, `logo-mono.svg`, `mark.svg`), brand
 kit configuration, design decisions, Arabic review and version history. Keep picked explorations in
@@ -29,4 +36,4 @@ The apps carry their own current assets:
 
 Generated icons, favicons and web manifests should not be committed here.
 
-Back to [Retail OS](../README.md).
+Back to [Organza](../README.md).

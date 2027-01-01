@@ -1,6 +1,14 @@
-# @retail-os/handbook
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/banners/handbook-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/banners/handbook-light.svg">
+    <img src="../../assets/banners/handbook-light.svg" alt="Organza Handbook" width="100%">
+  </picture>
+</p>
 
-Retail OS product handbook.
+# Organza Handbook
+
+The Organza product handbook. Package: `@retail-os/handbook` (will become `@organza/handbook`).
 
 A [Fumadocs](https://fumadocs.dev) documentation site. `stackra gen` assembles the site into
 `.stackra/site/`, which is gitignored and should not be edited. The build prerenders the site with
@@ -35,12 +43,12 @@ an asset is unused, or `src/` contains `docs.json` or `README.md`. Reusable MDX 
 
 The static site is `apps/handbook/.stackra/site/build/client/`. It is deployed as the Cloudflare
 Worker `retail-os-handbook`, which serves those static assets and needs no backend, environment
-variables or secrets. [`wrangler.jsonc`](wrangler.jsonc) names the Worker, sets
-`compatibility_date` to `2026-12-01`, and sets `not_found_handling` to `404-page`.
+variables or secrets. [`wrangler.jsonc`](wrangler.jsonc) names the Worker, sets `compatibility_date`
+to `2026-12-01`, and sets `not_found_handling` to `404-page`.
 
 Live site: <https://docs.figentra.store>
 
-The `workers.dev` address still works:
-<https://retail-os-handbook.figentra-technologies-l-l-c.workers.dev>
+---
 
-See [AGENTS.md](AGENTS.md) for coding rules. Back to [Retail OS](../../README.md).
+[Back to Organza](../../README.md) · [Coding rules](AGENTS.md) ·
+[Brand kit](../../assets/brand/organza/README.md)

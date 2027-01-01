@@ -1,6 +1,14 @@
-# @retail-os/staff
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/banners/staff-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/banners/staff-light.svg">
+    <img src="../../assets/banners/staff-light.svg" alt="Organza Staff" width="100%">
+  </picture>
+</p>
 
-Retail OS staff mobile app.
+# Organza Staff
+
+Organza staff app for iOS and Android. Package: `@retail-os/staff` (will become `@organza/staff`).
 
 An Expo SDK 57 application for iOS and Android. It uses code-based React Navigation, HeroUI Native
 and Uniwind. `src/main.ts` registers the app in `src/app.tsx`.
@@ -38,4 +46,7 @@ Android, so it does not produce a website for Cloudflare.
 4. If it opens from a URL, add its path to `src/navigation/linking.ts`.
 5. Run `pnpm gen` from the repository root.
 
-See [AGENTS.md](AGENTS.md) for coding rules. Back to [Retail OS](../../README.md).
+---
+
+[Back to Organza](../../README.md) · [Coding rules](AGENTS.md) ·
+[Brand kit](../../assets/brand/organza/README.md)

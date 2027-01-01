@@ -1,6 +1,16 @@
-# @retail-os/service-integrations
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/banners/integrations-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/banners/integrations-light.svg">
+    <img src="../../assets/banners/integrations-light.svg" alt="Organza Integrations" width="100%">
+  </picture>
+</p>
+
+# Organza Integrations
 
 Marketplace listings, merchant consent, vendor connections and webhook delivery.
+
+Package: `@retail-os/service-integrations` (will become `@organza/service-integrations`).
 
 This Stackra service targets Node and PostgreSQL. It communicates with [POS](../pos/README.md)
 through generated clients and committed events, and does not write directly to POS tables. A vendor
@@ -51,6 +61,17 @@ pnpm --filter @retail-os/service-integrations test:int   # requires Docker
 pnpm --filter @retail-os/service-integrations typecheck
 ```
 
+## Deployment
+
+The hosted service is declared under `targets.cloudflare-workers` in the
+[root Runway configuration](../../runway.yaml). Its Worker name is
+`retail-os-integrations-{environment}`. The API gateway routes `/integrations` to this service, and
+the service connects to Neon PostgreSQL through Cloudflare Hyperdrive. See
+[Deploy with Runway](../../README.md#deploy-with-runway).
+
 See [AGENTS.md](AGENTS.md) for coding rules and [operations](../operations.md) for pilot checks.
 
-Back to [Retail OS](../../README.md).
+---
+
+[Back to Organza](../../README.md) · [Coding rules](AGENTS.md) ·
+[Brand kit](../../assets/brand/organza/README.md)

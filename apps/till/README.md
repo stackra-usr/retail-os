@@ -1,6 +1,14 @@
-# @retail-os/till
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/banners/till-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/banners/till-light.svg">
+    <img src="../../assets/banners/till-light.svg" alt="Organza Till" width="100%">
+  </picture>
+</p>
 
-Retail OS cashier till.
+# Organza Till
+
+Organza cashier till for the desktop. Package: `@retail-os/till` (will become `@organza/till`).
 
 An Electron desktop application. The main process is in `src/main.ts`; the cashier interface is in
 `src/renderer/`. The renderer uses context isolation and sandboxing, with Node integration disabled
@@ -37,4 +45,7 @@ From the repository root, start the API with `pnpm dev`, then run:
 
 The till is distributed as a desktop application and is not hosted on Cloudflare.
 
-See [AGENTS.md](AGENTS.md) for coding rules. Back to [Retail OS](../../README.md).
+---
+
+[Back to Organza](../../README.md) · [Coding rules](AGENTS.md) ·
+[Brand kit](../../assets/brand/organza/README.md)
